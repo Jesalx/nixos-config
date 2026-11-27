@@ -32,6 +32,8 @@ in {
 
         aliases = {
           init = ["git" "init"];
+          pull = ["git" "fetch"];
+          push = ["git" "push"];
         };
 
         ui = {
