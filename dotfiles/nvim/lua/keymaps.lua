@@ -39,6 +39,11 @@ end, { desc = '[N]otifications' })
 -- Restart Neovim
 vim.keymap.set('n', '<leader>R', '<cmd>restart<cr>', { desc = '[R]estart Neovim' })
 
+-- Open the current line (or visual range) on the git remote, on the current branch
+vim.keymap.set({ 'n', 'x' }, '<leader>go', function()
+  Snacks.gitbrowse({ what = 'file' })
+end, { desc = '[G]it [O]pen on remote' })
+
 -- Package management
 vim.keymap.set('n', '<leader>P', function()
   vim.pack.update(nil, { offline = true })

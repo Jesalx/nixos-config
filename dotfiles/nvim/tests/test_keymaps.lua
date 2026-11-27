@@ -44,6 +44,11 @@ t.describe('keymaps', function()
     end)
   end
 
+  t.it('maps leader-go to open the current line on the git remote', function()
+    t.ok(n[leader .. 'go'], 'missing <leader>go mapping')
+    t.ok(keymap_index('x')[leader .. 'go'], 'missing visual <leader>go mapping')
+  end)
+
   t.it('maps Esc for terminal exit', function()
     t.ok(term['<Esc>'], 'missing terminal <Esc> mapping')
   end)
