@@ -105,6 +105,32 @@ vim.api.nvim_create_autocmd({ 'BufWritePre', 'FileWritePre' }, {
   end,
 })
 
+-- Make new scripts executable on write. Existing files keep their permissions,
+-- so a shebang file kept non-executable on purpose is never flipped.
+local chmod_group = vim.api.nvim_create_augroup('jesal/chmod-x', {})
+local new_files = {} ---@type table<integer, true>
+vim.api.nvim_create_autocmd('BufWritePre', {
+  group = chmod_group,
+  desc = 'Remember whether the file is new',
+  callback = function(args)
+    if not args.match:match('://') and not vim.uv.fs_stat(args.match) then
+      new_files[args.buf] = true
+    end
+  end,
+})
+vim.api.nvim_create_autocmd('BufWritePost', {
+  group = chmod_group,
+  desc = 'Make new files with a shebang executable',
+  callback = function(args)
+    local is_new = new_files[args.buf]
+    new_files[args.buf] = nil
+    if not is_new or not vim.startswith(vim.api.nvim_buf_get_lines(args.buf, 0, 1, false)[1], '#!') then
+      return
+    end
+    vim.fn.setfperm(args.match, (vim.fn.getfperm(args.match):gsub('(r.)-', '%1x')))
+  end,
+})
+
 -- Detect filetype for stdin buffers (e.g. curl ... | nvim)
 vim.api.nvim_create_autocmd('StdinReadPost', {
   group = vim.api.nvim_create_augroup('jesal/stdin-filetype', {}),

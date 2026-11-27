@@ -57,4 +57,38 @@ t.describe('autocmds', function()
       vim.fn.delete(root, 'rf')
     end)
   end)
+
+  t.describe('chmod +x on write', function()
+    --- Edit `path`, replace its content with `lines`, write it, and return its permissions.
+    --- @param path string
+    --- @param lines string[]
+    --- @return string
+    local function write_perm(path, lines)
+      vim.cmd.edit(path)
+      vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
+      vim.cmd.write()
+      vim.cmd.bwipeout()
+      local perm = vim.fn.getfperm(path)
+      vim.fn.delete(path)
+      return perm
+    end
+
+    t.it('makes a new file with a shebang executable', function()
+      local perm = write_perm(vim.fn.tempname(), { '#!/bin/sh', 'echo hi' })
+      t.eq(perm:sub(3, 3), 'x')
+    end)
+
+    t.it('leaves a new file without a shebang non-executable', function()
+      local perm = write_perm(vim.fn.tempname(), { 'echo hi' })
+      t.eq(perm:sub(3, 3), '-')
+    end)
+
+    t.it('leaves an existing non-executable file unchanged', function()
+      local path = vim.fn.tempname()
+      vim.fn.writefile({ '#!/bin/sh' }, path)
+      vim.fn.setfperm(path, 'rw-r--r--')
+      local perm = write_perm(path, { '#!/bin/sh', 'echo hi' })
+      t.eq(perm, 'rw-r--r--')
+    end)
+  end)
 end)
