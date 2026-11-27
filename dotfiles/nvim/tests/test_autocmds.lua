@@ -91,4 +91,64 @@ t.describe('autocmds', function()
       t.eq(perm, 'rw-r--r--')
     end)
   end)
+
+  t.describe('file:line on open', function()
+    local path = vim.fn.tempname()
+
+    --- Edit `name`, wait for the file:line redirect, and return the resulting buffer name and cursor.
+    --- @param name string
+    --- @return string bufname
+    --- @return integer[] cursor
+    local function open(name)
+      vim.fn.writefile({ 'one', 'two', 'three', 'four' }, path)
+      vim.cmd.edit(name)
+      vim.wait(1000, function()
+        return vim.api.nvim_buf_get_name(0) == path
+      end)
+      local bufname, cursor = vim.api.nvim_buf_get_name(0), vim.api.nvim_win_get_cursor(0)
+      vim.cmd('%bwipeout!')
+      vim.fn.delete(path)
+      return bufname, cursor
+    end
+
+    t.it('opens the file at the given line', function()
+      local bufname, cursor = open(path .. ':3')
+      t.eq(bufname, path)
+      t.eq(cursor[1], 3)
+    end)
+
+    t.it('opens the file at the given line and column', function()
+      local bufname, cursor = open(path .. ':3:2')
+      t.eq(bufname, path)
+      t.eq(cursor[1], 3)
+      t.eq(cursor[2], 1)
+    end)
+
+    t.it('clamps a line past the end of the file to the last line', function()
+      local bufname, cursor = open(path .. ':99')
+      t.eq(bufname, path)
+      t.eq(cursor[1], 4)
+    end)
+
+    t.it('wipes the placeholder file:line buffer', function()
+      vim.fn.writefile({ 'one' }, path)
+      vim.cmd.edit(path .. ':1')
+      vim.wait(1000, function()
+        return vim.api.nvim_buf_get_name(0) == path
+      end)
+      local exists = vim.fn.bufexists(path .. ':1')
+      vim.cmd('%bwipeout!')
+      vim.fn.delete(path)
+      t.eq(exists, 0)
+    end)
+
+    t.it('leaves the name alone when the file does not exist', function()
+      local name = vim.fn.tempname() .. ':3'
+      vim.cmd.edit(name)
+      vim.wait(50)
+      local bufname = vim.api.nvim_buf_get_name(0)
+      vim.cmd('%bwipeout!')
+      t.eq(bufname, name)
+    end)
+  end)
 end)

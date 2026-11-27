@@ -131,6 +131,27 @@ vim.api.nvim_create_autocmd('BufWritePost', {
   end,
 })
 
+-- Open `file:line` (as printed by compilers, rg, stack traces) at that line
+vim.api.nvim_create_autocmd('BufNewFile', {
+  group = vim.api.nvim_create_augroup('jesal/file-line', {}),
+  desc = 'Open file:line at the given line',
+  callback = function(args)
+    local file, line, col = args.match:match('^(.-):(%d+):?(%d*)$')
+    if not file or vim.fn.filereadable(file) == 0 then
+      return
+    end
+    -- Deferred so the placeholder buffer finishes loading before it is replaced
+    vim.schedule(function()
+      vim.cmd.edit(vim.fn.fnameescape(file))
+      local last = vim.api.nvim_buf_line_count(0)
+      vim.api.nvim_win_set_cursor(0, { math.min(tonumber(line), last), math.max(0, (tonumber(col) or 1) - 1) })
+      if vim.api.nvim_buf_is_valid(args.buf) then
+        vim.api.nvim_buf_delete(args.buf, { force = true })
+      end
+    end)
+  end,
+})
+
 -- Detect filetype for stdin buffers (e.g. curl ... | nvim)
 vim.api.nvim_create_autocmd('StdinReadPost', {
   group = vim.api.nvim_create_augroup('jesal/stdin-filetype', {}),
