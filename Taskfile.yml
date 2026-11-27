@@ -78,6 +78,9 @@ tasks:
         link "{{.DOTFILES}}/zsh/.zshrc"      "$HOME/.zshrc"
         link "{{.DOTFILES}}/nvim"            "$HOME/.config/nvim"
         link "{{.DOTFILES}}/tmux/.tmux.conf" "$HOME/.tmux.conf"
+        for f in CLAUDE.md hooks rules skills settings.json statusline-command.sh; do
+          link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
+        done
       # Install CLI tools via Homebrew, skipping any already on PATH.
       - |
         command -v brew >/dev/null 2>&1 || {
@@ -85,7 +88,7 @@ tasks:
           exit 1
         }
         # "formula:command" pairs; command defaults to formula when omitted.
-        tools="atuin bat direnv eza fd fzf gh go jujutsu:jj neovim:nvim \
+        tools="atuin bat direnv eza fd fzf gh go jq jujutsu:jj neovim:nvim \
           ripgrep:rg starship tmux yazi zoxide"
         missing=""
         for entry in $tools; do
