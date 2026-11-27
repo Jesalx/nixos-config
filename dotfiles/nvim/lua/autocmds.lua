@@ -93,6 +93,18 @@ vim.api.nvim_create_autocmd('BufReadPre', {
   end,
 })
 
+-- Create missing parent directories on write, like `:write ++p`
+vim.api.nvim_create_autocmd({ 'BufWritePre', 'FileWritePre' }, {
+  group = vim.api.nvim_create_augroup('jesal/auto-mkdir', {}),
+  desc = 'Create missing parent directories on write',
+  callback = function(args)
+    -- Skip URIs (scp://, oil://, ...), where a local mkdir is wrong
+    if not args.match:match('://') then
+      vim.fn.mkdir(vim.fn.fnamemodify(args.match, ':p:h'), 'p')
+    end
+  end,
+})
+
 -- Detect filetype for stdin buffers (e.g. curl ... | nvim)
 vim.api.nvim_create_autocmd('StdinReadPost', {
   group = vim.api.nvim_create_augroup('jesal/stdin-filetype', {}),
