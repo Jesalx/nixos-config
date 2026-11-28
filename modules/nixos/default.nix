@@ -4,14 +4,14 @@
   ...
 }: {
   imports = [
-    ./hyprland.nix
+    ./niri.nix
     ./steam.nix
     ./nh.nix
     ./microcode.nix
     ./dns.nix
   ];
 
-  hyprland.enable = lib.mkDefault true;
+  niri.enable = lib.mkDefault true;
   steam.enable = lib.mkDefault true;
   nh.enable = lib.mkDefault true;
   microcode.enable = lib.mkDefault false;

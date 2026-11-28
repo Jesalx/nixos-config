@@ -1,6 +1,7 @@
 {
   inputs,
   outputs,
+  config,
   lib,
   pkgs,
   userConfig,
@@ -120,7 +121,7 @@
     greetd = {
       enable = true;
       settings.default_session = {
-        command = "${lib.getExe pkgs.tuigreet} --time --remember --remember-session --cmd ${lib.getExe' pkgs.hyprland "start-hyprland"}";
+        command = "${lib.getExe pkgs.tuigreet} --time --remember --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
         user = "greeter";
       };
     };

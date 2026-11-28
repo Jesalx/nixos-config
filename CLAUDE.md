@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Overview
 
 Personal NixOS configuration flake for a single x86 desktop (hostname `nixos`,
-AMD CPU/GPU, Hyprland/Wayland desktop). Built with `nixpkgs` unstable +
+AMD CPU/GPU, niri/Wayland desktop). Built with `nixpkgs` unstable +
 `home-manager` (as a NixOS module). A shared `dotfiles/` tree also supports
 bootstrapping a bare macOS machine without Nix.
 
@@ -73,6 +73,14 @@ Configs under `dotfiles/` (nvim, claude, zsh) are linked into `$HOME` with
 `claude.nix`). Edits to those files take effect immediately without a rebuild,
 since the symlink points at the working tree rather than the Nix store. Prefer
 this pattern for editor/tool configs you iterate on frequently.
+
+### Desktop session
+
+The desktop is niri with the `noctalia` shell, which provides the bar,
+launcher, notifications, wallpaper, lock and idle handling. tuigreet lists
+sessions via `--sessions`. The niri config is `dotfiles/niri/config.kdl`
+(symlinked, validate with `niri validate -c`); noctalia's own settings live in
+its runtime config (`~/.local/state/noctalia/settings.toml`), not Nix.
 
 ### Secrets stay out of the flake
 
