@@ -1,5 +1,5 @@
-// Niri config. Keybinds mirror modules/home/gui/hypr/hyprland.nix where niri
-// has an equivalent. Symlinked into ~/.config/niri by modules/home/gui/niri.nix.
+// Niri config. Keybinds mirror the previous Hyprland setup where niri has an
+// equivalent. Symlinked into ~/.config/niri by modules/home/gui/niri.nix.
 
 input {
     keyboard {
@@ -66,6 +66,7 @@ binds {
     Mod+B { spawn-sh "helium-browser --new-window >/dev/null 2>&1"; }
     Mod+E { spawn "nautilus"; }
     Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Ctrl+L { spawn "noctalia" "msg" "session" "lock"; }
     Mod+Q { close-window; }
     Mod+V { toggle-window-floating; }
     Mod+F { fullscreen-window; }
