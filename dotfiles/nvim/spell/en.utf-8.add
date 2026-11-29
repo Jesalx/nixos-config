@@ -178,7 +178,6 @@ polyfill
 polyfills
 ESM
 CommonJS
-tmux
 zsh
 fzf
 ripgrep

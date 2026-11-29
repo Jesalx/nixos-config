@@ -77,7 +77,7 @@ tasks:
         }
         link "{{.DOTFILES}}/zsh/.zshrc"      "$HOME/.zshrc"
         link "{{.DOTFILES}}/nvim"            "$HOME/.config/nvim"
-        link "{{.DOTFILES}}/tmux/.tmux.conf" "$HOME/.tmux.conf"
+        link "{{.DOTFILES}}/herdr/config.toml" "$HOME/.config/herdr/config.toml"
         for f in CLAUDE.md hooks rules skills settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
@@ -89,7 +89,7 @@ tasks:
         }
         # "formula:command" pairs; command defaults to formula when omitted.
         tools="atuin bat direnv eza fd fzf gh go jq jujutsu:jj neovim:nvim \
-          ripgrep:rg starship tmux yazi zoxide"
+          ripgrep:rg starship herdr yazi zoxide"
         missing=""
         for entry in $tools; do
           formula="${entry%%:*}"

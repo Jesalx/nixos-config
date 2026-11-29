@@ -9,7 +9,6 @@
   };
   config = lib.mkIf config.development.enable {
     home.packages = with pkgs; [
-      tmux
       docker
       podman
       opencode

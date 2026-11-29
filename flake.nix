@@ -18,6 +18,9 @@
     # Neovim nightly
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     neovim-nightly-overlay.inputs.nixpkgs.follows = "nixpkgs";
+
+    # herdr terminal multiplexer (not in nixpkgs; keeps its own pinned nixpkgs)
+    herdr.url = "github:herdrdev/herdr";
   };
 
   outputs = {

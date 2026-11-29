@@ -12,7 +12,7 @@ in {
   config = lib.mkIf config.zsh.enable {
     programs = {
       # The real config lives in the repo and is shared verbatim with non-nix
-      # machines (dotfiles/zsh/.zshrc). As with neovim and tmux, that repo file
+      # machines (dotfiles/zsh/.zshrc). As with neovim, that repo file
       # is the single source of truth; the difference is Home Manager owns
       # ~/.zshrc, so it sources the live file rather than symlinking it. Plugins
       # are managed inside that file (git clone), not by Home Manager, so the

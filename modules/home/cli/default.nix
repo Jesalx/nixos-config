@@ -13,12 +13,12 @@
     ./ghostty.nix
     ./direnv.nix
     ./git.nix
+    ./herdr.nix
     ./jujutsu.nix
     ./neovim.nix
     ./ranger.nix
     ./starship.nix
     ./zsh.nix
-    ./tmux.nix
   ];
 
   atuin.enable = lib.mkDefault true;
@@ -28,6 +28,7 @@
   keyboards.enable = lib.mkDefault true;
   rust.enable = lib.mkDefault true;
   git.enable = lib.mkDefault true;
+  herdr.enable = lib.mkDefault true;
   jujutsu.enable = lib.mkDefault true;
   ghostty.enable = lib.mkDefault true;
   direnv.enable = lib.mkDefault true;
@@ -36,7 +37,6 @@
   ranger.enable = lib.mkDefault true;
   zsh.enable = lib.mkDefault true;
   starship.enable = lib.mkDefault true;
-  tmux.enable = lib.mkDefault true;
 
   home.shellAliases =
     {
@@ -48,10 +48,6 @@
       ll = "eza -al";
       http = "xh";
       https = "xhs";
-
-      # tmux-sessionizer is not packaged in nixpkgs; pin to the go install path
-      tms = "${config.home.homeDirectory}/go/bin/tms";
-      ts = "${config.home.homeDirectory}/go/bin/tms";
     }
     // lib.optionalAttrs config.development.enable {cat = "bat --paging=never";};
 }

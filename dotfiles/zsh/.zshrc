@@ -1,7 +1,7 @@
 # Shared zsh config - single source of truth across machines.
 #
 # This file is symlinked to ~/.zshrc on non-nix machines and sourced by Home
-# Manager on nixos (see modules/home/cli/zsh.nix). As with nvim and tmux, this
+# Manager on nixos (see modules/home/cli/zsh.nix). As with nvim, this
 # repo file is the single source of truth; the one difference is that Home
 # Manager owns ~/.zshrc, so it sources this file rather than symlinking it.
 # Plugins are managed here (git clone), not by Home Manager or Homebrew, so the
@@ -29,16 +29,31 @@ path=("$HOME/go/bin" "$HOME/.local/bin" $path)
 export EDITOR=nvim
 
 # ---------------------------------------------------------------------------
-# tmux: attach the 'default' session for interactive shells. Done before the
-# heavier setup below so the outer shell hands off to tmux quickly; the shell
-# inside the pane re-runs this file with $TMUX set and skips this block.
+# herdr: launch or attach the default session for interactive shells. Done
+# before the heavier setup below so the outer shell hands off to herdr quickly;
+# the shell inside each pane re-runs this file with $HERDR_ENV set and skips
+# this block.
 # ---------------------------------------------------------------------------
-if [[ -o interactive && -z "$TMUX" ]] && (( $+commands[tmux] )); then
-  if tmux has-session -t default 2>/dev/null; then
-    tmux attach-session -t default
-  else
-    tmux new-session -s default
-  fi
+# Start the server if needed and create the 'default' workspace in ~ if missing.
+# Never focuses it: the CLI's focus is global and would move every attached
+# terminal. On a cold start it is the only workspace, so the first terminal
+# lands there. Needs jq; skipped without it.
+herdr_ensure_default() {
+  local json id i
+  command -v jq >/dev/null || return
+  for i in {1..20}; do
+    json=$(herdr workspace list 2>/dev/null) && break
+    (( i == 1 )) && nohup herdr server >/dev/null 2>&1 &!
+    sleep 0.25
+  done
+  [[ -n "$json" ]] || return
+  id=$(jq -r 'first(.result.workspaces[] | select(.label == "default") | .workspace_id) // empty' <<<"$json")
+  [[ -n "$id" ]] || herdr workspace create --cwd "$HOME" --label default --no-focus >/dev/null
+}
+
+if [[ -o interactive && -z "$HERDR_ENV" ]] && (( $+commands[herdr] )); then
+  herdr_ensure_default
+  herdr
 fi
 
 # ---------------------------------------------------------------------------
@@ -250,7 +265,6 @@ alias ll="eza -al"
 alias http="xh"
 alias https="xhs"
 alias cat="bat --paging=never"
-alias ts="tms"
 alias gg="jj"
 alias g="jj"
 alias j="jj"

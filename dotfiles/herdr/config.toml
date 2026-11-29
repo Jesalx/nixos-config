@@ -1,0 +1,29 @@
+onboarding = false
+
+[theme]
+name = "terminal"
+auto_switch = false
+
+[ui]
+accent = "#7aa2f7"
+sidebar_collapsed_mode = "hidden"
+hide_tab_bar_when_single_tab = true
+pane_outer_borders = false
+pane_gaps = false
+pane_scrollbars = false
+
+[keys]
+prefix = "ctrl+g"
+detach = "prefix+d"
+rename_workspace = "prefix+comma"
+close_workspace = "prefix+ampersand"
+new_workspace = "prefix+n"
+next_tab = ""
+switch_tab = ""
+switch_workspace = "prefix+1..9"
+cycle_pane_next = "prefix+o"
+
+[[keys.command]]
+key = "prefix+shift+o"
+type = "shell"
+command = "herdr pane swap --current --direction right | grep -q '\"changed\":true' || herdr pane swap --current --direction left"

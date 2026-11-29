@@ -68,11 +68,24 @@ Each directory's `default.nix` imports its leaf modules and turns them on with
 
 ### Dotfiles are symlinked, not copied
 
-Configs under `dotfiles/` (nvim, claude, zsh) are linked into `$HOME` with
+Configs under `dotfiles/` (nvim, claude, zsh, herdr) are linked into `$HOME` with
 `config.lib.file.mkOutOfStoreSymlink` (see `modules/home/cli/neovim.nix`,
 `claude.nix`). Edits to those files take effect immediately without a rebuild,
 since the symlink points at the working tree rather than the Nix store. Prefer
 this pattern for editor/tool configs you iterate on frequently.
+
+### Terminal multiplexer
+
+herdr replaced tmux. It is not in nixpkgs, so it is the `herdr` flake input
+(its own pinned nixpkgs), installed by `modules/home/cli/herdr.nix`, with config
+in `dotfiles/herdr/config.toml`. `dotfiles/zsh/.zshrc` starts the server,
+ensures a `default` workspace and attaches `herdr` for interactive shells
+outside herdr (`$HERDR_ENV`). The CLI's `workspace focus` is global to all
+attached terminals, so scripts must not call it on terminal startup.
+`herdr integration install claude` writes `dotfiles/claude/hooks/herdr-agent-state.sh`
+and a `SessionStart` hook in `dotfiles/claude/settings.json` with an absolute
+home path. Keep that entry as `bash ~/.claude/hooks/herdr-agent-state.sh session`
+so the shared settings work under any username; re-check it after reinstalling.
 
 ### Desktop session
 
