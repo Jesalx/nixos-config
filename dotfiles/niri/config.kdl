@@ -85,6 +85,9 @@ binds {
     Mod+J { focus-window-or-workspace-down; }
     Mod+Down { focus-window-or-workspace-down; }
 
+    Mod+Comma { focus-monitor-left; }
+    Mod+Semicolon { focus-monitor-right; }
+
     // Move: sends the column to the neighbouring monitor at the edge
     Mod+Shift+H { move-column-left-or-to-monitor-left; }
     Mod+Shift+Left { move-column-left-or-to-monitor-left; }
