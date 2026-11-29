@@ -70,6 +70,7 @@ binds {
     Mod+Q { close-window; }
     Mod+V { toggle-window-floating; }
     Mod+F { fullscreen-window; }
+    Mod+M { maximize-column; }
 
     // Region screenshot
     Mod+P { screenshot; }
