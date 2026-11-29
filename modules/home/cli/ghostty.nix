@@ -13,6 +13,7 @@
       background = 080808
       window-decoration = false
       gtk-titlebar = false
+      confirm-close-surface = false
       font-family = Berkeley Mono Variable
       # https://github.com/srcery-colors/srcery-terminal/
       foreground = #fce8c3
