@@ -22,7 +22,9 @@ enabled = false
 [keys]
 prefix = "ctrl+g"
 detach = "prefix+d"
-rename_workspace = "prefix+comma"
+rename_workspace = "prefix+shift+w"
+previous_agent = "prefix+comma"
+next_agent = "prefix+semicolon"
 close_workspace = "prefix+ampersand"
 new_workspace = "prefix+n"
 next_tab = ""
