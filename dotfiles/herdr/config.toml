@@ -38,6 +38,10 @@ next_tab = ""
 switch_tab = ""
 switch_workspace = "prefix+1..9"
 cycle_pane_next = "prefix+o"
+focus_pane_down = ""
+focus_pane_up = ""
+next_workspace = "prefix+j"
+previous_workspace = "prefix+k"
 
 [[keys.command]]
 key = "prefix+shift+o"
