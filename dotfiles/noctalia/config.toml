@@ -32,6 +32,10 @@ pure_black_dark = true
 source = "builtin"
 wallpaper_scheme = "m3-content"
 
+[widget.clock]
+format = "{:%I:%M %p}"
+type = "clock"
+
 [wallpaper.default]
 path = "/home/jesal/nixos-config/dotfiles/wallpaper/black.png"
 
