@@ -56,6 +56,25 @@ if [[ -o interactive && -z "$HERDR_ENV" ]] && (( $+commands[herdr] )); then
   herdr
 fi
 
+# Inside herdr: report the closest jj bookmark ancestor as the workspace's
+# $jj_status token (shown in the spaces list; git HEAD is detached in colocated
+# jj repos, so herdr's own branch row is empty). Only calls herdr on change.
+if [[ -o interactive && -n "$HERDR_ENV" ]] && (( $+commands[jj] )); then
+  herdr_report_jj() {
+    local bm
+    # jj errors outside a repo; that is expected and means "no status".
+    bm=$(jj --ignore-working-copy log -r 'heads(::@ & bookmarks())' --no-graph -T 'bookmarks.join(" ")' 2>/dev/null)
+    [[ "$bm" == "$_herdr_jj_last" ]] && return
+    _herdr_jj_last=$bm
+    if [[ -n "$bm" ]]; then
+      herdr workspace report-metadata "$HERDR_WORKSPACE_ID" --source jj --token "jj_status=$bm" >/dev/null
+    else
+      herdr workspace report-metadata "$HERDR_WORKSPACE_ID" --source jj --clear-token jj_status >/dev/null
+    fi
+  }
+  precmd_functions+=(herdr_report_jj)
+fi
+
 # ---------------------------------------------------------------------------
 # Shell options
 # ---------------------------------------------------------------------------
