@@ -16,5 +16,6 @@ in {
     ];
 
     xdg.configFile."niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/niri/config.kdl";
+    xdg.configFile.noctalia.source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/noctalia";
   };
 }

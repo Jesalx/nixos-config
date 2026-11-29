@@ -1,0 +1,45 @@
+# Noctalia config, symlinked to ~/.config/noctalia by modules/home/gui/niri.nix.
+# Settings changed in Noctalia's UI land in ~/.local/state/noctalia/settings.toml,
+# which overrides this file. Copy anything worth keeping here and delete it there.
+
+[bar.default]
+center = [ "media" ]
+end = [ "tray", "notifications", "volume", "control-center", "clock", "date" ]
+start = [ "workspaces" ]
+
+[idle.behavior.lock]
+enabled = true
+timeout = 240
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 480
+
+[location]
+auto_locate = true
+
+[shell]
+show_close_buttons = false
+
+    [shell.animation]
+    speed = 2.0
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+mode = "dark"
+pure_black_dark = true
+source = "builtin"
+wallpaper_scheme = "m3-content"
+
+[wallpaper.default]
+path = "/home/jesal/nixos-config/dotfiles/wallpaper/black.png"
+
+[wallpaper.monitors.DP-2]
+path = "/home/jesal/nixos-config/dotfiles/wallpaper/black.png"
+
+[wallpaper.monitors.HDMI-A-1]
+path = "/home/jesal/nixos-config/dotfiles/wallpaper/black.png"
+
+[weather]
+unit = "imperial"
