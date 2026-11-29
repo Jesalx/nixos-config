@@ -79,8 +79,11 @@ this pattern for editor/tool configs you iterate on frequently.
 The desktop is niri with the `noctalia` shell, which provides the bar,
 launcher, notifications, wallpaper, lock and idle handling. tuigreet lists
 sessions via `--sessions`. The niri config is `dotfiles/niri/config.kdl`
-(symlinked, validate with `niri validate -c`); noctalia's own settings live in
-its runtime config (`~/.local/state/noctalia/settings.toml`), not Nix.
+(symlinked, validate with `niri validate -c`). Noctalia's config is
+`dotfiles/noctalia/config.toml` (symlinked to `~/.config/noctalia`, validate with
+`noctalia config validate`). Settings changed in its UI go to
+`~/.local/state/noctalia/settings.toml`, which overrides the repo file, so copy
+anything worth keeping into `config.toml` and delete it from the state file.
 
 ### Secrets stay out of the flake
 

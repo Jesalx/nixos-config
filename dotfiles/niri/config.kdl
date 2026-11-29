@@ -15,7 +15,7 @@ input {
     touchpad {
         // natural-scroll is off by default
     }
-    focus-follows-mouse
+    focus-follows-mouse max-scroll-amount="0%"
 }
 
 output "HDMI-A-1" {
