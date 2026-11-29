@@ -78,7 +78,7 @@ tasks:
         link "{{.DOTFILES}}/zsh/.zshrc"      "$HOME/.zshrc"
         link "{{.DOTFILES}}/nvim"            "$HOME/.config/nvim"
         link "{{.DOTFILES}}/herdr/config.toml" "$HOME/.config/herdr/config.toml"
-        for f in CLAUDE.md hooks rules skills settings.json statusline-command.sh; do
+        for f in CLAUDE.md agents hooks rules skills settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
       # Install CLI tools via Homebrew, skipping any already on PATH.
