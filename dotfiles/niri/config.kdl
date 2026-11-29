@@ -80,10 +80,10 @@ binds {
     Mod+Left { focus-column-or-monitor-left; }
     Mod+L { focus-column-or-monitor-right; }
     Mod+Right { focus-column-or-monitor-right; }
-    Mod+K { focus-window-or-monitor-up; }
-    Mod+Up { focus-window-or-monitor-up; }
-    Mod+J { focus-window-or-monitor-down; }
-    Mod+Down { focus-window-or-monitor-down; }
+    Mod+K { focus-window-or-workspace-up; }
+    Mod+Up { focus-window-or-workspace-up; }
+    Mod+J { focus-window-or-workspace-down; }
+    Mod+Down { focus-window-or-workspace-down; }
 
     // Move: sends the column to the neighbouring monitor at the edge
     Mod+Shift+H { move-column-left-or-to-monitor-left; }
