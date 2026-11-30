@@ -4,8 +4,12 @@ onboarding = false
 name = "terminal"
 auto_switch = false
 
+[theme.custom]
+active_row_bg = "#2e2c28"
+surface_dim = "#1c1b19"
+
 [ui]
-accent = "#7aa2f7"
+accent = "#2c78bf"
 agent_panel_sort = "priority"
 status_indicators = "symbols"
 sidebar_collapsed_mode = "hidden"
