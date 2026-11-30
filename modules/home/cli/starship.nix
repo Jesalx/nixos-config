@@ -11,6 +11,7 @@
     programs.starship.settings = {
       add_newline = false;
       format = "$all";
+      command_timeout = 1000;
 
       username = {
         style_user = "green bold";
