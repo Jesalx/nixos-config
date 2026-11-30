@@ -184,7 +184,12 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
       -- Tools
       'tree-sitter-cli',
     }
-    require('mason-tool-installer').setup({ ensure_installed = ensure_installed })
+    require('mason-tool-installer').setup({
+      ensure_installed = ensure_installed,
+      -- Keep tools current so e.g. gopls can read a newer Go toolchain's export data
+      auto_update = true,
+      debounce_hours = 24,
+    })
 
     -- Copilot helper function
     local function get_copilot_client()
