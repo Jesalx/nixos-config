@@ -27,6 +27,12 @@ name = "terminal"
 spawn_when_empty = "sh -c 'ghostty & helium-browser --new-window'"
 layout.mode = "dwindle"
 
+[[scratchpad]]
+name = "discord"
+spawn_when_empty = "discord"
+hide_when_empty = true
+layout.mode = "dwindle"
+
 [output.DP-2]
 mode = "2560x1440@359.979"
 vrr = "fullscreen"
@@ -106,6 +112,7 @@ default_focused = false
 "Mod+9" = "workspace-switch 9 --output DP-2"
 # Second monitor has a single workspace; 0 jumps to it, like Hyprland's old setup.
 "Mod+0" = "workspace-switch 1 --output HDMI-A-1"
+"Mod+D" = "scratchpad-toggle discord"
 "Mod+S" = "scratchpad-toggle terminal"
 "Mod+Shift+S" = "window-move-to-scratchpad terminal"
 "Mod+Shift+1" = "window-move-to-workspace 1 --output DP-2"

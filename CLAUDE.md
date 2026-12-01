@@ -16,7 +16,8 @@ This repo uses [Task](https://taskfile.dev) (`task <name>`); all tasks run
 
 - `task test` — build the config without activating (`nh os test`).
 - `task switch` — build and activate (`nh os switch`).
-- `task update` — update the flake lockfile and switch (`nh os switch -u`).
+- `task update` — bump custom packages (`task update:packages`), update the
+  flake lockfile and switch (`nh os switch -u`).
   Use `task update:fallback` if binary substitutes fail and you need to build
   from source.
 - `task lint` — the full check suite (run before proposing a change is done):
@@ -117,4 +118,6 @@ must be backed up separately.
 
 `packages/<name>/default.nix` holds derivations for things not in nixpkgs (e.g.
 the Helium browser AppImage). Surface them to the system through an overlay in
-`flake.nix` and the `nixpkgs.overlays` list in `configuration.nix`.
+`flake.nix` and the `nixpkgs.overlays` list in `configuration.nix`. Each package
+that tracks upstream releases has an `update.sh` beside it (`curl` + `jq`), called
+from `task update:packages`; add new ones there.

@@ -12,16 +12,23 @@ tasks:
     cmds:
       - git add --intent-to-add .
       - nh os switch --hostname default .
-  update:
-    desc: Update flake lockfile and apply changes
+  update:packages:
+    desc: Bump custom packages (packages/) to their latest upstream releases
     dir: /home/jesal/nixos-config
     cmds:
+      - packages/helium/update.sh
+  update:
+    desc: Update flake lockfile and custom packages, then apply changes
+    dir: /home/jesal/nixos-config
+    cmds:
+      - task: update:packages
       - git add --intent-to-add .
       - nh os switch -u --hostname default .
   update:fallback:
-    desc: Update flake lockfile and apply changes, building from source if substitutes fail
+    desc: Update flake lockfile and custom packages and apply changes, building from source if substitutes fail
     dir: /home/jesal/nixos-config
     cmds:
+      - task: update:packages
       - git add --intent-to-add .
       - nh os switch -u --hostname default . -- --fallback
   lint:
