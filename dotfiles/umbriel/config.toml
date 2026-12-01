@@ -1,0 +1,116 @@
+# Umbriel config. Keybinds mirror the previous niri/Hyprland setup where Umbriel
+# has an equivalent. Symlinked into ~/.config/umbriel by modules/home/gui/umbriel.nix.
+# Validate with `umbriel config validate`.
+
+[general]
+autostart = ["noctalia", "ghostty", "helium-browser"]
+mod_key = "Super"
+
+[input.keyboard]
+layout = "us"
+options = "ctrl:nocaps"
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.2
+
+[input.focus]
+follows_mouse = "always"
+
+[output.HDMI-A-1]
+scale = 1.5
+position = [0, 0]
+
+[output.DP-2]
+mode = "2560x1440@359.979"
+vrr = "fullscreen"
+
+[layout]
+mode = "dwindle"
+gap = 5
+
+[layout.struts]
+left = 3
+right = 3
+top = 3
+bottom = 3
+
+[appearance]
+border_width = 2
+corner_radius = 10
+prefer_no_csd = true
+
+[appearance.shadow]
+enabled = true
+
+# Umbriel has no border gradient, so use the gradient's end color.
+[colors.border]
+focused = "#3772ffff"
+unfocused = "#595959ff"
+
+[[window_rule]]
+match.app_id = "^steam$"
+default_output = "DP-2"
+default_workspace = 2
+default_focused = false
+
+[keybinds]
+"Mod+Return" = "spawn ghostty"
+"Mod+B" = "spawn helium-browser --new-window"
+"Mod+E" = "spawn nautilus"
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Ctrl+L" = "spawn noctalia msg session lock"
+"Mod+Q" = "window-close"
+"Mod+V" = "window-toggle-floating"
+"Mod+F" = "window-toggle-fullscreen"
+"Mod+M" = "window-toggle-maximize"
+"Mod+P" = "spawn noctalia msg screenshot-region"
+
+# Focus
+"Mod+H" = "window-focus-left"
+"Mod+Left" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+Right" = "window-focus-right"
+"Mod+K" = "window-focus-up"
+"Mod+Up" = "window-focus-up"
+"Mod+J" = "window-focus-down"
+"Mod+Down" = "window-focus-down"
+
+"Mod+Comma" = "output-focus-left"
+"Mod+Semicolon" = "output-focus-right"
+
+# Move: crosses to the neighbouring monitor at the edge
+"Mod+Shift+H" = "window-move-or-output-left"
+"Mod+Shift+Left" = "window-move-or-output-left"
+"Mod+Shift+L" = "window-move-or-output-right"
+"Mod+Shift+Right" = "window-move-or-output-right"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+Down" = "window-move-down"
+
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+0" = "workspace-switch 10"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
+"Mod+Shift+0" = "window-move-to-workspace 10"
+
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Ctrl+Right" = "workspace-next"
+"Ctrl+Left" = "workspace-previous"

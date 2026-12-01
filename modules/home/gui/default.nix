@@ -1,11 +1,11 @@
 {lib, ...}: {
   imports = [
-    ./niri.nix
+    ./umbriel.nix
     ./theme.nix
     ./firefox.nix
   ];
 
-  niri.enable = lib.mkDefault true;
+  umbriel.enable = lib.mkDefault true;
   theme.enable = lib.mkDefault true;
   firefox.enable = lib.mkDefault true;
 }

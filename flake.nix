@@ -21,6 +21,9 @@
 
     # herdr terminal multiplexer (not in nixpkgs; keeps its own pinned nixpkgs)
     herdr.url = "github:herdrdev/herdr";
+
+    # Umbriel compositor (do not follow our nixpkgs, or the noctalia cachix cache misses)
+    umbriel.url = "github:noctalia-dev/umbriel";
   };
 
   outputs = {

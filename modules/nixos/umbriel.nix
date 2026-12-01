@@ -2,13 +2,23 @@
   pkgs,
   lib,
   config,
+  inputs,
   ...
 }: {
+  imports = [inputs.umbriel.nixosModules.default];
+
   options = {
-    niri.enable = lib.mkEnableOption "enables niri";
+    umbriel.enable = lib.mkEnableOption "enables umbriel";
   };
-  config = lib.mkIf config.niri.enable {
-    programs.niri.enable = true;
+  config = lib.mkIf config.umbriel.enable {
+    programs.umbriel.enable = true;
+
+    # Prebuilt umbriel binaries. The flake input must not follow our nixpkgs
+    # or the cache will not match.
+    nix.settings = {
+      extra-substituters = ["https://noctalia.cachix.org"];
+      extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
+    };
 
     security.polkit.enable = true;
 
@@ -26,9 +36,9 @@
       };
     };
 
+    # The umbriel module installs xdg-desktop-portal-umbriel for screencasting.
     xdg.portal.enable = true;
-    # Niri screencasting goes through the GNOME portal.
-    xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-gnome pkgs.xdg-desktop-portal-gtk];
+    xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-gtk];
 
     environment.systemPackages = with pkgs; [
       libnotify

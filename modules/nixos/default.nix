@@ -4,14 +4,14 @@
   ...
 }: {
   imports = [
-    ./niri.nix
+    ./umbriel.nix
     ./steam.nix
     ./nh.nix
     ./microcode.nix
     ./dns.nix
   ];
 
-  niri.enable = lib.mkDefault true;
+  umbriel.enable = lib.mkDefault true;
   steam.enable = lib.mkDefault true;
   nh.enable = lib.mkDefault true;
   microcode.enable = lib.mkDefault false;

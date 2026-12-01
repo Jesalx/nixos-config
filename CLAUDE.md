@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Overview
 
 Personal NixOS configuration flake for a single x86 desktop (hostname `nixos`,
-AMD CPU/GPU, niri/Wayland desktop). Built with `nixpkgs` unstable +
+AMD CPU/GPU, Umbriel/Wayland desktop). Built with `nixpkgs` unstable +
 `home-manager` (as a NixOS module). A shared `dotfiles/` tree also supports
 bootstrapping a bare macOS machine without Nix.
 
@@ -89,10 +89,12 @@ so the shared settings work under any username; re-check it after reinstalling.
 
 ### Desktop session
 
-The desktop is niri with the `noctalia` shell, which provides the bar,
+The desktop is the Umbriel compositor (`umbriel` flake input, dwindle layout)
+with the `noctalia` shell, which provides the bar,
 launcher, notifications, wallpaper, lock and idle handling. tuigreet lists
-sessions via `--sessions`. The niri config is `dotfiles/niri/config.kdl`
-(symlinked, validate with `niri validate -c`). Noctalia's config is
+sessions via `--sessions`. The Umbriel config is `dotfiles/umbriel/config.toml`
+(symlinked, validate with `umbriel config validate`). Do not set
+`inputs.umbriel.inputs.nixpkgs.follows`, it breaks the noctalia cachix cache. Noctalia's config is
 `dotfiles/noctalia/config.toml` (symlinked to `~/.config/noctalia`, validate with
 `noctalia config validate`). Settings changed in its UI go to
 `~/.local/state/noctalia/settings.toml`, which overrides the repo file, so copy

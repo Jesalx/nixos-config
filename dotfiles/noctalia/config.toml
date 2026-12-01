@@ -1,4 +1,4 @@
-# Noctalia config, symlinked to ~/.config/noctalia by modules/home/gui/niri.nix.
+# Noctalia config, symlinked to ~/.config/noctalia by modules/home/gui/umbriel.nix.
 # Settings changed in Noctalia's UI land in ~/.local/state/noctalia/settings.toml,
 # which overrides this file. Copy anything worth keeping here and delete it there.
 
