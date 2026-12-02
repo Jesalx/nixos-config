@@ -5,6 +5,7 @@
 [general]
 autostart = ["noctalia", "ghostty", "helium-browser"]
 mod_key = "Super"
+show_cheatsheet = false
 
 [input.keyboard]
 layout = "us"
