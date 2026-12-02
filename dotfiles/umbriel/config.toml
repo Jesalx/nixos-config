@@ -36,6 +36,8 @@ layout.mode = "dwindle"
 [output.DP-2]
 mode = "2560x1440@359.979"
 vrr = "fullscreen"
+# Fixed set so empty workspaces are not pruned and numbers stay put.
+workspaces = 9
 
 [layout]
 mode = "dwindle"
