@@ -2,7 +2,6 @@
 name: tidy
 description: Scan code for idiomatic improvements, cleanup, and best practices. Present findings without making changes.
 user-invocable: true
-disable-model-invocation: true
 argument-hint: [file, package, or description of scope]
 allowed-tools: Read, Grep, Glob, Bash(jj diff *), Bash(jj log *), Bash(git diff *), Bash(git log *)
 ---
