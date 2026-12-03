@@ -3,7 +3,7 @@
 # Validate with `umbriel config validate`.
 
 [general]
-autostart = ["noctalia", "ghostty", "helium-browser"]
+autostart = ["noctalia", "ghostty", "helium-browser", "steam"]
 mod_key = "Super"
 show_cheatsheet = false
 

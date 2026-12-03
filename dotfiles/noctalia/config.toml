@@ -13,7 +13,7 @@ timeout = 240
 
 [idle.behavior.screen-off]
 enabled = true
-timeout = 480
+timeout = 360
 
 [location]
 auto_locate = true
