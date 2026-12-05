@@ -101,6 +101,11 @@ sessions via `--sessions`. The Umbriel config is `dotfiles/umbriel/config.toml`
 `~/.local/state/noctalia/settings.toml`, which overrides the repo file, so copy
 anything worth keeping into `config.toml` and delete it from the state file.
 
+Steam runs outside the IVPN tunnel: Umbriel autostarts `ivpn exclude steam`, and
+`modules/home/gui/steam-vpn-exclude.nix` rewrites its desktop entry to match.
+IVPN login, `autoconnect -on_launch` and `splittun -on` are daemon state set by
+hand with the `ivpn` CLI.
+
 ### Secrets stay out of the flake
 
 This repo is public (GitHub + GitLab). Anything committed is published, and a
