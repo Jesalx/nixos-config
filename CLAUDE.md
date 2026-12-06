@@ -11,8 +11,9 @@ bootstrapping a bare macOS machine without Nix.
 
 ## Commands
 
-This repo uses [Task](https://taskfile.dev) (`task <name>`); all tasks run
-`git add --intent-to-add .` first because a flake only sees files git tracks.
+This repo uses [Task](https://taskfile.dev) (`task <name>`); the build tasks
+(`test`, `switch`, `update`, `update:fallback`) depend on an internal `track` task
+that runs `git add --intent-to-add .`, because a flake only sees files git tracks.
 
 - `task test` — build the config without activating (`nh os test`).
 - `task switch` — build and activate (`nh os switch`).
@@ -32,7 +33,7 @@ Raw equivalents: `nixos-rebuild switch --flake .#default` or `nh os switch`.
 ## Architecture
 
 `flake.nix` is the single entry point. It defines:
-- `userConfig` — a small attrset (`user`, `hostName`, `gitEmail`, `profile`)
+- `userConfig` — a small attrset (`user`, `hostName`, `gitEmail`)
   threaded to every module via `specialArgs` / `extraSpecialArgs`, so hardcoded
   usernames/paths should instead read from `userConfig`.
 - `overlays.helium` — exposes `packages/helium` as `pkgs.helium`.

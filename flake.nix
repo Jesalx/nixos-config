@@ -34,12 +34,9 @@
   } @ inputs: let
     inherit (self) outputs;
     userConfig = {
-      default = {
-        profile = "default";
-        user = "jesal";
-        hostName = "nixos";
-        gitEmail = "mail@jesal.dev";
-      };
+      user = "jesal";
+      hostName = "nixos";
+      gitEmail = "mail@jesal.dev";
     };
     overlays = {
       helium = final: _: {
@@ -53,10 +50,7 @@
 
     nixosConfigurations = {
       default = nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs outputs;
-          userConfig = userConfig.default;
-        };
+        specialArgs = {inherit inputs outputs userConfig;};
         modules = [./hosts/default/configuration.nix];
       };
     };

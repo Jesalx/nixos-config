@@ -8,7 +8,8 @@ file="$(dirname "$(readlink -f "$0")")/default.nix"
 
 api() { curl -fsSL "https://api.github.com/repos/$repo/$1"; }
 
-latest=$(api releases/latest | jq -r .tag_name)
+release=$(api releases/latest)
+latest=$(jq -r .tag_name <<<"$release")
 current=$(sed -nE 's/^  version = "(.*)";/\1/p' "$file")
 
 if [ "$latest" = "$current" ]; then
@@ -19,8 +20,7 @@ fi
 # Prints the SRI hash of the release's AppImage for a given arch.
 sri_hash() {
   local digest
-  digest=$(api "releases/tags/$latest" |
-    jq -r ".assets[] | select(.name == \"helium-$latest-$1.AppImage\") | .digest")
+  digest=$(jq -r ".assets[] | select(.name == \"helium-$latest-$1.AppImage\") | .digest" <<<"$release")
   [ -n "$digest" ] || { echo "no AppImage digest for $1 in $latest" >&2; exit 1; }
   nix hash convert --hash-algo sha256 --from base16 --to sri "${digest#sha256:}"
 }

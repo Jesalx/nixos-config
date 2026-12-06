@@ -7,7 +7,6 @@
   userConfig,
   ...
 }: {
-  # You can import other NixOS modules here
   imports = [
     inputs.hardware.nixosModules.common-cpu-amd
     inputs.hardware.nixosModules.common-gpu-amd
@@ -33,11 +32,7 @@
       outputs.overlays.helium
       inputs.neovim-nightly-overlay.overlays.default
     ];
-    # Configure your nixpkgs instance
-    config = {
-      # Allow unfree packages
-      allowUnfree = true;
-    };
+    config.allowUnfree = true;
   };
 
   nix = let
@@ -63,22 +58,21 @@
     nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
   };
 
-  # Set your time zone.
   time.timeZone = "America/New_York";
 
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    extraLocaleSettings = {
+      LC_ADDRESS = "en_US.UTF-8";
+      LC_IDENTIFICATION = "en_US.UTF-8";
+      LC_MEASUREMENT = "en_US.UTF-8";
+      LC_MONETARY = "en_US.UTF-8";
+      LC_NAME = "en_US.UTF-8";
+      LC_NUMERIC = "en_US.UTF-8";
+      LC_PAPER = "en_US.UTF-8";
+      LC_TELEPHONE = "en_US.UTF-8";
+      LC_TIME = "en_US.UTF-8";
+    };
   };
 
   networking = {
@@ -107,16 +101,13 @@
     extraSpecialArgs = {
       inherit inputs outputs userConfig;
     };
-    users = {
-      ${userConfig.user} = import ./home.nix;
-    };
+    users.${userConfig.user} = ./home.nix;
   };
 
   services = {
     xserver = {
       enable = true;
       xkb.layout = "us";
-      xkb.variant = "";
     };
     greetd = {
       enable = true;
@@ -139,10 +130,7 @@
 
   programs = {
     zsh.enable = true;
-    nix-ld = {
-      enable = true;
-      libraries = with pkgs; [];
-    };
+    nix-ld.enable = true;
   };
 
   environment.systemPackages = with pkgs; [
@@ -165,8 +153,10 @@
   };
 
   # Allow access to keyboards
-  hardware.keyboard.qmk.enable = true;
-  hardware.keyboard.zsa.enable = true;
+  hardware.keyboard = {
+    qmk.enable = true;
+    zsa.enable = true;
+  };
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   system.stateVersion = "24.05";

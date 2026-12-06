@@ -1,39 +1,40 @@
 version: '3'
+vars:
+  HOST: default
 tasks:
+  # A flake only sees git-tracked files, so mark new files before building.
+  track:
+    internal: true
+    cmds:
+      - git add --intent-to-add .
   test:
     desc: Build the configuration without activating it
-    dir: /home/jesal/nixos-config
+    deps: [track]
     cmds:
-      - git add --intent-to-add .
-      - nh os test --hostname default .
+      - nh os test --hostname {{.HOST}} .
   switch:
     desc: Build and activate the configuration
-    dir: /home/jesal/nixos-config
+    deps: [track]
     cmds:
-      - git add --intent-to-add .
-      - nh os switch --hostname default .
+      - nh os switch --hostname {{.HOST}} .
   update:packages:
     desc: Bump custom packages (packages/) to their latest upstream releases
-    dir: /home/jesal/nixos-config
     cmds:
       - packages/helium/update.sh
   update:
     desc: Update flake lockfile and custom packages, then apply changes
-    dir: /home/jesal/nixos-config
+    deps: [track]
     cmds:
       - task: update:packages
-      - git add --intent-to-add .
-      - nh os switch -u --hostname default .
+      - nh os switch -u --hostname {{.HOST}} .
   update:fallback:
     desc: Update flake lockfile and custom packages and apply changes, building from source if substitutes fail
-    dir: /home/jesal/nixos-config
+    deps: [track]
     cmds:
       - task: update:packages
-      - git add --intent-to-add .
-      - nh os switch -u --hostname default . -- --fallback
+      - nh os switch -u --hostname {{.HOST}} . -- --fallback
   lint:
     desc: Run formatting and linting checks
-    dir: /home/jesal/nixos-config
     cmds:
       - alejandra --check .
       - statix check --ignore 'hosts/default/hardware-configuration.nix' .
@@ -44,7 +45,6 @@ tasks:
       - nix flake check --no-build
   clean:
     desc: Clean old generations and run garbage collection
-    dir: /home/jesal/nixos-config
     cmds:
       - nh clean all --keep-since 7d --keep 10
   zsh:update:
