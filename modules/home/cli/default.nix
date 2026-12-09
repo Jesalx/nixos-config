@@ -15,6 +15,7 @@
     ./git.nix
     ./herdr.nix
     ./jujutsu.nix
+    ./llama-cpp.nix
     ./neovim.nix
     ./ranger.nix
     ./starship.nix
@@ -31,6 +32,7 @@
   herdr.enable = lib.mkDefault true;
   jujutsu.enable = lib.mkDefault true;
   ghostty.enable = lib.mkDefault true;
+  llama-cpp.enable = lib.mkDefault true;
   direnv.enable = lib.mkDefault true;
   lazygit.enable = lib.mkDefault true;
   neovim.enable = lib.mkDefault true;
