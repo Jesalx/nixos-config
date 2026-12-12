@@ -127,3 +127,14 @@ the Helium browser AppImage). Surface them to the system through an overlay in
 `flake.nix` and the `nixpkgs.overlays` list in `configuration.nix`. Each package
 that tracks upstream releases has an `update.sh` beside it (`curl` + `jq`), called
 from `task update:packages`; add new ones there.
+
+### Local LLM
+
+`modules/home/cli/llama-cpp.nix` installs `llama-cpp-vulkan` and defines the
+`qwen` alias (Unsloth UD-Q4_K_XL, 256K context, 8-bit KV cache, no MTP). Model
+weights come from Hugging Face on first run via `-hf` into `~/.cache/huggingface`.
+The alias also passes `--ple` with the 41 GB BF16 engram table, which is downloaded
+by hand to `~/.local/share/llama.cpp/` from
+`https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/engram/Qwen4-35B-A3B-engram-BF16.gguf_file`
+(verify against the sha256 listed by the Hugging Face API). Like the DNS file above,
+it is not reproducible by Nix; the alias fails fast if the file is missing.
