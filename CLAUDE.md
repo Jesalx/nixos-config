@@ -9,6 +9,13 @@ AMD CPU/GPU, Umbriel/Wayland desktop). Built with `nixpkgs` unstable +
 `home-manager` (as a NixOS module). A shared `dotfiles/` tree also supports
 bootstrapping a bare macOS machine without Nix.
 
+## Machine specs
+
+- CPU: AMD Ryzen 7 7800X3D (8 cores / 16 threads, AVX-512)
+- GPU: AMD Radeon RX 7900 XTX, 24 GB VRAM (Vulkan/RADV)
+- RAM: 64 GB DDR5
+- Disk: 2 TB NVMe
+
 ## Commands
 
 This repo uses [Task](https://taskfile.dev) (`task <name>`); the build tasks
