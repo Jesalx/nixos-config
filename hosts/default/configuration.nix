@@ -87,7 +87,6 @@
       extraGroups = [
         "wheel"
         "networkmanager"
-        "docker"
         "audio"
       ];
       shell = pkgs.zsh;
@@ -105,10 +104,6 @@
   };
 
   services = {
-    xserver = {
-      enable = true;
-      xkb.layout = "us";
-    };
     greetd = {
       enable = true;
       settings.default_session = {
@@ -142,9 +137,10 @@
     ivpn-ui
   ];
 
-  # Docker
-  virtualisation.docker = {
+  # Rootless containers; dockerCompat provides a `docker` alias for podman.
+  virtualisation.podman = {
     enable = true;
+    dockerCompat = true;
     autoPrune.enable = true;
   };
 

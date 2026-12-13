@@ -9,8 +9,6 @@
   };
   config = lib.mkIf config.development.enable {
     home.packages = with pkgs; [
-      docker
-      podman
       opencode
       codex
       gh
