@@ -9,7 +9,7 @@
   };
   config = lib.mkIf config.go.enable {
     home.packages = with pkgs; [
-      go_1_26
+      go_1_27
       gopls
       gofumpt
       golangci-lint

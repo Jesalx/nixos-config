@@ -65,7 +65,7 @@ on it. Note options live at the config root (e.g. `go.enable`), NOT under
 { pkgs, lib, config, ... }: {
   options.go.enable = lib.mkEnableOption "enables Go development tools";
   config = lib.mkIf config.go.enable {
-    home.packages = with pkgs; [ go_1_26 gopls ];
+    home.packages = with pkgs; [ go_1_27 gopls ];
   };
 }
 ```
