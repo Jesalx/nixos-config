@@ -6,16 +6,16 @@
   makeDesktopItem,
 }: let
   pname = "helium-browser";
-  version = "0.23.1.1";
+  version = "0.23.3.1";
 
   architectures = {
     "x86_64-linux" = {
       arch = "x86_64";
-      hash = "sha256-wnixBfFwhBQCVGAizUwTXXyxfsbfLhK9olcHcfwMsLY=";
+      hash = "sha256-2Xxfcx017x7F1S7w1cErx8FFkMgvWcKZdZG8EKZOt7Q=";
     };
     "aarch64-linux" = {
       arch = "arm64";
-      hash = "sha256-0bmYfjVev31rRZOQcoL+tQ4E3SEJb5I1kR0zi1p+31g=";
+      hash = "sha256-nm/ivGvYRNReI/hVNBMsz+phUNZOkqk5+mzaW+BPJqM=";
     };
   };
 
