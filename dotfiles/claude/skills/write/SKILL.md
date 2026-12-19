@@ -6,7 +6,7 @@ argument-hint: [what to write, or a path to revise]
 
 The writing rule governs the words throughout. This skill adds the process
 for a document: decide what it must say, draft it in an order that serves the
-reader, then revise and test it. If the writing rule is not in context, read
+reader, then revise it. If the writing rule is not in context, read
 `~/.claude/rules/writing.md` before starting.
 
 ## Task
@@ -62,19 +62,6 @@ that will be cut is wasted work.
 5. **Tells**: sweep for the writing rule's tells.
 6. **Facts**: compare against the brief and the sources. Every number, quote,
    name and claim must survive unchanged.
-
-## 5. Reader test
-
-For documents over about 500 words, or when the user asks, test the draft on a
-reader without your context. The user has authorized spawning a subagent for
-this test; do not skip it. If you cannot spawn one (for example, when running
-inside a subagent), say in your output that the reader test was skipped. Write three to five questions the intended reader
-would need answered. Give a fresh subagent only the document and those
-questions. Tell it to answer from the document alone, without reading files or
-using other tools, then to name anything ambiguous and any knowledge the
-document assumes. Each wrong or uncertain answer marks a passage
-to revise. Repeat until the answers are correct and the subagent reports no
-new gaps.
 
 ## Output
 

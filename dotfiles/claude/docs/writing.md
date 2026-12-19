@@ -21,7 +21,7 @@ The surveyed guides overlap heavily, which is why the rule can be short.
 | [Gopen and Swan, "The Science of Scientific Writing" (1990)](https://www.cs.columbia.edu/~djhsu/coms6998-f17/science-of-writing.pdf) | Familiar information at the start of a sentence, new at the end; subject near verb; one function per unit. |
 | [Roasbeef technical-writing](https://github.com/Roasbeef/beefstack/blob/main/skills/technical-writing/SKILL.md) (after Pinker, *The Sense of Style*) | Classic style as the default; the curse of knowledge as the root problem; passives kept where they belong; the delete test ("does a fact disappear, or only a feeling?"). |
 | [Nanda, advice on writing ML papers](https://www.lesswrong.com/posts/eJGptPbbFPZGLpjsp/highly-opinionated-advice-on-how-to-write-ml-papers) | Compress to one to three claims before drafting; "precision, not obfuscation"; graded claims; inform rather than persuade. |
-| [Anthropic doc-coauthoring](https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md) | The brief (reader, purpose, form); reader testing with a fresh subagent. |
+| [Anthropic doc-coauthoring](https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md) | The brief (reader, purpose, form). |
 | [blader/humanizer](https://cdn.jsdelivr.net/gh/blader/humanizer@main/SKILL.md) and similar | The short tells list; the rule that numbers, quotes and claims survive every edit. |
 | [Bezos, 2017 shareholder letter](https://www.aboutamazon.com/news/company-news/2017-letter-to-shareholders) | Narrative prose over slides; revise after setting a draft aside. |
 
@@ -61,12 +61,14 @@ uniformity, so the tells list is short and allows a flagged word when it is
 the right one.
 
 Revision runs from structure down to words, since polishing a sentence in a
-section that will be cut wastes effort. Reader testing applies only to
-documents over about 500 words, where its cost is justified. The skill states
-that the user authorized the subagent, because Claude Code's default is not to
-spawn one unprompted, and the test was skipped once for that reason. The
-subagent answers from the document alone; with file access it could fill gaps
-from the code and hide them.
+section that will be cut wastes effort.
+
+The skill uses no subagents, so it runs the same anywhere, including inside a
+subagent. An earlier version ended with a reader test borrowed from
+doc-coauthoring: a fresh subagent answered questions from the document alone,
+exposing gaps the author could not see. It was removed to keep the setup
+simple. It needed a subagent, which is unavailable when the skill itself runs
+inside one, and its value was never measured.
 
 Claude may invoke the skill without being asked. Its description limits it to
 documents longer than a few paragraphs and leaves shorter prose to the rule.
@@ -92,10 +94,6 @@ a chat reply added an unrequested example. The rule's demands to cite every
 claim and to give concrete examples probably caused both, so the rule now
 requires examples to be true or marked hypothetical and forbids invented
 citations.
-
-The test also showed that the reader test cannot run when the skill itself runs
-inside a subagent, which has no tool for spawning another. The skill now says so
-in its output instead of skipping the test silently.
 
 The evidence is weak. Four tasks with one judge each cannot separate a real
 effect from noise. The judges were the same model family as the writers. The
