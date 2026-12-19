@@ -28,8 +28,9 @@ The surveyed guides overlap heavily, which is why the rule can be short.
 ## What was left out
 
 Roasbeef's skill requires reading about 1,600 lines of references before every
-edit. Most of that is worked examples, and the skill keeps one before/after
-example instead. Strunk's *Elements of Style*, packaged by
+edit. Most of that is worked examples, and the rule keeps one before/after
+example instead, since models imitate examples more reliably than they follow
+descriptions. Strunk's *Elements of Style*, packaged by
 [obra](https://raw.githubusercontent.com/obra/the-elements-of-style/HEAD/README.md),
 costs about 12,000 tokens and adds nothing the sources above do not cover.
 
@@ -61,7 +62,11 @@ the right one.
 
 Revision runs from structure down to words, since polishing a sentence in a
 section that will be cut wastes effort. Reader testing applies only to
-documents over about 500 words, where its cost is justified.
+documents over about 500 words, where its cost is justified. The skill states
+that the user authorized the subagent, because Claude Code's default is not to
+spawn one unprompted, and the test was skipped once for that reason. The
+subagent answers from the document alone; with file access it could fill gaps
+from the code and hide them.
 
 Claude may invoke the skill without being asked. Its description limits it to
 documents longer than a few paragraphs and leaves shorter prose to the rule.

@@ -20,6 +20,7 @@ conventions; these rules govern the words.
   plain word would lose meaning.
 - Assume the reader lacks your context. Define a term the first time it
   matters.
+- When an abstract statement could be misread, give a concrete example.
 
 ## Sentences and paragraphs
 
@@ -40,7 +41,20 @@ conventions; these rules govern the words.
 
 - For each sentence, ask whether a fact disappears if it goes, or only a
   feeling. Delete the ones that carry only a feeling.
-- Do not announce, summarize or restate. Say the thing once, where it belongs.
+- Do not announce what you will say or repeat what you said. Say each thing
+  once, where it belongs.
+
+## Example
+
+> Most requests never reach the database: the cache answers 94% of them. The
+> eviction policy matters more than cache size. Doubling memory raised the hit
+> rate by 2 points, while switching from LRU to LFU raised it by 11.
+
+Not:
+
+> It is worth noting that the caching layer plays a crucial role in the overall
+> performance of the system. There are several factors that contribute to this,
+> including memory usage, eviction strategy, and network latency.
 
 ## Tells
 
@@ -48,7 +62,12 @@ Remove these, but keep a flagged word when it is the right word in context.
 Applied mechanically, these rules produce their own monotony.
 
 - Signposting: "In this section", "Let's explore", "Here's the thing", "In
-  conclusion", a closing line that repeats the opening.
+  conclusion".
+- Chat residue: "Great question", "I hope this helps", "Let me know if you'd
+  like".
+- Staged reveals: "The catch?", "Here's the kicker", "The result?".
+- Trailing *-ing* phrases that add a vague interpretation: "..., highlighting
+  the importance of X".
 - Inflation: "crucial", "robust", "comprehensive", "seamless", "delve",
   "landscape", "pivotal", "plays a key role", "leverage".
 - Filler: "It's worth noting", "Importantly", "Notably", "In order to",

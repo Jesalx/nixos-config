@@ -6,7 +6,8 @@ argument-hint: [what to write, or a path to revise]
 
 The writing rule governs the words throughout. This skill adds the process
 for a document: decide what it must say, draft it in an order that serves the
-reader, then revise and test it.
+reader, then revise and test it. If the writing rule is not in context, read
+`~/.claude/rules/writing.md` before starting.
 
 ## Task
 
@@ -46,18 +47,6 @@ Material that does not goes to an appendix or out.
 - Cite the source of every factual claim: `file:line`, a link or a reference.
 - State limitations where they apply, not in a disclaimer at the end.
 
-A paragraph in the target register:
-
-> Most requests never reach the database: the cache answers 94% of them. The
-> eviction policy matters more than cache size. Doubling memory raised the hit
-> rate by 2 points, while switching from LRU to LFU raised it by 11.
-
-Not:
-
-> It is worth noting that the caching layer plays a crucial role in the overall
-> performance of the system. There are several factors that contribute to this,
-> including memory usage, eviction strategy, and network latency.
-
 ## 4. Revise
 
 Revise from the largest unit to the smallest. Fixing sentences in a section
@@ -77,10 +66,12 @@ that will be cut is wasted work.
 ## 5. Reader test
 
 For documents over about 500 words, or when the user asks, test the draft on a
-reader without your context. Write three to five questions the intended reader
+reader without your context. The user has authorized spawning a subagent for
+this test; do not skip it. Write three to five questions the intended reader
 would need answered. Give a fresh subagent only the document and those
-questions, and ask it to answer each, then to name anything ambiguous and any
-knowledge the document assumes. Each wrong or uncertain answer marks a passage
+questions. Tell it to answer from the document alone, without reading files or
+using other tools, then to name anything ambiguous and any knowledge the
+document assumes. Each wrong or uncertain answer marks a passage
 to revise. Repeat until the answers are correct and the subagent reports no
 new gaps.
 
