@@ -66,11 +66,6 @@
 - If a file looks like it holds secrets (`.env`, `credentials.json`, `*.pem`)
   or you find an exposed secret, flag it before staging or committing.
 
-## Writing Style
-
-- No em dashes in generated content, docs, or edits. Use commas, parentheses,
-  colons, or separate sentences.
-
 ## Verifying Claims
 
 - For factual claims about code behavior, storage, or data structures, verify

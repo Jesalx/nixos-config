@@ -1,21 +1,18 @@
-# Design: the write skill
+# Design: the writing rule and write skill
 
-_2026-12-17_
-
-The `write` skill teaches Claude to write documents in the register of good
-research writing: precise, plain and economical. It rests on three decisions.
-First, the major technical writing guides agree on about fifteen principles, so
-a single short file can carry them without reference material. Second, the skill
-leads with how to write well and treats AI tells as a brief final check. Third,
-its effect is still unmeasured. This document records the sources behind those
-decisions for whoever revises the skill next.
-
-Claude does not load this file. Only `SKILL.md` enters context when the skill
-runs, and `SKILL.md` does not reference this file.
+Claude's writing guidance has two parts. The rule `rules/writing.md` loads in
+every session and governs the words of all prose. The skill
+`skills/write/SKILL.md` adds a
+process for documents longer than a few paragraphs. The design rests on three
+decisions. First, the major technical writing guides agree on about fifteen
+principles, so one short rule can carry them without reference material.
+Second, the rule leads with how to write well and treats AI tells as a brief
+check. Third, the effect of both is still unmeasured. This document records the
+sources behind those decisions for whoever revises them next.
 
 ## Sources and what each contributed
 
-The surveyed guides overlap heavily, which is why the skill can be short.
+The surveyed guides overlap heavily, which is why the rule can be short.
 
 | Source | Contribution |
 |---|---|
@@ -47,7 +44,17 @@ source confirmed this, so the skill does not cite Amazon for those rules.
 
 ## Decisions
 
-The skill teaches positive principles first because tell lists fix symptoms.
+Principles live in an always-loaded rule and process lives in the skill.
+Before the split, a commit message or chat reply got none of the principles,
+because the skill triggers only on documents, while a three-sentence PR
+description got the full five-stage process. The rule costs context in every
+session, which the user judged worth paying. The rule governs words and leaves
+formatting (lists, headings, length) to the output style, so the two do not
+conflict. The skill relies on the rule being loaded and does not repeat it, so
+each principle has one home. The user's earlier em dash ban moved from global
+`CLAUDE.md` into the rule for the same reason.
+
+The rule teaches positive principles first because tell lists fix symptoms.
 Their authors also warn that applying every rule strictly produces a new
 uniformity, so the tells list is short and allows a flagged word when it is
 the right one.
@@ -57,14 +64,13 @@ section that will be cut wastes effort. Reader testing applies only to
 documents over about 500 words, where its cost is justified.
 
 Claude may invoke the skill without being asked. Its description limits it to
-documents and excludes chat replies, commit messages, code comments and
-structured output.
+documents longer than a few paragraphs and leaves shorter prose to the rule.
 
 ## Open items
 
-The skill's effect is untested. The planned check is to write two or three
-documents with the skill and with a plain "write concisely" prompt, then compare
-the results blind. A plain prompt is a strong baseline: a
+The effect of the rule and the skill is untested. The planned check is to write
+two or three pieces with them and with a plain "write concisely" prompt, then
+compare the results blind. A plain prompt is a strong baseline: a
 [benchmark of seven humanizer skills](https://medium.com/google-cloud/can-ai-fix-its-own-slop-i-tested-7-humanizer-skills-670d2f64d22c)
 reportedly found it cut AI tics by a third while leaving 92% of human text
 intact. That figure comes from search snippets, since the article could not be
