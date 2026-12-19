@@ -67,7 +67,8 @@ that will be cut is wasted work.
 
 For documents over about 500 words, or when the user asks, test the draft on a
 reader without your context. The user has authorized spawning a subagent for
-this test; do not skip it. Write three to five questions the intended reader
+this test; do not skip it. If you cannot spawn one (for example, when running
+inside a subagent), say in your output that the reader test was skipped. Write three to five questions the intended reader
 would need answered. Give a fresh subagent only the document and those
 questions. Tell it to answer from the document alone, without reading files or
 using other tools, then to name anything ambiguous and any knowledge the

@@ -20,7 +20,10 @@ conventions; these rules govern the words.
   plain word would lose meaning.
 - Assume the reader lacks your context. Define a term the first time it
   matters.
-- When an abstract statement could be misread, give a concrete example.
+- When an abstract statement could be misread, give a concrete example. An
+  example must be true or marked as hypothetical.
+- Cite only sources you have read. Never invent a citation, path or line
+  number.
 
 ## Sentences and paragraphs
 
@@ -64,7 +67,7 @@ Applied mechanically, these rules produce their own monotony.
 - Signposting: "In this section", "Let's explore", "Here's the thing", "In
   conclusion".
 - Chat residue: "Great question", "I hope this helps", "Let me know if you'd
-  like".
+  like", lead-in labels such as "Short answer:" or "Quick answer".
 - Staged reveals: "The catch?", "Here's the kicker", "The result?".
 - Trailing *-ing* phrases that add a vague interpretation: "..., highlighting
   the importance of X".
