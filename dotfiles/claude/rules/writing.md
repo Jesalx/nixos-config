@@ -42,8 +42,8 @@ conventions; these rules govern the words.
 
 ## Cutting
 
-- For each sentence, ask whether a fact disappears if it goes, or only a
-  feeling. Delete the ones that carry only a feeling.
+- For each sentence, ask whether a fact or a step of reasoning disappears if
+  it goes, or only a feeling. Delete the ones that carry only a feeling.
 - Do not announce what you will say or repeat what you said. Say each thing
   once, where it belongs.
 
