@@ -22,6 +22,7 @@ tasks:
     cmds:
       - packages/helium/update.sh
       - packages/claude-desktop/update.sh
+      - packages/claude-code/update.sh
   update:
     desc: Update flake lockfile and custom packages, then apply changes
     deps: [track]

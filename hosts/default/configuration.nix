@@ -31,6 +31,7 @@
     overlays = [
       outputs.overlays.helium
       outputs.overlays.claude-desktop
+      outputs.overlays.claude-code
       inputs.neovim-nightly-overlay.overlays.default
     ];
     config.allowUnfree = true;

@@ -140,6 +140,12 @@ poeck/claude-desktop-nix-flake). It patches `app.asar` with `perl`, which fails
 the build when Anthropic changes that code. An update can also add shared
 library dependencies (`pipewire` did), which `auto-patchelf` reports at build time.
 
+`packages/claude-code` holds only a release manifest. The `claude-code` overlay
+passes it to the nixpkgs derivation's `manifest` argument, so Claude Code tracks
+Anthropic's `latest` channel instead of nixpkgs. Updating only the flake lock
+(e.g. `nh os switch -u` without `task update`) leaves Claude Code at the
+manifest's version.
+
 ### Local LLM
 
 `modules/home/cli/llama-cpp.nix` installs `llama-cpp-vulkan` and defines the

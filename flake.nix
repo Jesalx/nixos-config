@@ -45,6 +45,12 @@
       claude-desktop = final: _: {
         claude-desktop = final.callPackage ./packages/claude-desktop {};
       };
+      # Tracks Anthropic's latest release instead of waiting for nixpkgs.
+      claude-code = _: prev: {
+        claude-code = prev.claude-code.override {
+          manifest = prev.lib.importJSON ./packages/claude-code/manifest.zst.json;
+        };
+      };
     };
   in {
     inherit overlays;
