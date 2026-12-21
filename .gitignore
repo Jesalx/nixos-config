@@ -20,3 +20,4 @@ dotfiles/claude/agents/grafana-investigator.md
 dotfiles/claude/agents/logs-investigator.md
 dotfiles/claude/skills/alb-logs/
 dotfiles/claude/skills/investigator-conventions/
+/result
