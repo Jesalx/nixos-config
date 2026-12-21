@@ -29,7 +29,7 @@
 
   desktopItem = makeDesktopItem {
     name = "Helium";
-    exec = pname;
+    exec = "${pname} %U";
     icon = pname;
     desktopName = "Helium";
     genericName = "Web Browser";

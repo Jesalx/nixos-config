@@ -33,6 +33,8 @@
       inputs.neovim-nightly-overlay.overlays.default
     ];
     config.allowUnfree = true;
+    # Zotero bundles this EOL Firefox runtime; drop once nixpkgs updates it.
+    config.permittedInsecurePackages = ["firefox-esr-140-bin-unwrapped-140.17.0esr"];
   };
 
   nix = let
