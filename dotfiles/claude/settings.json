@@ -1,6 +1,5 @@
 {
   "env": {
-    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
     "CLAUDE_CODE_NO_FLICKER": "1"
   },
   "attribution": {
@@ -18,6 +17,8 @@
       "WebSearch",
       "WebFetch(domain:raw.githubusercontent.com)",
       "WebFetch(domain:docs.anthropic.com)",
+      "WebFetch(domain:code.claude.com)",
+      "WebFetch(domain:platform.claude.com)",
       "WebFetch(domain:support.claude.com)",
       "Bash(go doc *)",
       "Bash(go fix *)",
@@ -32,6 +33,11 @@
       "Bash(git describe *)",
       "Bash(git diff *)",
       "Bash(jj diff *)",
+      "Bash(jj st *)",
+      "Bash(jj log *)",
+      "Bash(jj show *)",
+      "Bash(task lint)",
+      "Bash(task test)",
       "Bash(wc *)",
       "Bash(fd *)",
       "Bash(which *)",
