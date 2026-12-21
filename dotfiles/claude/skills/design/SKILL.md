@@ -40,7 +40,7 @@ and the key risks are addressed.
 Each turn, do three things:
 
 1. **Acknowledge what was decided** — When the user answers a question, briefly
-   confirm the decision ("Got it — so we'll use optimistic locking and surface
+   confirm the decision ("So we'll use optimistic locking and surface
    conflicts to the caller"). This builds a shared record.
 
 2. **Follow the thread** — Their answer may resolve one question but open
@@ -94,8 +94,8 @@ As questions get resolved, the conversation naturally shifts from big
 architectural questions to smaller details. When you notice this happening — or
 when the remaining open items are minor — say so:
 
-"I think the core design is solid. The remaining questions are about [X and Y]
-— want to nail those down now or leave them for implementation?"
+"I think the core design is solid. The remaining questions are about [X and Y].
+Do you want to settle those now or leave them for implementation?"
 
 The user might want to keep going or might say it's good enough. Either is fine.
 
@@ -110,19 +110,19 @@ Structure the summary as:
 
 ### Design: [feature/change name]
 
-**Goal** — One or two sentences on what this accomplishes.
+**Goal**: One or two sentences on what this accomplishes.
 
-**Decisions** — The key choices made during the conversation, stated as facts
+**Decisions**: The key choices made during the conversation, stated as facts
 (not questions). Group related decisions together. Include the reasoning when
 it's not obvious.
 
-**Edge cases and error handling** — Specific scenarios discussed and how they'll
+**Edge cases and error handling**: Specific scenarios discussed and how they'll
 be handled.
 
-**Out of scope** — Things explicitly deferred or excluded, so they don't creep
+**Out of scope**: Things explicitly deferred or excluded, so they don't creep
 back in.
 
-**Open items** (if any) — Questions that were acknowledged but intentionally
+**Open items** (if any): Questions that were acknowledged but intentionally
 left for later.
 
 Adapt this structure to fit the proposal. A small change might not need "out of

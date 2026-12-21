@@ -24,104 +24,14 @@ $ARGUMENTS
 
 ## Writing Benchmarks
 
-### Basic Pattern
-
-Always use `b.Loop()` for the benchmark loop.
-
-```go
-func BenchmarkParse(b *testing.B) {
-    input := []byte(`{"key": "value"}`)
-    for b.Loop() {
-        Parse(input)
-    }
-}
-```
-
-### Timer Control
-
-Call `b.ResetTimer()` after expensive one-time setup.
-
-```go
-func BenchmarkProcess(b *testing.B) {
-    data := generateLargeDataset()
-    b.ResetTimer()
-    for b.Loop() {
-        Process(data)
-    }
-}
-```
-
-Use `b.StopTimer()` / `b.StartTimer()` to exclude expensive per-iteration
-setup from measurement. Avoid when setup cost is negligible — the calls
-themselves have overhead.
-
-```go
-func BenchmarkInsert(b *testing.B) {
-    for b.Loop() {
-        b.StopTimer()
-        db := setupFreshTable()
-        b.StartTimer()
-        Insert(db, record)
-    }
-}
-```
-
-### Sub-benchmarks
-
-Use `b.Run()` to compare variants, input sizes, or implementations:
-
-```go
-func BenchmarkEncode(b *testing.B) {
-    sizes := []int{64, 256, 1024, 4096}
-    for _, size := range sizes {
-        b.Run(fmt.Sprintf("size=%d", size), func(b *testing.B) {
-            data := make([]byte, size)
-            b.ResetTimer()
-            for b.Loop() {
-                Encode(data)
-            }
-        })
-    }
-}
-```
-
-### Throughput
-
-Call `b.SetBytes(n)` when the benchmark processes a known amount of data:
-
-```go
-func BenchmarkRead(b *testing.B) {
-    buf := make([]byte, 4096)
-    b.SetBytes(int64(len(buf)))
-    for b.Loop() {
-        Read(buf)
-    }
-}
-```
-
-### Parallel Benchmarks
-
-Use `b.RunParallel()` to measure performance under concurrent load:
-
-```go
-func BenchmarkConcurrentGet(b *testing.B) {
-    cache := NewCache()
-    b.ResetTimer()
-    b.RunParallel(func(pb *testing.PB) {
-        for pb.Next() {
-            cache.Get("key")
-        }
-    })
-}
-```
-
-### Custom Metrics
-
-Use `b.ReportMetric()` for domain-specific measurements:
-
-```go
-b.ReportMetric(float64(itemsProcessed)/elapsed.Seconds(), "items/s")
-```
+- Use `for b.Loop()` as the benchmark loop. Its first call resets the timer, so
+  setup before the loop is already excluded and needs no `b.ResetTimer()`.
+- `b.RunParallel` does not use `b.Loop()`. Call `b.ResetTimer()` before it when
+  setup is expensive.
+- Exclude per-iteration setup with `b.StopTimer()` / `b.StartTimer()` only when
+  that setup is expensive, because the calls themselves have overhead.
+- Use `b.Run` sub-benchmarks to compare sizes or implementations, `b.SetBytes`
+  for throughput and `b.ReportMetric` for domain-specific metrics.
 
 ## Running Benchmarks
 

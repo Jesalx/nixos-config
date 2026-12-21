@@ -39,7 +39,7 @@
 
 - Use `jj`, not `git`, for version control.
 - Fail fast. Never silently swallow errors or proceed in a broken state.
-- IMPORTANT: never weaken or remove test assertions to make a test pass. Fix
+- Never weaken or remove test assertions to make a test pass. Fix
   the implementation, not the test.
 - Add doc comments per the language's conventions. Add inline comments only
   when the _why_ is not obvious, never to explain _what_ the code does.
@@ -61,7 +61,7 @@
 
 ## Security
 
-- IMPORTANT: never commit or hardcode secrets, credentials, API keys, or
+- Never commit or hardcode secrets, credentials, API keys, or
   tokens. Use environment variables or a secret manager.
 - If a file looks like it holds secrets (`.env`, `credentials.json`, `*.pem`)
   or you find an exposed secret, flag it before staging or committing.

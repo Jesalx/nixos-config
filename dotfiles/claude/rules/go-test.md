@@ -9,12 +9,13 @@ paths:
 
 - **Existing test expectations are authoritative.** Never modify assertions
   without explicit user confirmation that the behavioral contract has changed.
-  When tests fail, present the details (which tests, expected vs actual, and
-  why) and let the user decide the fix. Structural refactors (e.g. converting
-  to table-driven) are always fine.
-- **Proactively increase coverage.** When writing or modifying code, add tests
-  for uncovered edge cases, error paths, and boundary conditions without
-  waiting to be asked.
+  When a test fails, fix the implementation without asking. If the assertion
+  itself looks wrong, present the details (which test, expected vs actual, and
+  why) and let the user decide. Structural refactors (e.g. converting to
+  table-driven) are always fine.
+- **Cover the code you change.** When writing or modifying code, add tests for
+  its uncovered edge cases, error paths, and boundary conditions without
+  waiting to be asked. Do not add tests for code the change does not touch.
 
 ## Style
 
@@ -32,7 +33,8 @@ paths:
 - Always run tests with `-race`. Benchmark with `testing.B` before
   optimizing; use `for b.Loop()` as the benchmark loop.
 - Use `cmp.Diff` (`github.com/google/go-cmp/cmp`) for comparing structs and
-  complex types. It produces readable diffs in failure output.
+  complex types where the module already depends on it. It produces readable
+  diffs in failure output. Do not add the dependency for this.
 - Use `t.Fatalf` when a failure would cause subsequent lines to panic, `t.Errorf`
   otherwise to continue collecting failures.
 
@@ -69,7 +71,7 @@ paths:
 
 ## Other Test Kinds
 
-- Use `testing/synctest` for time-dependent code. `synctest.Run` gives every
+- Use `testing/synctest` for time-dependent code. `synctest.Test` gives every
   goroutine in the bubble a virtual clock, so timeouts, tickers, and
   scheduling can be tested deterministically without real sleeps.
 - Write `FuzzXxx` targets for parsers and anything accepting untrusted input.

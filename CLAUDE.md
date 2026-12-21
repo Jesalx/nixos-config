@@ -22,7 +22,7 @@ This repo uses [Task](https://taskfile.dev) (`task <name>`); the build tasks
 (`test`, `switch`, `update`, `update:fallback`) depend on an internal `track` task
 that runs `git add --intent-to-add .`, because a flake only sees files git tracks.
 
-- `task test` — build the config without activating (`nh os test`).
+- `task test` — build the config without activating (`nh os build`).
 - `task switch` — build and activate (`nh os switch`).
 - `task update` — bump custom packages (`task update:packages`), update the
   flake lockfile and switch (`nh os switch -u`).
@@ -77,11 +77,12 @@ Each directory's `default.nix` imports its leaf modules and turns them on with
 
 ### Dotfiles are symlinked, not copied
 
-Configs under `dotfiles/` (nvim, claude, zsh, herdr) are linked into `$HOME` with
-`config.lib.file.mkOutOfStoreSymlink` (see `modules/home/cli/neovim.nix`,
-`claude.nix`). Edits to those files take effect immediately without a rebuild,
-since the symlink points at the working tree rather than the Nix store. Prefer
-this pattern for editor/tool configs you iterate on frequently.
+Configs under `dotfiles/` (nvim, claude, herdr, umbriel, noctalia) are linked
+into `$HOME` with `config.lib.file.mkOutOfStoreSymlink` (see
+`modules/home/cli/neovim.nix`, `claude.nix`). `dotfiles/zsh/.zshrc` is sourced by
+the Home Manager `~/.zshrc` instead (`zsh.nix`). Edits to those files take effect
+immediately without a rebuild, since both routes read the working tree rather than
+the Nix store. Prefer this pattern for editor/tool configs you iterate on frequently.
 
 ### Terminal multiplexer
 
@@ -132,7 +133,7 @@ must be backed up separately.
 `packages/<name>/default.nix` holds derivations for things not in nixpkgs (e.g.
 the Helium browser AppImage). Surface them to the system through an overlay in
 `flake.nix` and the `nixpkgs.overlays` list in `configuration.nix`. Each package
-that tracks upstream releases has an `update.sh` beside it (`curl` + `jq`), called
+that tracks upstream releases has an `update.sh` beside it, called
 from `task update:packages`; add new ones there.
 
 `packages/claude-desktop` repacks Anthropic's official Linux `.deb` (vendored from

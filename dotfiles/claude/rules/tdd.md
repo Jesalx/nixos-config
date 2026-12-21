@@ -56,8 +56,3 @@ behavior first (these should pass immediately), then refactor under those tests.
 - **Small steps.** If a test requires a large implementation to pass, the test
   is asking for too much. Break it into smaller, independently testable
   behaviors.
-- **Do not skip red.** Seeing the test fail is not a formality. It verifies
-  the test actually exercises the behavior you intend. A test you have never
-  seen fail is a test you cannot trust.
-- **Do not skip refactor.** The first implementation that passes is rarely the
-  best one. Clean up while the context is fresh and the tests are green.
