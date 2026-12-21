@@ -135,6 +135,11 @@ the Helium browser AppImage). Surface them to the system through an overlay in
 that tracks upstream releases has an `update.sh` beside it (`curl` + `jq`), called
 from `task update:packages`; add new ones there.
 
+`packages/claude-desktop` repacks Anthropic's official Linux `.deb` (vendored from
+poeck/claude-desktop-nix-flake). It patches `app.asar` with `perl`, which fails
+the build when Anthropic changes that code. An update can also add shared
+library dependencies (`pipewire` did), which `auto-patchelf` reports at build time.
+
 ### Local LLM
 
 `modules/home/cli/llama-cpp.nix` installs `llama-cpp-vulkan` and defines the

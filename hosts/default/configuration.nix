@@ -30,6 +30,7 @@
   nixpkgs = {
     overlays = [
       outputs.overlays.helium
+      outputs.overlays.claude-desktop
       inputs.neovim-nightly-overlay.overlays.default
     ];
     config.allowUnfree = true;

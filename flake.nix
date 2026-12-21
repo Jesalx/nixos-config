@@ -42,6 +42,9 @@
       helium = final: _: {
         helium = final.callPackage ./packages/helium {};
       };
+      claude-desktop = final: _: {
+        claude-desktop = final.callPackage ./packages/claude-desktop {};
+      };
     };
   in {
     inherit overlays;
