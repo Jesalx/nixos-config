@@ -10,7 +10,9 @@ Generate a conventional commit message for the current changes and apply it.
 
 Steps:
 
-1. Run `jj diff` to review the current changes
+1. Run `jj diff` to review the current changes. If they mix unrelated changes,
+   stop here: list the groups, give a `jj split -m "<message>" <paths>` command
+   for each group to separate, and ask whether to split or commit everything together
 2. Analyze the changes and produce a commit message following the format below
 3. Apply it by running: `jj desc --stdin <<'EOF'
 <message>
@@ -32,7 +34,7 @@ Rules:
   - Types: feat, fix, refactor, chore, docs, test, perf, ci, build, style
   - Scope is optional but use it when the change is clearly scoped to a module/package
   - Summary is lowercase, imperative mood, no period, max 72 chars
-- When changes span multiple concerns:
+- When one commit spans multiple concerns (they are related, or the user chose not to split):
   - Find the unifying intent or theme — what is this changeset _for_? Use that as the summary
   - If no single theme exists, use the highest-impact or primary change as the summary; secondary changes go in bullets
   - If changes span multiple types, pick the dominant type (e.g. a new feature with accompanying tests is still `feat`, not `test`)

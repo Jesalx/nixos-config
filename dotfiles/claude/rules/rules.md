@@ -20,7 +20,7 @@ are a reference, not a narrative.
 
 ## Frontmatter
 
-- Omit frontmatter for universal rules (e.g. TDD, cross-cutting style).
+- Omit frontmatter for universal rules (e.g. writing style).
 - Add `paths:` to scope a rule to specific files, frameworks, or directories.
 - Use the YAML array form when listing multiple globs. A single glob may
   use the scalar form.

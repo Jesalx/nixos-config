@@ -1,3 +1,12 @@
+---
+paths:
+  - "**/*.go"
+  - "**/*.rs"
+  - "**/*.py"
+  - "**/*.lua"
+  - "**/*.{ts,tsx,js,jsx}"
+---
+
 # Test-Driven Development
 
 Follow the red-green-refactor cycle for all code changes that have a testable
