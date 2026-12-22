@@ -56,6 +56,9 @@ table.insert(filetypes, 'yaml.ghaction')
 vim.api.nvim_create_autocmd('FileType', {
   pattern = filetypes,
   callback = function()
-    vim.treesitter.start()
+    -- Parsers install asynchronously, so one may be missing on a fresh machine
+    if vim.treesitter.language.add(vim.treesitter.language.get_lang(vim.bo.filetype)) then
+      vim.treesitter.start()
+    end
   end,
 })
