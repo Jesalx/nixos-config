@@ -2,13 +2,22 @@
 
 input=$(cat)
 
+# Formats epoch seconds as a short clock time, e.g. 3:45pm or 3pm.
+clock_time() {
+    { date -d @"$1" "+%-I:%M%p" 2>/dev/null || date -r "$1" "+%-I:%M%p" 2>/dev/null; } |
+        tr '[:upper:]' '[:lower:]' | sed 's/:00\([ap]m\)/\1/'
+}
+
 eval "$(echo "$input" | jq -r '
   @sh "cwd=\(.cwd // empty)",
   @sh "model=\(.model.display_name // empty)",
   @sh "effort=\(.effort.level // empty | if . == "medium" then "med" else . end)",
   @sh "ctx_pct=\(.context_window.used_percentage // empty | round)",
   @sh "five_hr_pct=\(.rate_limits.five_hour.used_percentage // empty | round)",
-  @sh "resets_at=\(.rate_limits.five_hour.resets_at // empty)"
+  @sh "resets_at=\(.rate_limits.five_hour.resets_at // empty)",
+  @sh "cache_warm=\(.prompt_cache | select(.caching_observed) | .warm)",
+  @sh "cache_expires_at=\(.prompt_cache.expires_at // empty)",
+  @sh "recache_k=\(.prompt_cache.recache_tokens_if_cold // empty | . / 1000 | round)"
 ')"
 
 work_dir="${cwd:-$(pwd)}"
@@ -46,11 +55,16 @@ fi
 if [ -n "$five_hr_pct" ]; then
     reset_str=""
     if [ -n "$resets_at" ] && [ "$resets_at" -gt 0 ] 2>/dev/null; then
-        reset_time=$(date -d @"$resets_at" "+%-I:%M%p" 2>/dev/null || date -r "$resets_at" "+%-I:%M%p" 2>/dev/null)
-        reset_time=$(printf '%s' "$reset_time" | tr '[:upper:]' '[:lower:]' | sed 's/:00\([ap]m\)/\1/')
+        reset_time=$(clock_time "$resets_at")
         [ -n "$reset_time" ] && reset_str=$(printf " (%s)" "$reset_time")
     fi
     printf " \033[0;35m5h: %s%%%s\033[0m" "$five_hr_pct" "$reset_str"
 fi
+
+# Prompt cache: ● warm until the given time, ○ cold with the tokens to re-cache.
+case "$cache_warm" in
+    true)  printf " \033[0;32m● %s\033[0m" "$(clock_time "$cache_expires_at")" ;;
+    false) printf " \033[0;31m○%s\033[0m" "${recache_k:+ ${recache_k}k}" ;;
+esac
 
 printf "\n"
