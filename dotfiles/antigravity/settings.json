@@ -71,10 +71,6 @@
       "command(firebase)"
     ]
   },
-  "trustedWorkspaces": [
-    "/home/jesal/nixos-config",
-    "/home/jesal/Developer/qmk-keymap"
-  ],
   "usageIndicators": [
     "context",
     "quota",

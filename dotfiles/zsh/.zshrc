@@ -290,6 +290,9 @@ alias j="jj"
 alias oc="opencode"
 alias c="claude"
 alias ca="claude agents"
+# Layered over agy's own settings.json, where it saves machine-local state such
+# as trustedWorkspaces.
+alias agy="agy --settings $_nixconfig/dotfiles/antigravity/settings.json"
 alias v="nvim"
 alias vi="nvim"
 alias vim="nvim"

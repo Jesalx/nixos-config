@@ -77,7 +77,7 @@ Each directory's `default.nix` imports its leaf modules and turns them on with
 
 ### Dotfiles are symlinked, not copied
 
-Configs under `dotfiles/` (nvim, agents, antigravity, claude, herdr, umbriel, noctalia) are linked
+Configs under `dotfiles/` (nvim, agents, claude, herdr, umbriel, noctalia) are linked
 into `$HOME` with `config.lib.file.mkOutOfStoreSymlink` (see
 `modules/home/cli/neovim.nix`, `claude.nix`). `dotfiles/zsh/.zshrc` is sourced by
 the Home Manager `~/.zshrc` instead (`zsh.nix`). Edits to those files take effect
@@ -95,9 +95,12 @@ Each rule carries frontmatter for both tools, see `dotfiles/agents/rules/rules.m
 `dotfiles/claude/` holds only what is specific to Claude Code: settings, hooks,
 status line and subagents, which have no shared format.
 `dotfiles/antigravity/settings.json` holds Antigravity's settings and permissions,
-maintained separately from Claude Code's. The CLI saves to this file, including
-`trustedWorkspaces` paths, so review its diff before committing. Versions before
-1.5.32 replace the link with a regular file on startup.
+maintained separately from Claude Code's. It is not linked: the `agy` alias in
+`dotfiles/zsh/.zshrc` passes it with `--settings`, which overrides the untracked
+`~/.gemini/antigravity-cli/settings.json` key by key (arrays are replaced). The
+CLI saves machine-local state such as `trustedWorkspaces` to the untracked file,
+so keep that key out of the repo. Launching `agy` without the alias (scripts,
+editors) skips the shared permissions.
 
 ### Terminal multiplexer
 
