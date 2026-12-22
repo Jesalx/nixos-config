@@ -19,7 +19,6 @@
     ./jujutsu.nix
     ./llama-cpp.nix
     ./neovim.nix
-    ./ranger.nix
     ./starship.nix
     ./zsh.nix
   ];
@@ -40,7 +39,6 @@
   direnv.enable = lib.mkDefault true;
   lazygit.enable = lib.mkDefault true;
   neovim.enable = lib.mkDefault true;
-  ranger.enable = lib.mkDefault true;
   zsh.enable = lib.mkDefault true;
   starship.enable = lib.mkDefault true;
 
