@@ -12,7 +12,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 
 vim.pack.add({ { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' } })
 
-local filetypes = {
+local languages = {
   'bash',
   'c',
   'comment',
@@ -47,7 +47,11 @@ local filetypes = {
   'yaml',
 }
 
-require('nvim-treesitter').install(filetypes)
+require('nvim-treesitter').install(languages)
+
+-- Parser names differ from filetypes (bash/sh, tsx/typescriptreact)
+local filetypes = vim.iter(languages):map(vim.treesitter.language.get_filetypes):flatten():totable()
+table.insert(filetypes, 'yaml.ghaction')
 
 vim.api.nvim_create_autocmd('FileType', {
   pattern = filetypes,
