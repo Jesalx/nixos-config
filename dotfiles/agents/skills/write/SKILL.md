@@ -7,7 +7,7 @@ argument-hint: [what to write, or a path to revise]
 The writing rule governs the words throughout. This skill adds the process
 for a document: decide what it must say, draft it in an order that serves the
 reader, then revise it. If the writing rule is not in context, read
-`~/.claude/rules/writing.md` before starting.
+`~/.agents/rules/writing.md` before starting.
 
 ## Task
 

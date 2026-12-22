@@ -20,6 +20,8 @@ in {
       ".agents/skills" = link "skills";
       ".claude/skills" = link "skills";
 
+      # Tool-neutral path for shared skills; Claude and Antigravity read their own dirs.
+      ".agents/rules" = link "rules";
       ".claude/rules" = link "rules";
       ".gemini/config/rules" = link "rules";
     };

@@ -98,7 +98,7 @@ tasks:
         for d in .agents/skills .claude/skills; do
           link "{{.DOTFILES}}/agents/skills" "$HOME/$d"
         done
-        for d in .claude/rules .gemini/config/rules; do
+        for d in .agents/rules .claude/rules .gemini/config/rules; do
           link "{{.DOTFILES}}/agents/rules" "$HOME/$d"
         done
       # Install CLI tools via Homebrew, skipping any already on PATH.
