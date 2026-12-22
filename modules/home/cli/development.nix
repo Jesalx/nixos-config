@@ -12,8 +12,6 @@
       opencode
       codex
       gh
-      tldr
-      act
       devenv
       lsof
       hyperfine
@@ -39,11 +37,8 @@
       jq
       bat
       terraform
-      cockroachdb
       xh
       eza
-      mprocs
-      nethack
       kubectl
       awscli2
     ];
