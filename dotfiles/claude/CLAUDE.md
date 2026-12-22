@@ -37,7 +37,8 @@
 
 ## Conventions
 
-- Use `jj`, not `git`, for version control.
+- Use `jj`, not `git`, for version control. Describe, commit or push only when
+  asked, and avoid commands that open an editor or interactive picker.
 - Fail fast. Never silently swallow errors or proceed in a broken state.
 - Never weaken or remove test assertions to make a test pass. Fix
   the implementation, not the test.
