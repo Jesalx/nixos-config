@@ -1,4 +1,5 @@
 {
+  "syncClaudeAiSkills": false,
   "attribution": {
     "commit": "",
     "pr": "",
@@ -166,6 +167,7 @@
       }
     ]
   },
+  "respondToBashCommands": false,
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
@@ -173,12 +175,7 @@
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true
   },
-  "syncClaudeAiSkills": false,
   "outputStyle": "Concise",
-  "showThinkingSummaries": true,
-  "tui": "fullscreen",
-  "editorMode": "vim",
-  "respondToBashCommands": false,
   "modelSettings": {
     "claude-sonnet-5-6": {
       "effortLevel": "high"
@@ -186,5 +183,10 @@
     "claude-opus-5-6": {
       "effortLevel": "high"
     }
-  }
+  },
+  "tui": "fullscreen",
+  "showThinkingSummaries": true,
+  "editorMode": "vim",
+  "agentPushNotifEnabled": true,
+  "inputNeededNotifEnabled": true
 }
