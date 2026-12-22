@@ -1,11 +1,10 @@
 {
-  "env": {
-    "CLAUDE_CODE_NO_FLICKER": "1"
-  },
   "attribution": {
     "commit": "",
-    "pr": ""
+    "pr": "",
+    "sessionUrl": false
   },
+  "includeGitInstructions": false,
   "permissions": {
     "allow": [
       "Read",
@@ -120,24 +119,15 @@
       "Bash(kill *)",
       "Bash(killall *)",
       "Bash(pkill *)",
-      "Bash(curl *)",
-      "Bash(wget *)",
       "Bash(ssh *)",
       "Bash(scp *)",
       "Bash(rsync *)",
       "Bash(nc *)",
-      "Bash(docker *)",
-      "Bash(kubectl *)",
       "Bash(aws *)",
       "Bash(tf *)",
       "Bash(terraform *)",
       "Bash(gcloud *)",
-      "Bash(firebase *)",
-      "Bash(npm *)",
-      "Bash(pip *)",
-      "Bash(pip3 *)",
-      "Bash(yarn *)",
-      "Bash(pnpm *)"
+      "Bash(firebase *)"
     ],
     "defaultMode": "auto"
   },
@@ -183,11 +173,11 @@
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true
   },
+  "syncClaudeAiSkills": false,
   "outputStyle": "Concise",
-  "effortLevel": "xhigh",
   "showThinkingSummaries": true,
+  "tui": "fullscreen",
   "editorMode": "vim",
-  "skipAutoPermissionPrompt": true,
   "modelSettings": {
     "claude-sonnet-5-6": {
       "effortLevel": "high"
