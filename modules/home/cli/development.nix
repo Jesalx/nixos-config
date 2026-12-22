@@ -11,7 +11,6 @@
     home.packages = with pkgs; [
       opencode
       codex
-      antigravity-cli
       gh
       tldr
       act

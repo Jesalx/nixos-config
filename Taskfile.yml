@@ -91,6 +91,7 @@ tasks:
         for f in CLAUDE.md agents hooks rules skills settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
+        link "{{.DOTFILES}}/antigravity/settings.json" "$HOME/.gemini/antigravity-cli/settings.json"
       # Install CLI tools via Homebrew, skipping any already on PATH.
       - |
         command -v brew >/dev/null 2>&1 || {

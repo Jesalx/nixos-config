@@ -77,12 +77,17 @@ Each directory's `default.nix` imports its leaf modules and turns them on with
 
 ### Dotfiles are symlinked, not copied
 
-Configs under `dotfiles/` (nvim, claude, herdr, umbriel, noctalia) are linked
+Configs under `dotfiles/` (nvim, antigravity, claude, herdr, umbriel, noctalia) are linked
 into `$HOME` with `config.lib.file.mkOutOfStoreSymlink` (see
 `modules/home/cli/neovim.nix`, `claude.nix`). `dotfiles/zsh/.zshrc` is sourced by
 the Home Manager `~/.zshrc` instead (`zsh.nix`). Edits to those files take effect
 immediately without a rebuild, since both routes read the working tree rather than
 the Nix store. Prefer this pattern for editor/tool configs you iterate on frequently.
+
+`dotfiles/antigravity/settings.json` holds Antigravity's settings and permissions,
+maintained separately from Claude Code's. The CLI saves to this file, including
+`trustedWorkspaces` paths, so review its diff before committing. Versions before
+1.5.32 replace the link with a regular file on startup.
 
 ### Terminal multiplexer
 
