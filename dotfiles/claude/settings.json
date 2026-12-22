@@ -178,6 +178,7 @@
   "showThinkingSummaries": true,
   "tui": "fullscreen",
   "editorMode": "vim",
+  "respondToBashCommands": false,
   "modelSettings": {
     "claude-sonnet-5-6": {
       "effortLevel": "high"
