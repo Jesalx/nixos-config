@@ -113,6 +113,8 @@ Never add other external packages unless explicitly instructed by the user.
 - Prefer string-typed constants (`type Status string`) when values are
   serialized to JSON/YAML or appear in external APIs. Use `iota` when values
   are internal and ordering or bitwise operations matter.
+- Prefer a named type over a `bool` parameter when the call site would not
+  explain itself: `Open(path, ReadOnly)`, not `Open(path, true)`.
 
 ## Package Design
 

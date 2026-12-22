@@ -24,6 +24,8 @@
   code or problems; do not delete or fix them unprompted.
 - Remove imports, variables, and functions your own changes orphaned. Leave
   pre-existing dead code unless asked.
+- Keep new identifiers private unless something outside needs them. Ask before
+  making an existing private one public.
 
 ## Goal-Driven Execution
 
