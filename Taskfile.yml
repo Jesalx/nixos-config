@@ -88,6 +88,7 @@ tasks:
         link "{{.DOTFILES}}/zsh/.zshrc"      "$HOME/.zshrc"
         link "{{.DOTFILES}}/nvim"            "$HOME/.config/nvim"
         link "{{.DOTFILES}}/herdr/config.toml" "$HOME/.config/herdr/config.toml"
+        link "{{.DOTFILES}}/herdr/reviewr.toml" "$HOME/.config/herdr/plugins/config/persiyanov.reviewr/config.toml"
         for f in agents hooks settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
@@ -121,6 +122,10 @@ tasks:
         else
           echo "all CLI tools already on PATH; nothing to install"
         fi
+      # herdr plugins
+      - |
+        herdr plugin list | grep -q persiyanov.reviewr || \
+          herdr plugin install persiyanov/herdr-reviewr --yes
       # nix-direnv
       - |
         rc="$HOME/.nix-profile/share/nix-direnv/direnvrc"

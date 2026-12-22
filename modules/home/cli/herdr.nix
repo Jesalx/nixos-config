@@ -14,5 +14,6 @@ in {
     home.packages = [inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default];
 
     xdg.configFile."herdr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/config.toml";
+    xdg.configFile."herdr/plugins/config/persiyanov.reviewr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/reviewr.toml";
   };
 }

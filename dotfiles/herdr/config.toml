@@ -51,3 +51,8 @@ previous_workspace = "prefix+k"
 key = "prefix+shift+o"
 type = "shell"
 command = "herdr pane swap --current --direction right | grep -q '\"changed\":true' || herdr pane swap --current --direction left"
+
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"

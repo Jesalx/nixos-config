@@ -114,6 +114,10 @@ attached terminals, so scripts must not call it on terminal startup.
 and a `SessionStart` hook in `dotfiles/claude/settings.json` with an absolute
 home path. Keep that entry as `bash ~/.claude/hooks/herdr-agent-state.sh session`
 so the shared settings work under any username; re-check it after reinstalling.
+The `herdr-reviewr` plugin (diff review pane, `prefix+a`) is not managed by Nix.
+`task macos:bootstrap` installs it; on NixOS run
+`herdr plugin install persiyanov/herdr-reviewr` once. Its settings are in
+`dotfiles/herdr/reviewr.toml`.
 
 ### Desktop session
 
