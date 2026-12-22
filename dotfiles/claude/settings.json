@@ -27,6 +27,7 @@
       "Bash(go build *)",
       "Bash(go mod tidy *)",
       "Bash(ls *)",
+      "Bash(cat *)",
       "Bash(head *)",
       "Bash(tail *)",
       "Bash(git log *)",
@@ -72,8 +73,7 @@
       "Bash(shutdown *)",
       "Bash(reboot *)",
       "Bash(find *)",
-      "Bash(grep *)",
-      "Bash(cat *)"
+      "Bash(grep *)"
     ],
     "ask": [
       "Bash(rm *)",

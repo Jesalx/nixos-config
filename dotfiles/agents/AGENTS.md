@@ -53,7 +53,7 @@
 ## Tooling
 
 - Prefer `rg` over `grep` and `fd` over `find` (the plain commands are denied
-  in settings by design). Use the Read tool to inspect files, not `cat`.
+  in settings by design). Prefer the Read tool over `cat` to inspect files.
 
 ## Dependencies
 
