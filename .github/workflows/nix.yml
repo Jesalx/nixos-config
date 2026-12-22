@@ -24,6 +24,8 @@ jobs:
         uses: DeterminateSystems/nix-installer-action@v23
       - name: Setup Nix cache
         uses: DeterminateSystems/magic-nix-cache-action@v15
+        with:
+          use-flakehub: false
       - name: Check formatting
         run: nix run nixpkgs#alejandra -- --check .
   lint:
@@ -36,6 +38,8 @@ jobs:
         uses: DeterminateSystems/nix-installer-action@v23
       - name: Setup Nix cache
         uses: DeterminateSystems/magic-nix-cache-action@v15
+        with:
+          use-flakehub: false
       - name: Statix
         run: nix run nixpkgs#statix -- check --ignore 'hosts/default/hardware-configuration.nix' .
       - name: Deadnix
@@ -50,5 +54,7 @@ jobs:
         uses: DeterminateSystems/nix-installer-action@v23
       - name: Setup Nix cache
         uses: DeterminateSystems/magic-nix-cache-action@v15
+        with:
+          use-flakehub: false
       - name: Evaluate flake
         run: nix flake check --no-build
