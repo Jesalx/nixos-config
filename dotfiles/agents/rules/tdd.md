@@ -11,59 +11,16 @@ globs: "**/*.go, **/*.rs, **/*.py, **/*.lua, **/*.ts, **/*.tsx, **/*.js, **/*.js
 
 # Test-Driven Development
 
-Follow the red-green-refactor cycle for all code changes that have a testable
-behavior. Write the test first, confirm it fails, then write the implementation.
+Use red-green-refactor for every change with testable behavior, one behavior
+per cycle. Do not write a batch of tests up front.
 
-## The Cycle
-
-### 1. Red: write a failing test
-
-- Write a test for the next piece of behavior before writing any implementation
-  code.
-- Run the test. It **must fail**. If it passes, either the behavior already
-  exists or the test is wrong. Investigate before proceeding.
-- Confirm it fails for the **right reason**: a missing function, wrong return
-  value, or expected error, not a syntax error, import failure, or unrelated
-  crash. The failure message should describe the behavior gap you are about to
-  fill.
-
-### 2. Green: make it pass
-
-- Write the **minimum implementation** to make the failing test pass. Nothing
-  more.
-- Do not generalize, optimize, or handle edge cases that are not tested yet.
-  Those are the next cycle.
-- Run the full test suite, not just the new test. New code must not break
-  existing behavior.
-
-### 3. Refactor: clean up under green tests
-
-- With all tests passing, improve the code: extract duplication, rename for
-  clarity, simplify conditionals, improve structure.
-- Refactor both production code **and** test code.
-- Run tests after each refactoring step. If a test fails, undo the last change
-  and take a smaller step.
-- Do not add new behavior during refactoring. If you spot missing behavior,
-  that is the next red-green-refactor cycle.
-
-Then repeat. Each cycle adds one behavior.
-
-## Applying TDD to Different Tasks
-
-**New feature or function:** Start by writing a test for the simplest useful
-behavior. Build up complexity one test at a time through successive cycles.
-
-**Bug fix:** Write a test that reproduces the bug. It should fail against the
-current code. Then fix the bug and confirm the test passes.
-
-**Refactoring existing code:** Ensure adequate test coverage exists before
-refactoring. If it does not, add characterization tests for the current
-behavior first (these should pass immediately), then refactor under those tests.
-
-## Discipline
-
-- **One test at a time.** Do not write a batch of tests and then implement them
-  all at once. Each cycle is one behavior.
-- **Small steps.** If a test requires a large implementation to pass, the test
-  is asking for too much. Break it into smaller, independently testable
-  behaviors.
+- **Red**: write the test before the implementation and run it. It must fail
+  for the right reason (missing function, wrong value), not a syntax or import
+  error. If it passes, find out why before continuing.
+- **Green**: write the minimum code that passes, then run the full suite. Leave
+  untested edge cases for the next cycle.
+- **Refactor**: clean up production and test code with tests passing. Add no
+  new behavior.
+- **Bug fixes**: start with a test that reproduces the bug.
+- **Refactoring existing code**: if coverage is thin, first add
+  characterization tests, which should pass immediately.
