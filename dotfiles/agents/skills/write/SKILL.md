@@ -11,9 +11,8 @@ reader, then revise it. If the writing rule is not in context, read
 
 ## Task
 
-$ARGUMENTS
-
-If this is empty, the task is the document the conversation calls for.
+The task is what the user asked for when invoking this skill. If they gave no
+instructions, it is the document the conversation calls for.
 
 ## 1. Brief
 

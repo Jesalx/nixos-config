@@ -4,6 +4,7 @@
   ...
 }: {
   imports = [
+    ./agents.nix
     ./antigravity.nix
     ./atuin.nix
     ./claude.nix
@@ -23,6 +24,7 @@
     ./zsh.nix
   ];
 
+  agents.enable = lib.mkDefault true;
   antigravity.enable = lib.mkDefault true;
   atuin.enable = lib.mkDefault true;
   claude.enable = lib.mkDefault true;

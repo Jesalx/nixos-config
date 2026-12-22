@@ -88,10 +88,19 @@ tasks:
         link "{{.DOTFILES}}/zsh/.zshrc"      "$HOME/.zshrc"
         link "{{.DOTFILES}}/nvim"            "$HOME/.config/nvim"
         link "{{.DOTFILES}}/herdr/config.toml" "$HOME/.config/herdr/config.toml"
-        for f in CLAUDE.md agents hooks rules skills settings.json statusline-command.sh; do
+        for f in agents hooks settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
         link "{{.DOTFILES}}/antigravity/settings.json" "$HOME/.gemini/antigravity-cli/settings.json"
+        for f in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/AGENTS.md; do
+          link "{{.DOTFILES}}/agents/AGENTS.md" "$HOME/$f"
+        done
+        for d in .agents/skills .claude/skills; do
+          link "{{.DOTFILES}}/agents/skills" "$HOME/$d"
+        done
+        for d in .claude/rules .gemini/config/rules; do
+          link "{{.DOTFILES}}/agents/rules" "$HOME/$d"
+        done
       # Install CLI tools via Homebrew, skipping any already on PATH.
       - |
         command -v brew >/dev/null 2>&1 || {

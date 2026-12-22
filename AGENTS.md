@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to coding agents when working with code in this repository.
 
 ## Overview
 
@@ -77,13 +77,23 @@ Each directory's `default.nix` imports its leaf modules and turns them on with
 
 ### Dotfiles are symlinked, not copied
 
-Configs under `dotfiles/` (nvim, antigravity, claude, herdr, umbriel, noctalia) are linked
+Configs under `dotfiles/` (nvim, agents, antigravity, claude, herdr, umbriel, noctalia) are linked
 into `$HOME` with `config.lib.file.mkOutOfStoreSymlink` (see
 `modules/home/cli/neovim.nix`, `claude.nix`). `dotfiles/zsh/.zshrc` is sourced by
 the Home Manager `~/.zshrc` instead (`zsh.nix`). Edits to those files take effect
 immediately without a rebuild, since both routes read the working tree rather than
 the Nix store. Prefer this pattern for editor/tool configs you iterate on frequently.
 
+### Coding agents
+
+`dotfiles/agents/` holds what Claude Code, Antigravity, Codex and opencode share:
+global instructions (`AGENTS.md`), Agent Skills (`skills/`) and rules (`rules/`,
+read by Claude Code and Antigravity only). `modules/home/cli/agents.nix` links them
+to each tool's path; `task macos:bootstrap` repeats those links, so change both.
+Each rule carries frontmatter for both tools, see `dotfiles/agents/rules/rules.md`.
+
+`dotfiles/claude/` holds only what is specific to Claude Code: settings, hooks,
+status line and subagents, which have no shared format.
 `dotfiles/antigravity/settings.json` holds Antigravity's settings and permissions,
 maintained separately from Claude Code's. The CLI saves to this file, including
 `trustedWorkspaces` paths, so review its diff before committing. Versions before

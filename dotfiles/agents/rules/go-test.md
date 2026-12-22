@@ -1,6 +1,8 @@
 ---
 paths:
   - "**/*.go"
+trigger: glob
+globs: "**/*.go"
 ---
 
 # Go Testing Preferences

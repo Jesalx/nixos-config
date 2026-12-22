@@ -7,10 +7,6 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Bash(go test *), Bash(go tool *), 
 
 Write, run, and analyze idiomatic Go benchmarks.
 
-## Context
-
-$ARGUMENTS
-
 ## Process
 
 1. **Read the code under test** — understand the function signatures, hot paths,

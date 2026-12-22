@@ -10,10 +10,6 @@ allowed-tools: Read, Grep, Glob
 Have a conversation with the user to explore and refine a feature or change
 until the design is solid, then consolidate everything into a clear summary.
 
-## Context
-
-$ARGUMENTS
-
 ## How this works
 
 This is a multi-turn conversation, not a one-shot analysis. You and the user

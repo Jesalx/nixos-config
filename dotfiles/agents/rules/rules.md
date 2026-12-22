@@ -1,35 +1,44 @@
 ---
 paths:
   - "**/rules/**/*.md"
+trigger: glob
+globs: "**/rules/**/*.md"
 ---
 
 # Rule Files
 
-Rules capture stable preferences and conventions that Claude should apply
+Rules capture stable preferences and conventions that agents should apply
 when working on matching files. Keep them declarative and imperative. They
 are a reference, not a narrative.
 
 ## Location and Discovery
 
-- Rules live in `~/.claude/rules/` (user) or `.claude/rules/` (project).
-  Claude Code discovers them automatically.
-- The canonical source can live outside `~/.claude/` (e.g. a dotfiles repo)
-  and be symlinked into place.
-- Rules without `paths:` load every session, alongside `CLAUDE.md`.
-  Path-scoped rules load only when Claude reads a matching file.
+- Claude Code reads `~/.claude/rules/` (user) and `.claude/rules/` (project).
+  Antigravity reads `~/.gemini/config/rules/` and `.agents/rules/`.
+- The canonical source can live elsewhere (e.g. a dotfiles repo) and be
+  symlinked into place.
+- Universal rules load every session, alongside `AGENTS.md`. Path-scoped rules
+  load only when the agent works on a matching file.
 
 ## Frontmatter
 
-- Omit frontmatter for universal rules (e.g. writing style).
-- Add `paths:` to scope a rule to specific files, frameworks, or directories.
-- Use the YAML array form when listing multiple globs. A single glob may
-  use the scalar form.
+- Give every rule a `trigger:`. Antigravity silently drops a rule without one;
+  Claude Code ignores the field.
+- Use only `trigger: always_on` for universal rules (e.g. writing style).
+- To scope a rule to specific files, frameworks, or directories, list the same
+  globs twice: `paths:` for Claude Code, `trigger: glob` and `globs:` for
+  Antigravity.
+- Use the YAML array form when listing multiple globs in `paths:`. A single
+  glob may use the scalar form.
+- Write `globs:` as one comma-separated string, with braces expanded.
 
 ```yaml
 ---
 paths:
   - "**/*.go"
   - "**/go.mod"
+trigger: glob
+globs: "**/*.go, **/go.mod"
 ---
 ```
 
@@ -44,7 +53,7 @@ paths:
 - Split when a file mixes concerns. The `go.md` (language idioms) and
   `go-test.md` (testing conventions) pair is the canonical split.
 - Never create a `utils.md`, `misc.md`, or `general.md`. If a rule does not
-  fit a topic, it belongs in global `CLAUDE.md`.
+  fit a topic, it belongs in global `AGENTS.md`.
 - Each rule stands alone. Avoid cross-file references.
 
 ## Naming

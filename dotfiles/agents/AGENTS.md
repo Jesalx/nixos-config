@@ -45,10 +45,10 @@
 - Add doc comments per the language's conventions. Add inline comments only
   when the _why_ is not obvious, never to explain _what_ the code does.
 - When a change introduces or modifies a convention, dependency, or
-  architectural pattern, update the project CLAUDE.md. This is the one
-  sanctioned exception to Surgical Changes; keep the edit minimal.
+  architectural pattern, update the project AGENTS.md or CLAUDE.md. This is the
+  one sanctioned exception to Surgical Changes; keep the edit minimal.
 - Project-specific build, test, lint, and run commands belong in each project's
-  CLAUDE.md, not here.
+  AGENTS.md or CLAUDE.md, not here.
 
 ## Tooling
 

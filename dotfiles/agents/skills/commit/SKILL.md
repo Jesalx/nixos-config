@@ -1,11 +1,11 @@
 ---
 name: commit
-description: Commit the current jj changes with conventional commit messages, splitting unrelated changes into separate commits
+description: Commit the current jj changes with conventional commit messages, splitting unrelated changes into separate commits. Only invoke when the user explicitly asks to commit.
 context: fork
 agent: committer
 background: false
 disable-model-invocation: true
-allowed-tools: Bash(jj diff *), Bash(jj split *), Bash(bash ~/.claude/skills/commit/split-patch.sh *), Bash(jj desc *), Bash(jj new *), Bash(jj log *)
+allowed-tools: Bash(jj diff *), Bash(jj split *), Bash(bash ~/.agents/skills/commit/split-patch.sh *), Bash(jj desc *), Bash(jj new *), Bash(jj log *)
 ---
 
 Commit the current changes with conventional commit messages, one commit per
@@ -24,7 +24,7 @@ Steps:
      current directory
    - Part of a file: pass a patch with only this group's changes, copied from the
      `jj diff --git` output and including any whole files in the group:
-     `bash ~/.claude/skills/commit/split-patch.sh '<message>' <<'EOF'
+     `bash ~/.agents/skills/commit/split-patch.sh '<message>' <<'EOF'
 <patch>
 EOF`
 5. Describe the last (or only) group by running: `jj desc --stdin <<'EOF'

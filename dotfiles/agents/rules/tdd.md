@@ -5,6 +5,8 @@ paths:
   - "**/*.py"
   - "**/*.lua"
   - "**/*.{ts,tsx,js,jsx}"
+trigger: glob
+globs: "**/*.go, **/*.rs, **/*.py, **/*.lua, **/*.ts, **/*.tsx, **/*.js, **/*.jsx"
 ---
 
 # Test-Driven Development

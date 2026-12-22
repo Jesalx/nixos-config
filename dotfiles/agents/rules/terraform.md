@@ -2,6 +2,8 @@
 paths:
   - "**/*.tf"
   - "**/*.tfvars"
+trigger: glob
+globs: "**/*.tf, **/*.tfvars"
 ---
 
 # Terraform Preferences

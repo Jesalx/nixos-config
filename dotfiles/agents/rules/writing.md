@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Writing
 
 Write like a careful scientist explaining work to a smart colleague: precise,
