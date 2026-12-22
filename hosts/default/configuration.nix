@@ -32,6 +32,7 @@
       outputs.overlays.helium
       outputs.overlays.claude-desktop
       outputs.overlays.claude-code
+      outputs.overlays.antigravity-cli
       inputs.neovim-nightly-overlay.overlays.default
     ];
     config.allowUnfree = true;

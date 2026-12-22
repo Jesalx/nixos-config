@@ -51,6 +51,12 @@
           manifest = prev.lib.importJSON ./packages/claude-code/manifest.zst.json;
         };
       };
+      # Tracks Google's latest release instead of waiting for nixpkgs.
+      antigravity-cli = _: prev: {
+        antigravity-cli = prev.antigravity-cli.overrideAttrs (old: {
+          passthru = old.passthru // {sources = prev.lib.importJSON ./packages/antigravity-cli/sources.json;};
+        });
+      };
     };
   in {
     inherit overlays;

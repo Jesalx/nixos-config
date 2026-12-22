@@ -147,6 +147,9 @@ Anthropic's `latest` channel instead of nixpkgs. Updating only the flake lock
 (e.g. `nh os switch -u` without `task update`) leaves Claude Code at the
 manifest's version.
 
+`packages/antigravity-cli` works the same way: its `sources.json` replaces the one
+in the nixpkgs derivation, so the CLI tracks Google's `latest` channel.
+
 ### Local LLM
 
 `modules/home/cli/llama-cpp.nix` installs `llama-cpp-vulkan` and defines the
