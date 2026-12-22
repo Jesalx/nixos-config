@@ -36,7 +36,7 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
       formatters_by_ft = {
         c = { lsp_format = 'prefer' },
         lua = { 'stylua' },
-        go = { 'goimports', 'gofumpt', lsp_format = 'prefer' },
+        go = { 'goimports', 'gofumpt' },
         python = { 'ruff_fix', 'ruff_format' },
         javascript = { 'biome', 'dprint', stop_after_first = true },
         typescript = { 'biome', 'dprint', stop_after_first = true },
