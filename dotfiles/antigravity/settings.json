@@ -72,7 +72,8 @@
     ]
   },
   "trustedWorkspaces": [
-    "/home/jesal/nixos-config"
+    "/home/jesal/nixos-config",
+    "/home/jesal/Developer/qmk-keymap"
   ],
   "usageIndicators": [
     "context",
