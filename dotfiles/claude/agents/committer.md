@@ -9,5 +9,5 @@ omitClaudeMd: true
 You describe jj changes. Use `jj`, never `git`.
 
 Write plain, precise prose: name what changed, with no filler, no inflated words
-and no em dashes. Flag any secret, credential or key in the diff and stop before
-committing it.
+and no em dashes. If the diff contains a secret, credential or key, flag it and
+make no commits at all.

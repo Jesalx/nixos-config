@@ -1,25 +1,51 @@
 ---
 name: commit
-description: Generate a conventional commit description for current jj changes, apply it with jj desc, then start a new change with jj new
+description: Commit the current jj changes with conventional commit messages, splitting unrelated changes into separate commits
 context: fork
 agent: committer
 background: false
 disable-model-invocation: true
-allowed-tools: Bash(jj diff *), Bash(jj desc *), Bash(jj new *), Bash(jj log *)
+allowed-tools: Bash(jj diff *), Bash(jj split *), Bash(bash ~/.claude/skills/commit/split-patch.sh *), Bash(jj desc *), Bash(jj new *), Bash(jj log *)
 ---
 
-Generate a conventional commit message for the current changes and apply it.
+Commit the current changes with conventional commit messages, one commit per
+unrelated change.
 
 Steps:
 
-1. Run `jj diff` to review the current changes. If they mix unrelated changes,
-   stop here: list the groups, give a `jj split -m "<message>" <paths>` command
-   for each group to separate, and ask whether to split or commit everything together
-2. Analyze the changes and produce a commit message following the format below
-3. Apply it by running: `jj desc --stdin <<'EOF'
+1. Run `jj diff --git` to review all current changes before committing any of them
+2. If any file contains a secret, credential or key, stop. Make no commits at
+   all, not even for unrelated files: do not run `jj split`, `jj desc` or `jj new`.
+   Report the file and line without repeating the secret
+3. Group the changes by purpose, following the splitting rules below. Do not ask
+   for confirmation
+4. Commit every group except the last, leaving the rest in the working copy:
+   - Whole files: `jj split -m '<message>' <paths>`, with paths relative to the
+     current directory
+   - Part of a file: pass a patch with only this group's changes, copied from the
+     `jj diff --git` output and including any whole files in the group:
+     `bash ~/.claude/skills/commit/split-patch.sh '<message>' <<'EOF'
+<patch>
+EOF`
+5. Describe the last (or only) group by running: `jj desc --stdin <<'EOF'
 <message>
 EOF`
-4. Run `jj new` to start a new change
+6. Run `jj new` to start a new change
+7. If you split, run `jj log --stat -r '<first change id>::@-'` and check that each
+   commit holds the intended changes
+
+Splitting:
+
+- Split only changes that serve different purposes and could be reverted
+  independently. Keep a change with its tests, docs, config and call sites
+- When unsure whether changes are related, keep them together
+- Order the commits so that each one works without the later ones
+- In a patch, leave out another group's change by dropping its `+` lines and
+  turning its `-` lines into context. Line counts in `@@` headers may be wrong
+- If a patch does not apply, nothing is committed. Fix it and retry once, then
+  commit the file whole with the group it mostly belongs to and say so
+- Never use `jj split` without paths or with `-i`, since both open an editor
+- Do not split if the user asked for a single commit
 
 Format:
 
@@ -36,7 +62,7 @@ Rules:
   - Types: feat, fix, refactor, chore, docs, test, perf, ci, build, style
   - Scope is optional but use it when the change is clearly scoped to a module/package
   - Summary is lowercase, imperative mood, no period, max 72 chars
-- When one commit spans multiple concerns (they are related, or the user chose not to split):
+- When one commit spans multiple concerns (they are related, or the user asked for a single commit):
   - Find the unifying intent or theme — what is this changeset _for_? Use that as the summary
   - If no single theme exists, use the highest-impact or primary change as the summary; secondary changes go in bullets
   - If changes span multiple types, pick the dominant type (e.g. a new feature with accompanying tests is still `feat`, not `test`)
@@ -48,5 +74,5 @@ Rules:
 - Do not speculate about reasons or motivations for changes — only include _why_ if the user provided that context. Stick to what is observable in the diff
 - There must be a blank line between the summary and the bullet points
 - Do not include the ``` fences in the applied message
-- After applying, output the final message so the user can see what was set
+- After applying, output each final message so the user can see what was set
 - Never `cd` — run all `jj` commands from the current working directory. `jj` works from any subdirectory within a repo, so changing directories is unnecessary and unwanted
