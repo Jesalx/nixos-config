@@ -93,7 +93,9 @@ to each tool's path; `task macos:bootstrap` repeats those links, so change both.
 Each rule carries frontmatter for both tools, see `dotfiles/agents/rules/rules.md`.
 
 `dotfiles/claude/` holds only what is specific to Claude Code: settings, hooks,
-status line and subagents, which have no shared format.
+status line and subagents, which have no shared format. Forked skills run in the
+`lean` subagent, defined once per tool in `dotfiles/claude/agents/` and
+`dotfiles/antigravity/agents/`; keep the two bodies the same.
 In its `settings.json`, keep `"$defaults"` in every `autoMode` list, or the
 built-in rules are lost. Reserve `permissions.ask` for rare, hard-to-undo actions.
 Every machine shares this file, so name no organization, host or account in it.

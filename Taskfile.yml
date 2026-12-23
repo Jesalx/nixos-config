@@ -92,6 +92,7 @@ tasks:
         for f in agents hooks settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
+        link "{{.DOTFILES}}/antigravity/agents" "$HOME/.gemini/config/agents"
         for f in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/AGENTS.md; do
           link "{{.DOTFILES}}/agents/AGENTS.md" "$HOME/$f"
         done

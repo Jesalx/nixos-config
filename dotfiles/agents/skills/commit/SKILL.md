@@ -2,14 +2,14 @@
 name: commit
 description: Commit the current jj changes with conventional commit messages, splitting unrelated changes into separate commits. Only invoke when the user explicitly asks to commit.
 context: fork
-agent: committer
+agent: lean
 background: false
 disable-model-invocation: true
 allowed-tools: Bash(jj diff *), Bash(jj split *), Bash(bash ~/.agents/skills/commit/split-patch.sh *), Bash(jj desc *), Bash(jj new *), Bash(jj log *)
 ---
 
 Commit the current changes with conventional commit messages, one commit per
-unrelated change.
+unrelated change. Use `jj`, never `git`.
 
 Steps:
 
@@ -58,6 +58,8 @@ Format:
 
 Rules:
 
+- Write plain, precise prose: name what changed, with no filler, no inflated
+  words and no em dashes
 - First line must follow Conventional Commits: type(scope): summary
   - Types: feat, fix, refactor, chore, docs, test, perf, ci, build, style
   - Scope is optional but use it when the change is clearly scoped to a module/package
