@@ -1,4 +1,7 @@
 {
+  "env": {
+    "FORCE_HYPERLINK": "1"
+  },
   "syncClaudeAiSkills": false,
   "skillOverrides": {
     "claude-api": "user-invocable-only",
@@ -162,7 +165,8 @@
   "respondToBashCommands": false,
   "statusLine": {
     "type": "command",
-    "command": "bash ~/.claude/statusline-command.sh"
+    "command": "bash ~/.claude/statusline-command.sh",
+    "refreshInterval": 60
   },
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
@@ -179,6 +183,8 @@
   },
   "tui": "fullscreen",
   "maxProseWidth": 80,
+  "emojiCompletionEnabled": false,
+  "feedbackSurveyRate": 0,
   "showThinkingSummaries": true,
   "editorMode": "vim",
   "agentPushNotifEnabled": true,
