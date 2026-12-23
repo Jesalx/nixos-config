@@ -21,6 +21,9 @@ globs: "**/skills/**/SKILL.md, **/agents/**/*.md"
   - Tied to file types: list globs in `paths:`. Claude Code then hides the skill,
     including `/name`, until it reads a matching file. Antigravity ignores it.
   - Otherwise, keep the description to what the skill does and when to use it.
+- Make the `description` of a skill the model can invoke slightly pushy, because
+  agents tend to underuse skills. Name the situations that should trigger it,
+  including ones where the user does not name the topic.
 - State in the `description` when a skill must only run on request. Other agents
   may ignore `disable-model-invocation`.
 - Fork a skill (`context: fork`) when its task needs only its instructions and
