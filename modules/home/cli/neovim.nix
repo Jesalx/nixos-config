@@ -24,7 +24,7 @@ in {
 
       extraPackages = with pkgs; [
         tree-sitter
-        nil
+        nixd
         lua
         lua-language-server
         stylua

@@ -141,6 +141,7 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
       'helm_ls',
       'jsonls',
       'lua_ls',
+      'nixd',
       'pyright',
       'ruff',
       'rust_analyzer',
