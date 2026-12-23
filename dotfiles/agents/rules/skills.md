@@ -12,6 +12,15 @@ globs: "**/skills/**/SKILL.md, **/agents/**/*.md"
   `~/.agents/skills/` and shared rules through `~/.agents/rules/`. Omit
   `$ARGUMENTS`: only Claude Code expands it, and it appends the arguments when
   the placeholder is missing.
+- Keep a skill's `description` out of sessions that do not need it. The body loads
+  only on use, but the description of every skill the model can invoke loads each
+  session. Pick the first that fits:
+  - Only run on request: set `disable-model-invocation: true`.
+  - Specific to one repo: put it in that repo's `.claude/skills/` (Claude
+    Code) or `.agents/skills/` (Antigravity).
+  - Tied to file types: list globs in `paths:`. Claude Code then hides the skill,
+    including `/name`, until it reads a matching file. Antigravity ignores it.
+  - Otherwise, keep the description to what the skill does and when to use it.
 - State in the `description` when a skill must only run on request. Other agents
   may ignore `disable-model-invocation`.
 - Fork a skill (`context: fork`) when its task needs only its instructions and
