@@ -5,12 +5,14 @@ on:
     paths:
       - '**/*.nix'
       - 'flake.lock'
+      - 'packages/**/*.json'
       - '.github/workflows/nix.yml'
   pull_request:
     branches: [main]
     paths:
       - '**/*.nix'
       - 'flake.lock'
+      - 'packages/**/*.json'
       - '.github/workflows/nix.yml'
   workflow_dispatch:
 jobs:
