@@ -1,5 +1,12 @@
 {
   "syncClaudeAiSkills": false,
+  "skillOverrides": {
+    "claude-api": "user-invocable-only",
+    "claude-in-chrome": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "ship-local": "user-invocable-only",
+    "steward": "user-invocable-only"
+  },
   "attribution": {
     "commit": "",
     "pr": "",
@@ -158,7 +165,8 @@
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "gopls-lsp@claude-plugins-official": true
+    "gopls-lsp@claude-plugins-official": true,
+    "cowork-plugin-management@synced": false
   },
   "outputStyle": "Concise",
   "modelSettings": {
