@@ -37,6 +37,7 @@
       jq
       bat
       terraform
+      tflint
       xh
       eza
       kubectl
