@@ -293,24 +293,9 @@ alias ca="claude agents"
 # Layered over agy's own settings.json, where it saves machine-local state such
 # as trustedWorkspaces.
 alias agy="agy --settings $_nixconfig/dotfiles/antigravity/settings.json"
-# ask: one-off question to Claude; can read files and the web but not edit or run
-# anything. noglob lets questions contain ? and * unquoted; quote other shell
-# characters, with single quotes for $ and backticks. User settings only, because
-# a repo's own settings can run commands (apiKeyHelper).
-if (( $+commands[claude] )); then
-  _ask() {
-    if (( ! $# )); then
-      print -u2 "usage: ask <question>   e.g. ask how do I list *.log files by size?"
-      print -u2 "       <command> | ask <question about its output>"
-      return 1
-    fi
-    claude -p --model sonnet --safe-mode --setting-sources user \
-      --tools "Read,Grep,Glob,WebSearch,WebFetch" --no-session-persistence \
-      --system-prompt "Answer questions briefly in plain text for a terminal: no Markdown, backticks or code fences. The shell is zsh on $OSTYPE and the current directory is $PWD. If asked how to do something in the terminal, print the bare command, plus one short line only if there is a catch. Read files only when the question is about them, and cite path:line. Search the web only when the answer depends on current or version-specific information you are unsure of, prefer official docs, and end with the source URL." \
-      "Question: $*"
-  }
-  alias ask='noglob _ask'
-fi
+# noglob lets questions contain ? and * unquoted; quote other shell characters,
+# with single quotes for $ and backticks.
+alias ask="noglob $_nixconfig/dotfiles/claude/ask.sh"
 alias v="nvim"
 alias vi="nvim"
 alias vim="nvim"
