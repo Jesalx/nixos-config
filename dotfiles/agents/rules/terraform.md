@@ -15,12 +15,14 @@ Write clear, explicit Terraform. Favour readability and safe changes over DRY.
 
 - Standard file split: `main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`.
 - `snake_case` for all names. Don't repeat the resource type in the name.
-- Pin provider versions with `~>`: `version = "~> 5.0"`.
+- Pin provider versions with `~>`: `version = "~> 6.0"`.
 
 ## Variables & Outputs
 
 - Every variable and output needs a `description` and explicit `type`.
-- Use `sensitive = true` for secrets. Never hardcode credentials.
+- Keep secrets out of state with service-managed passwords, `ephemeral` resources
+  or write-only (`_wo`) arguments. `sensitive = true` only hides a value from
+  output. Never hardcode credentials.
 - Prefer data sources over hardcoded IDs or ARNs.
 
 ## Resources
