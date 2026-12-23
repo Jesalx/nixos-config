@@ -1,6 +1,9 @@
 ---
 name: go-bench
 description: Write, run, and analyze Go benchmarks. Use when the user asks to benchmark Go code, optimize performance, compare benchmark results, or investigate allocations and throughput.
+paths:
+  - "**/*.go"
+  - "**/go.mod"
 argument-hint: [description]
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash(go test *), Bash(go tool *), Bash(benchstat *)
 ---
