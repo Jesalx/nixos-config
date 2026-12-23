@@ -20,4 +20,10 @@ dir="$HOME/.claude/worktrees/$(basename "$root")/$name"
 
 mkdir -p "$(dirname "$dir")"
 jj --repository "$root" workspace add "$dir" >&2
+
+# direnv approves by path, so carry over an approval of the same .envrc.
+if cmp -s "$root/.envrc" "$dir/.envrc" &&
+  (cd "$root" && direnv status --json) | jq -e '.state.foundRC.allowed == 0' >/dev/null; then
+  direnv allow "$dir" >&2
+fi
 echo "$dir"
