@@ -45,6 +45,7 @@ tasks:
       - stylua --check dotfiles/nvim
       - cd dotfiles/nvim && selene .
       - actionlint
+      - git ls-files -z '*.sh' '*.fzf' | xargs -0 shellcheck --severity=warning
       - nix flake check --no-build
   clean:
     desc: Clean old generations and run garbage collection

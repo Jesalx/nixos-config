@@ -39,7 +39,7 @@ shift
 
 # When launched from the menu (which passes `--`), re-open the menu on exit so
 # the picker behaves like a hub. Direct invocations (`jf l`) skip the trap.
-[[ $1 = -- ]] && trap "bash \"$0\"" EXIT
+[[ $1 = -- ]] && trap 'bash "$0"' EXIT
 
 case "$command" in
 l) # Log (changes)

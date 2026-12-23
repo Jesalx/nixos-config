@@ -62,6 +62,7 @@ if [ -n "$five_hr_pct" ]; then
 fi
 
 # Prompt cache: ● warm until the given time, ○ cold with the tokens to re-cache.
+# shellcheck disable=SC2154 # assigned by the eval above
 case "$cache_warm" in
     true)  printf " \033[0;32m● %s\033[0m" "$(clock_time "$cache_expires_at")" ;;
     false) printf " \033[0;31m○%s\033[0m" "${recache_k:+ ${recache_k}k}" ;;

@@ -34,6 +34,7 @@
       stylua
       selene
       actionlint
+      shellcheck
       jq
       bat
       terraform

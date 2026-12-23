@@ -1,0 +1,24 @@
+name: shell
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.sh'
+      - '**/*.fzf'
+      - '.github/workflows/shell.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.sh'
+      - '**/*.fzf'
+      - '.github/workflows/shell.yml'
+  workflow_dispatch:
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Shellcheck
+        run: git ls-files -z '*.sh' '*.fzf' | xargs -0 shellcheck --severity=warning

@@ -33,7 +33,7 @@ for candidate in pbcopy wl-copy "xclip -selection clipboard"; do
 done
 clip=${clip:-cat}
 
-[[ $1 = -- ]] && trap "bash \"$0\"" EXIT
+[[ $1 = -- ]] && trap 'bash "$0"' EXIT
 
 case "$command" in
 p) # Pods
