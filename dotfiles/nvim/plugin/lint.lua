@@ -75,21 +75,23 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
       parser = require('lint.linters.golangcilint').parser,
     }
 
+    local function lint_buffer()
+      -- Prompts opened from Claude Code are markdown files, but not documents
+      local is_claude_prompt = vim.fs.basename(vim.api.nvim_buf_get_name(0)):find('^claude%-prompt%-')
+      -- Only run the linter in buffers that you can modify
+      if vim.opt_local.modifiable:get() and not is_claude_prompt then
+        lint.try_lint()
+      end
+    end
+
     -- Create autocommand which carries out the actual linting
     local lint_augroup = vim.api.nvim_create_augroup('jesal/lint', { clear = true })
     vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
       group = lint_augroup,
-      callback = function()
-        -- Only run the linter in buffers that you can modify
-        if vim.opt_local.modifiable:get() then
-          lint.try_lint()
-        end
-      end,
+      callback = lint_buffer,
     })
 
     -- Trigger lint for the current buffer since we just loaded
-    if vim.opt_local.modifiable:get() then
-      lint.try_lint()
-    end
+    lint_buffer()
   end,
 })
