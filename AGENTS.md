@@ -94,6 +94,10 @@ Each rule carries frontmatter for both tools, see `dotfiles/agents/rules/rules.m
 
 `dotfiles/claude/` holds only what is specific to Claude Code: settings, hooks,
 status line and subagents, which have no shared format.
+In its `settings.json`, keep `"$defaults"` in every `autoMode` list, or the
+built-in rules are lost. Reserve `permissions.ask` for rare, hard-to-undo actions.
+Every machine shares this file, so name no organization, host or account in it.
+Some `permissions.deny` patterns back up `autoMode.hard_deny` rules on purpose.
 `dotfiles/antigravity/settings.json` holds Antigravity's settings and permissions,
 maintained separately from Claude Code's. It is not linked: the `agy` alias in
 `dotfiles/zsh/.zshrc` passes it with `--settings`, which overrides the untracked
