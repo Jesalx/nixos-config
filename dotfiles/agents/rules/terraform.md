@@ -2,8 +2,9 @@
 paths:
   - "**/*.tf"
   - "**/*.tfvars"
+  - "**/*.tftest.hcl"
 trigger: glob
-globs: "**/*.tf, **/*.tfvars"
+globs: "**/*.tf, **/*.tfvars, **/*.tftest.hcl"
 ---
 
 # Terraform Preferences
