@@ -170,6 +170,7 @@
     }
   },
   "tui": "fullscreen",
+  "maxProseWidth": 80,
   "showThinkingSummaries": true,
   "editorMode": "vim",
   "agentPushNotifEnabled": true,
