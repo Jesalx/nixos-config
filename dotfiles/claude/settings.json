@@ -80,10 +80,19 @@
       "Bash(terraform * destroy*)",
       "Bash(aws *get-secret-value *)",
       "Bash(aws * --with-decryption*)",
-      "Bash(kubectl *get secret*-o*yaml*)",
-      "Bash(kubectl *get secret*-o*json*)",
-      "Bash(kubectl *get secret*-o*custom-columns*)",
-      "Bash(kubectl *get secret*template*)"
+      "Bash(kubectl *get* secret*-o*yaml*)",
+      "Bash(kubectl *get* secret*-o*json*)",
+      "Bash(kubectl *get* secret*-o*custom-columns*)",
+      "Bash(kubectl *get* secret*template*)",
+      "Bash(argocd app sync *)",
+      "Read(~/.ssh/id_ed25519)",
+      "Read(~/.ssh/id_rsa)",
+      "Read(~/.config/gh/hosts.yml)",
+      "Read(~/.aws/credentials)",
+      "Read(~/.aws/sso/cache/**)",
+      "Read(~/.aws/cli/cache/**)",
+      "Read(~/.config/argocd/config)",
+      "Read(~/.kube/config)"
     ],
     "ask": [
       "Bash(gh api *-X*)",
