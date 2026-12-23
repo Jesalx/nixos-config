@@ -19,7 +19,8 @@ args=(-p --model sonnet --safe-mode --setting-sources user
 
 # The assistant event repeats each finished text block in full, so it supplies
 # whatever the deltas did not, as when claude falls back to a non-streaming
-# request. Failures arrive only in the result event.
+# request. If that answer differs from the partial one, it starts on a new line.
+# Failures arrive only in the result event.
 claude "${args[@]}" --output-format stream-json --verbose --include-partial-messages \
   "Question: $*" |
   jq --unbuffered -nj 'foreach inputs as $event ({seen: ""};
@@ -27,7 +28,8 @@ claude "${args[@]}" --output-format stream-json --verbose --include-partial-mess
       .out = ($event.event.delta.text? // "") | .seen += .out
     elif $event.type == "assistant" and any($event.message.content[]; .type == "text") then
       .seen as $seen
-      | {seen: "", out: ([$event.message.content[].text // empty] | add | ltrimstr($seen) + "\n")}
+      | ([$event.message.content[].text // empty] | add) as $text
+      | {seen: "", out: ((if $text | startswith($seen) then $text | ltrimstr($seen) else "\n" + $text end) + "\n")}
     elif $event.type == "result" and $event.is_error then
       "ask: \($event.result // $event.subtype)\n" | halt_error(1)
     else .out = "" end;
