@@ -16,6 +16,7 @@ in {
     xdg.configFile = {
       "herdr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/config.toml";
       "herdr/reviewr.sh".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/reviewr.sh";
+      "herdr/sessionizer.sh".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/sessionizer.sh";
       "herdr/plugins/config/persiyanov.reviewr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/reviewr.toml";
     };
   };

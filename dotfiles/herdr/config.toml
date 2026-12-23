@@ -56,3 +56,10 @@ command = "herdr pane swap --current --direction right | grep -q '\"changed\":tr
 key = "prefix+a"
 type = "pane"
 command = "~/.config/herdr/reviewr.sh"
+
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+command = "~/.config/herdr/sessionizer.sh"
+width = "50%"
+height = "60%"
