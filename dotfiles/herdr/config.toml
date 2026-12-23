@@ -54,5 +54,5 @@ command = "herdr pane swap --current --direction right | grep -q '\"changed\":tr
 
 [[keys.command]]
 key = "prefix+a"
-type = "plugin_action"
-command = "persiyanov.reviewr.toggle"
+type = "pane"
+command = "~/.config/herdr/reviewr.sh"

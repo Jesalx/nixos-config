@@ -13,7 +13,10 @@ in {
   config = lib.mkIf config.herdr.enable {
     home.packages = [inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default];
 
-    xdg.configFile."herdr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/config.toml";
-    xdg.configFile."herdr/plugins/config/persiyanov.reviewr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/reviewr.toml";
+    xdg.configFile = {
+      "herdr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/config.toml";
+      "herdr/reviewr.sh".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/reviewr.sh";
+      "herdr/plugins/config/persiyanov.reviewr/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/herdr/reviewr.toml";
+    };
   };
 }
