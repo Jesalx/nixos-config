@@ -13,6 +13,8 @@
     # Vulkan, slower prefill). The BF16 engram table (41 GB) is downloaded by hand into
     # the data dir and replaces the bundled IQ4_NL one via --ple; it is read from disk
     # on demand, so it costs disk space, not VRAM.
+    # Download URL (verify against the sha256 listed by the Hugging Face API):
+    # https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/engram/Qwen4-35B-A3B-engram-BF16.gguf_file
     home.shellAliases.qwen = lib.concatStringsSep " " [
       "llama-server"
       "-hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"

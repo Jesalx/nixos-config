@@ -1,6 +1,8 @@
 # Vendored from github.com/poeck/claude-desktop-nix-flake (MIT) and reviewed.
 # Repackages Anthropic's official Linux beta .deb; the asar patch points the
-# Cowork VM at Nix store paths for OVMF and virtiofsd.
+# Cowork VM at Nix store paths for OVMF and virtiofsd. The build fails when
+# Anthropic changes the patched code. An update can also add shared library
+# dependencies, which auto-patchelf reports; add them to runtimeLibs.
 {
   lib,
   stdenv,
