@@ -1,4 +1,6 @@
 {
+  "editorMode": "vim",
+  "vimInsertFirst": true,
   "permissions": {
     "deny": [
       "command(shred)",
