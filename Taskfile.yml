@@ -90,10 +90,11 @@ tasks:
         link "{{.DOTFILES}}/herdr/config.toml" "$HOME/.config/herdr/config.toml"
         link "{{.DOTFILES}}/herdr/reviewr.sh" "$HOME/.config/herdr/reviewr.sh"
         link "{{.DOTFILES}}/herdr/reviewr.toml" "$HOME/.config/herdr/plugins/config/persiyanov.reviewr/config.toml"
-        for f in agents hooks settings.json statusline-command.sh; do
+        for f in agents hooks keybindings.json settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
         link "{{.DOTFILES}}/antigravity/agents" "$HOME/.gemini/config/agents"
+        link "{{.DOTFILES}}/antigravity/keybindings.json" "$HOME/.gemini/antigravity-cli/keybindings.json"
         for f in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/AGENTS.md; do
           link "{{.DOTFILES}}/agents/AGENTS.md" "$HOME/$f"
         done

@@ -85,6 +85,8 @@ instructions, skills and rules (only Claude Code and Antigravity read the rules)
   `~/.gemini/antigravity-cli/settings.json` key by key (arrays are replaced). Keep
   machine-local keys such as `trustedWorkspaces` out of the repo. Launching `agy`
   without the alias skips the shared permissions.
+- `agy` rewrites the linked `dotfiles/antigravity/keybindings.json` at launch, filling
+  in every default shortcut. Those diffs are expected.
 
 ### Desktop session
 

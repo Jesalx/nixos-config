@@ -15,5 +15,6 @@ in {
     ];
 
     home.file.".gemini/config/agents".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/antigravity/agents";
+    home.file.".gemini/antigravity-cli/keybindings.json".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/antigravity/keybindings.json";
   };
 }
