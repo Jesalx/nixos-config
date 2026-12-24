@@ -67,4 +67,4 @@ jobs:
       - name: Run tests
         run: |
           cd dotfiles/nvim
-          nvim --headless -u tests/minimal_init.lua +"luafile tests/run.lua"
+          nvim --noplugin -u tests/minimal_init.lua -l tests/run.lua

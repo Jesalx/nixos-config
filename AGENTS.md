@@ -18,6 +18,7 @@ This repo is public on GitHub: anything committed is published.
 - `task lint`: the full check suite. Run it before proposing a change is done. Its
   linters come from the flake's dev shell, which CI also uses: run
   `nix develop -c task lint`, or `direnv allow` once to load the shell on `cd`.
+  The Neovim tests it runs use the `nvim` on `PATH`.
 - `task update`: bump custom packages and the flake lockfile, then switch. Use
   `task update:fallback` to build from source if binary substitutes fail.
 

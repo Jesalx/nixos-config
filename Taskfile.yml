@@ -44,6 +44,7 @@ tasks:
       - deadnix --fail --exclude hosts/default/hardware-configuration.nix .
       - stylua --check dotfiles/nvim
       - cd dotfiles/nvim && selene .
+      - cd dotfiles/nvim && nvim --noplugin -u tests/minimal_init.lua -l tests/run.lua
       - actionlint
       - git ls-files -z '*.sh' '*.fzf' | xargs -0 shellcheck --severity=warning
       - nix flake check --no-build
