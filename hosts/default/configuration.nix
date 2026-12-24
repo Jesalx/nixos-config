@@ -126,6 +126,10 @@
     };
     tailscale.enable = true;
     ivpn.enable = true;
+    smartd = {
+      enable = true;
+      notifications.systembus-notify.enable = true;
+    };
   };
 
   security.rtkit.enable = true;
