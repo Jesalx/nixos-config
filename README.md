@@ -3,6 +3,7 @@
 This repository contains my personal Nix configurations for:
 
 - Personal x86 desktop running NixOS
+- Shared dotfiles for a Mac that has Nix but no nix-darwin or home-manager
 
 ## Installation
 
@@ -13,7 +14,33 @@ To install on a NixOS system:
 ```bash
 git clone git@github.com:Jesalx/nixos-config.git ~/nixos-config
 cd ~/nixos-config
+```
+
+The committed `hardware-configuration.nix` holds the current desktop's disk UUIDs.
+On a new machine or a reformatted disk, replace it before building, or the system
+will not boot:
+
+```bash
+nixos-generate-config --show-hardware-config > hosts/default/hardware-configuration.nix
+```
+
+Then build and activate:
+
+```bash
 sudo nixos-rebuild switch --flake .#default
+```
+
+Nix does not reproduce everything. Set up the items under "Manual state" in
+[AGENTS.md](AGENTS.md#manual-state) by hand.
+
+### macOS
+
+Requires Nix with flakes enabled and [Homebrew](https://brew.sh).
+
+```bash
+git clone git@github.com:Jesalx/nixos-config.git ~/.config/nixos-config
+cd ~/.config/nixos-config
+nix develop -c task macos:bootstrap
 ```
 
 ## Next Steps
