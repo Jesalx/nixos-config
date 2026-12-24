@@ -5,12 +5,16 @@ on:
     paths:
       - '**/*.sh'
       - '**/*.fzf'
+      - 'flake.nix'
+      - 'flake.lock'
       - '.github/workflows/shell.yml'
   pull_request:
     branches: [main]
     paths:
       - '**/*.sh'
       - '**/*.fzf'
+      - 'flake.nix'
+      - 'flake.lock'
       - '.github/workflows/shell.yml'
   workflow_dispatch:
 jobs:
@@ -20,5 +24,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@v23
+      - name: Setup Nix cache
+        uses: DeterminateSystems/magic-nix-cache-action@v15
+        with:
+          use-flakehub: false
       - name: Shellcheck
-        run: git ls-files -z '*.sh' '*.fzf' | xargs -0 shellcheck --severity=warning
+        run: git ls-files -z '*.sh' '*.fzf' | xargs -0 nix develop -c shellcheck --severity=warning

@@ -63,6 +63,24 @@
 
     homeModules.default = ./modules/home;
 
+    # Linters for this repo, so every machine and CI run the versions in flake.lock.
+    devShells = nixpkgs.lib.genAttrs ["x86_64-linux" "aarch64-darwin"] (system: let
+      pkgs = nixpkgs.legacyPackages.${system};
+    in {
+      default = pkgs.mkShellNoCC {
+        packages = with pkgs; [
+          actionlint
+          alejandra
+          deadnix
+          go-task
+          selene
+          shellcheck
+          statix
+          stylua
+        ];
+      };
+    });
+
     nixosConfigurations = {
       default = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs outputs userConfig;};

@@ -30,3 +30,4 @@ dotfiles/claude/agents/logs-investigator.md
 dotfiles/agents/skills/alb-logs/
 dotfiles/agents/skills/investigator-conventions/
 /result
+.direnv/
