@@ -44,7 +44,8 @@ Check each report as it arrives, but wait for every researcher before drawing
 conclusions:
 
 - Open the source behind each claim the answer depends on, and confirm it says
-  what was reported.
+  what was reported. Check by reading, not by building tests. If reading does not
+  settle a claim, report it as unverified.
 - Resolve conflicts by going to the source that owns the fact, for the version in
   use. If a conflict remains, report it.
 - If a gap would change the answer, send one follow-up to the researcher that
