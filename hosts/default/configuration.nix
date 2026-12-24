@@ -134,6 +134,11 @@
       notifications.systembus-notify.enable = true;
     };
     gvfs.enable = true;
+    gnome = {
+      gnome-keyring.enable = true;
+      # On by default with the keyring, and would add a second SSH agent.
+      gcr-ssh-agent.enable = false;
+    };
   };
 
   zramSwap.enable = true;
