@@ -213,11 +213,6 @@ in
         "''${gappsWrapperArgs[@]}"
     '';
 
-    passthru = {
-      updateScript = ../../scripts/update.sh;
-      inherit sources;
-    };
-
     meta = {
       description = "Official Claude Desktop Linux beta";
       homepage = "https://claude.ai";
