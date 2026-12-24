@@ -3,7 +3,7 @@
 # Validate with `umbriel config validate`.
 
 [general]
-autostart = ["noctalia", "ghostty", "helium-browser", "ivpn-ui --hidden", "claude-desktop --startup", "ivpn exclude steam"]
+autostart = ["noctalia", "ghostty", "helium-browser", "ivpn-ui --hidden", "claude-desktop --startup", "1password --silent", "ivpn exclude steam"]
 mod_key = "Super"
 show_cheatsheet = false
 
