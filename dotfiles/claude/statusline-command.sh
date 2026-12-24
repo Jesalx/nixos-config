@@ -11,6 +11,7 @@ clock_time() {
 eval "$(echo "$input" | jq -r '
   @sh "cwd=\(.cwd // empty)",
   @sh "model=\(.model.display_name // empty)",
+  @sh "model_id=\(.model.id // empty)",
   @sh "effort=\(.effort.level // empty | if . == "medium" then "med" else . end)",
   @sh "ctx_pct=\(.context_window.used_percentage // empty | round)",
   @sh "five_hr_pct=\(.rate_limits.five_hour.used_percentage // empty | round)",
@@ -49,6 +50,15 @@ fi
 
 [ -n "$model" ] && printf " \033[0;36m%s\033[0m" "$model"
 [ -n "$effort" ] && printf " \033[0;36m(%s)\033[0m" "$effort"
+
+# Verification program, e.g. CVP from "CVP: Defense Access". The input omits it, so
+# read Claude Code's undocumented cache. If that changes, no label shows.
+org=$(jq -r .oauthAccount.organizationUuid ~/.claude.json 2>/dev/null)
+# shellcheck disable=SC2154 # assigned by the eval above
+badge=$(jq -rs --arg id "$model_id" '
+  max_by(.fetchedAt).catalog.config.models[] | select(.id == $id) | .program_badge.message // empty
+' ~/.claude/cache/model-catalog/"$org"-*-cc.badges.json 2>/dev/null)
+[ -n "$badge" ] && printf " \033[0;90m%s\033[0m" "${badge%%:*}"
 
 [ -n "$ctx_pct" ] && printf " \033[0;33mctx: %s%%\033[0m" "$ctx_pct"
 
