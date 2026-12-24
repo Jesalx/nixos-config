@@ -34,6 +34,8 @@ globs: "**/skills/**/SKILL.md, **/agents/**/*.md"
 - Only Claude Code reads `context` and `agent`. For Antigravity, name each forked
   skill in the `description` of its `lean` agent, which tells the main agent to
   delegate. Keep delegation instructions out of the skill.
+- Name a research agent `<area>-researcher`. The `research` skill finds agents by
+  that suffix and picks one by `description`.
 - Name models and tools only in each tool's agent file. Their values differ, and
   an unknown tool name can hang an Antigravity subagent.
 - Set `background: false` when the skill changes the working copy.
