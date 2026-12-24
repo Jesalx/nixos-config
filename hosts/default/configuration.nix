@@ -133,6 +133,7 @@
       defaults.monitored = "-a -M always";
       notifications.systembus-notify.enable = true;
     };
+    gvfs.enable = true;
   };
 
   zramSwap.enable = true;
