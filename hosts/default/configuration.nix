@@ -128,6 +128,9 @@
     ivpn.enable = true;
     smartd = {
       enable = true;
+      # Repeat warnings, since one sent at boot comes before anyone has logged in
+      # to see the notification.
+      defaults.monitored = "-a -M always";
       notifications.systembus-notify.enable = true;
     };
   };
