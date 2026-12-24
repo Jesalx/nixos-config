@@ -17,6 +17,8 @@
         DNSOverTLS = true;
         # Route every lookup to the global resolver, not DHCP-supplied servers.
         Domains = ["~."];
+        # Any device on the LAN can answer an LLMNR query with a false address.
+        LLMNR = false;
       };
     };
 
