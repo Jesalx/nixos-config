@@ -1,8 +1,4 @@
-{
-  lib,
-  config,
-  ...
-}: {
+{lib, ...}: {
   imports = [
     ./agents.nix
     ./antigravity.nix
@@ -41,17 +37,4 @@
   neovim.enable = lib.mkDefault true;
   zsh.enable = lib.mkDefault true;
   starship.enable = lib.mkDefault true;
-
-  home.shellAliases =
-    {
-      nixconfig = "nvim ${config.home.homeDirectory}/nixos-config";
-      vimconfig = "nvim ${config.home.homeDirectory}/nixos-config/dotfiles/nvim";
-      dt = "ssh jesal@deepthought";
-      ls = "eza";
-      l = "eza -al";
-      ll = "eza -al";
-      http = "xh";
-      https = "xhs";
-    }
-    // lib.optionalAttrs config.development.enable {cat = "bat --paging=never";};
 }
