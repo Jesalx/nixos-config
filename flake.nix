@@ -37,6 +37,8 @@
       user = "jesal";
       hostName = "nixos";
       gitEmail = "mail@jesal.dev";
+      # Public half of ~/.ssh/id_ed25519, which signs commits.
+      signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPUougIKU9Ps3OSmPjhN0oKSMnmMH9ddnguOa15LeMgz";
       homeDir = "/home/${user}";
       # dotfiles/noctalia/config.toml repeats this path; Nix cannot interpolate into it.
       flakeDir = "${homeDir}/nixos-config";
