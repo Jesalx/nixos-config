@@ -3,9 +3,10 @@
   lib,
   config,
   inputs,
+  userConfig,
   ...
 }: let
-  dotfiles = config.home.homeDirectory + "/nixos-config/dotfiles";
+  dotfiles = "${userConfig.flakeDir}/dotfiles";
 in {
   options = {
     herdr.enable = lib.mkEnableOption "enables herdr terminal multiplexer";

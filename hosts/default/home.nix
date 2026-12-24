@@ -8,7 +8,7 @@
 
   home = {
     username = userConfig.user;
-    homeDirectory = "/home/${userConfig.user}";
+    homeDirectory = userConfig.homeDir;
     packages = with pkgs; [
       nautilus
       zathura

@@ -2,9 +2,10 @@
   pkgs,
   lib,
   config,
+  userConfig,
   ...
 }: let
-  dotfiles = config.home.homeDirectory + "/nixos-config/dotfiles";
+  dotfiles = "${userConfig.flakeDir}/dotfiles";
 in {
   options = {
     claude.enable = lib.mkEnableOption "enables claude code config";

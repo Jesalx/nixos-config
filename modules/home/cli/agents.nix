@@ -1,9 +1,10 @@
 {
   lib,
   config,
+  userConfig,
   ...
 }: let
-  agents = config.home.homeDirectory + "/nixos-config/dotfiles/agents";
+  agents = "${userConfig.flakeDir}/dotfiles/agents";
   link = path: {source = config.lib.file.mkOutOfStoreSymlink "${agents}/${path}";};
 in {
   options = {

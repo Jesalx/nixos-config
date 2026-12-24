@@ -33,10 +33,13 @@
     ...
   } @ inputs: let
     inherit (self) outputs;
-    userConfig = {
+    userConfig = rec {
       user = "jesal";
       hostName = "nixos";
       gitEmail = "mail@jesal.dev";
+      homeDir = "/home/${user}";
+      # dotfiles/noctalia/config.toml repeats this path; Nix cannot interpolate into it.
+      flakeDir = "${homeDir}/nixos-config";
     };
     overlays = {
       helium = final: _: {

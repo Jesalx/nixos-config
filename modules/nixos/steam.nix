@@ -22,7 +22,7 @@
     ];
 
     environment.sessionVariables = {
-      STEAM_EXTRA_COMPAT_TOOLS_PATHS = "/home/${userConfig.user}/.steam/root/compatibilitytools.d";
+      STEAM_EXTRA_COMPAT_TOOLS_PATHS = "${userConfig.homeDir}/.steam/root/compatibilitytools.d";
     };
   };
 }

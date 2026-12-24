@@ -2,9 +2,10 @@
   pkgs,
   lib,
   config,
+  userConfig,
   ...
 }: let
-  dotfiles = config.home.homeDirectory + "/nixos-config/dotfiles";
+  dotfiles = "${userConfig.flakeDir}/dotfiles";
 in {
   options = {
     umbriel.enable = lib.mkEnableOption "enables custom umbriel config with the noctalia shell";

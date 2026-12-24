@@ -29,8 +29,8 @@ A flake only sees files git tracks. The build tasks run
 ## Architecture
 
 - `flake.nix`: the entry point. Its `userConfig` attrset (`user`, `hostName`,
-  `gitEmail`) reaches every module; read from it instead of hardcoding usernames
-  or paths.
+  `gitEmail`, `homeDir`, `flakeDir`) reaches every module; read from it instead
+  of hardcoding usernames or paths.
 - `hosts/default/`: the one host.
 - `modules/nixos/`: system-level config.
 - `modules/home/`: home-manager config, split into `cli/`, `gui/`, `extra/`.
