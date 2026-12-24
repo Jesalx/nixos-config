@@ -51,7 +51,9 @@ herdr_ensure_default() {
   [[ -n "$id" ]] || herdr workspace create --cwd "$HOME" --label default --no-focus >/dev/null
 }
 
-if [[ -o interactive && -z "$HERDR_ENV" ]] && (( $+commands[herdr] )); then
+# Require a terminal: Claude Desktop runs an interactive shell at login to read its
+# environment, and a server started there has no session bus or keyring access.
+if [[ -o interactive && -t 0 && -t 1 && -z "$HERDR_ENV" ]] && (( $+commands[herdr] )); then
   herdr_ensure_default
   herdr
 fi
