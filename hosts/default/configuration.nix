@@ -132,6 +132,8 @@
     };
   };
 
+  zramSwap.enable = true;
+
   security.rtkit.enable = true;
 
   programs = {
