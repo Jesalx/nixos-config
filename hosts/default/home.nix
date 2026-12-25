@@ -27,6 +27,15 @@
   # Nicely reload system units when changing configs
   systemd.user.startServices = "sd-switch";
 
+  # IVPN's own autostart entry launches bare Electron, which crashes. Umbriel
+  # starts IVPN instead.
+  xdg.configFile."autostart/electron.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=electron
+    Hidden=true
+  '';
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
