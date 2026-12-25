@@ -95,6 +95,7 @@
         "wheel"
         "networkmanager"
         "audio"
+        "gamemode"
       ];
       shell = pkgs.zsh;
     };
