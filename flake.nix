@@ -19,7 +19,7 @@
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     neovim-nightly-overlay.inputs.nixpkgs.follows = "nixpkgs";
 
-    # herdr terminal multiplexer (not in nixpkgs; keeps its own pinned nixpkgs)
+    # herdr terminal multiplexer (main branch, nixpkgs only has releases; keeps its own pinned nixpkgs)
     herdr.url = "github:herdrdev/herdr";
 
     # Umbriel compositor (do not follow our nixpkgs, or the noctalia cachix cache misses)
