@@ -227,6 +227,7 @@
   "editorMode": "vim",
   "agentPushNotifEnabled": true,
   "inputNeededNotifEnabled": true,
+  "remoteControlAtStartup": true,
   "autoMode": {
     "classifyAllShell": true,
     "environment": [
