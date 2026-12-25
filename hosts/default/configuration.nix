@@ -19,6 +19,9 @@
     ./hardware-configuration.nix
   ];
 
+  # The generated config leaves /boot, and the random seed on it, world-readable.
+  fileSystems."/boot".options = lib.mkForce ["fmask=0077" "dmask=0077"];
+
   boot = {
     loader = {
       systemd-boot.enable = true;
