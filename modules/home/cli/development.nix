@@ -12,7 +12,6 @@
       opencode
       codex
       gh
-      devenv
       lsof
       hyperfine
       nodejs_22

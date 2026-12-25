@@ -47,10 +47,6 @@
       warn-dirty = false;
       experimental-features = ["nix-command" "flakes"];
       flake-registry = "";
-      # Declared here because only trusted users can add caches at runtime, and
-      # a trusted user is effectively root.
-      extra-substituters = ["https://devenv.cachix.org"];
-      extra-trusted-public-keys = ["devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="];
     };
     # Opinionated: disable channels
     channel.enable = false;

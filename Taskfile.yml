@@ -140,19 +140,3 @@ tasks:
         grep -q nix-direnv "$HOME/.config/direnv/direnvrc" 2>/dev/null || \
           echo 'source $HOME/.nix-profile/share/nix-direnv/direnvrc' \
             >> "$HOME/.config/direnv/direnvrc"
-      # Declaring devenv's cache avoids making the user a trusted-user, which is
-      # effectively root. On mac that's a root edit to /etc/nix/nix.conf, so just
-      # check and instruct instead of editing it.
-      - |
-        if nix config show substituters | grep -qF https://devenv.cachix.org; then
-          echo "devenv cache OK"
-        else
-          echo "NOTE: add these lines to /etc/nix/nix.conf:"
-          echo "  extra-substituters = https://devenv.cachix.org"
-          echo "  extra-trusted-public-keys = devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
-          echo "then run:"
-          echo "  sudo launchctl kickstart -k system/org.nixos.nix-daemon"
-          echo "(without it, devenv shells compile from source instead of using cache)"
-        fi
-      # devenv (matches the NixOS install).
-      - command -v devenv >/dev/null 2>&1 || nix profile add nixpkgs#devenv
