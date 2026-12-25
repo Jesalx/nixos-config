@@ -16,6 +16,9 @@
 
     programs.gamemode.enable = true;
 
+    # Proton uses /dev/ntsync when present, but nothing loads the module on demand.
+    boot.kernelModules = ["ntsync"];
+
     environment.sessionVariables = {
       STEAM_EXTRA_COMPAT_TOOLS_PATHS = "${userConfig.homeDir}/.steam/root/compatibilitytools.d";
     };
