@@ -10,7 +10,6 @@
   config = lib.mkIf config.keyboards.enable {
     home.packages = with pkgs; [
       qmk
-      via
     ];
   };
 }

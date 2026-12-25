@@ -8,7 +8,6 @@
 in {
   options = {
     git.enable = lib.mkEnableOption "enables custom git config";
-    lazygit.enable = lib.mkEnableOption "enables custom lazygit config";
   };
   config = lib.mkIf config.git.enable {
     programs.git = {
@@ -29,13 +28,6 @@ in {
         commit.gpgsign = true;
         gpg.format = "ssh";
         gpg.ssh.allowedSignersFile = builtins.toFile "allowed_signers" "${userConfig.gitEmail} ${userConfig.signingKey}\n";
-      };
-    };
-
-    programs.lazygit = lib.mkIf config.lazygit.enable {
-      enable = true;
-      settings = {
-        promptToReturnFromSubprocess = false;
       };
     };
   };

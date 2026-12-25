@@ -1,5 +1,4 @@
 {
-  pkgs,
   lib,
   config,
   userConfig,
@@ -38,9 +37,5 @@ in {
       };
       starship.enableZshIntegration = false;
     };
-
-    home.packages = with pkgs; [
-      yazi
-    ];
   };
 }

@@ -115,7 +115,7 @@ tasks:
         }
         # "formula:command" pairs; command defaults to formula when omitted.
         tools="atuin bat direnv eza fd fzf gh go jq jujutsu:jj neovim:nvim \
-          ripgrep:rg starship herdr yazi zoxide"
+          ripgrep:rg starship herdr zoxide"
         missing=""
         for entry in $tools; do
           formula="${entry%%:*}"

@@ -116,7 +116,6 @@ Nix does not reproduce these, so set them up by hand on a new install:
   `splittun -on`.
 - `herdr plugin install persiyanov/herdr-reviewr` (`task macos:bootstrap` does
   this on macOS).
-- The engram table for the `qwen` alias, see `modules/home/cli/llama-cpp.nix`.
 
 ### Custom packages
 

@@ -19,17 +19,12 @@ in {
       vimAlias = true;
       vimdiffAlias = true;
 
-      withRuby = true;
-      withNodeJs = true;
-      withPython3 = true;
-
       extraPackages = with pkgs; [
         tree-sitter
         nixd
         lua
         lua-language-server
         stylua
-        mermaid-cli
         pyright
         ruff
       ];

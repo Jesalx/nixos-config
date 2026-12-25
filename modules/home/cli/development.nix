@@ -13,14 +13,12 @@
       codex
       gh
       lsof
-      hyperfine
       nodejs_22
       python3
       uv
       gcc
       gnumake
       unzip
-      wget
       curl
       ripgrep
       go-task
@@ -38,7 +36,6 @@
       bat
       terraform
       tflint
-      xh
       eza
       kubectl
       awscli2

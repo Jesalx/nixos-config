@@ -272,8 +272,6 @@ alias dt="ssh jesal@deepthought"
 alias ls="eza"
 alias l="eza -al"
 alias ll="eza -al"
-alias http="xh"
-alias https="xhs"
 alias cat="bat --paging=never"
 alias gg="jj"
 alias g="jj"
@@ -351,20 +349,6 @@ elif (( $+commands[xdg-open] )); then
   alias ofd="xdg-open ."
 fi
 unset _nixconfig
-
-# ---------------------------------------------------------------------------
-# Yazi: cd to the last directory on exit
-# ---------------------------------------------------------------------------
-y() {
-  local tmp cwd
-  tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
-  yazi "$@" --cwd-file="$tmp"
-  cwd="$(<"$tmp")"
-  if [[ -n "$cwd" ]] && [[ "$cwd" != "$PWD" ]]; then
-    builtin cd -- "$cwd"
-  fi
-  rm -f -- "$tmp"
-}
 
 # ---------------------------------------------------------------------------
 # Syntax highlighting: must be sourced last. It wraps every ZLE widget that

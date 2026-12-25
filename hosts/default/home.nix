@@ -16,7 +16,6 @@
       discord
       slack
       obsidian
-      pandoc
       helium
     ];
     sessionPath = ["$HOME/.cargo/bin"];
