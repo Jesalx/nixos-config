@@ -150,10 +150,6 @@
     autoPrune.enable = true;
   };
 
-  microcode = {
-    enable = true;
-  };
-
   # Allow access to keyboards
   hardware.keyboard = {
     qmk.enable = true;

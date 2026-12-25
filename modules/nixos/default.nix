@@ -7,7 +7,6 @@
     ./umbriel.nix
     ./steam.nix
     ./nh.nix
-    ./microcode.nix
     ./dns.nix
     ./onepassword.nix
   ];
