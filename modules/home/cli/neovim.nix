@@ -23,10 +23,6 @@ in {
         tree-sitter
         nixd
         lua
-        lua-language-server
-        stylua
-        pyright
-        ruff
       ];
     };
 
