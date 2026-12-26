@@ -202,11 +202,15 @@ in
 
     # Claude Desktop does not detect the keyring on Umbriel, so without the
     # password-store flag it stores secrets in plaintext.
+    #
+    # It also drops the per-user profile from its PATH, so xdg-open cannot find
+    # the browser. The portal opens links with the session's environment instead.
     preFixup = ''
       gappsWrapperArgs+=(
         --prefix PATH : ${lib.makeBinPath runtimeBins}
         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
         --set-default ELECTRON_OZONE_PLATFORM_HINT auto
+        --set NIXOS_XDG_OPEN_USE_PORTAL 1
         --add-flags --password-store=gnome-libsecret
       )
     '';
