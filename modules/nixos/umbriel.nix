@@ -13,13 +13,6 @@
   config = lib.mkIf config.umbriel.enable {
     programs.umbriel.enable = true;
 
-    # Prebuilt umbriel binaries. The flake input must not follow our nixpkgs
-    # or the cache will not match.
-    nix.settings = {
-      extra-substituters = ["https://noctalia.cachix.org"];
-      extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
-    };
-
     security.polkit.enable = true;
 
     systemd.user.services.polkit-gnome-authentication-agent-1 = {
