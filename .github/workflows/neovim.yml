@@ -6,6 +6,7 @@ on:
       - 'dotfiles/nvim/**'
       - 'flake.nix'
       - 'flake.lock'
+      - 'Taskfile.yml'
       - '.github/workflows/neovim.yml'
   pull_request:
     branches: [main]
@@ -13,23 +14,10 @@ on:
       - 'dotfiles/nvim/**'
       - 'flake.nix'
       - 'flake.lock'
+      - 'Taskfile.yml'
       - '.github/workflows/neovim.yml'
   workflow_dispatch:
 jobs:
-  format:
-    name: format
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-      - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@v23
-      - name: Setup Nix cache
-        uses: DeterminateSystems/magic-nix-cache-action@v15
-        with:
-          use-flakehub: false
-      - name: Check formatting
-        run: nix develop -c stylua --check dotfiles/nvim
   lint:
     name: lint
     runs-on: ubuntu-latest
@@ -43,9 +31,7 @@ jobs:
         with:
           use-flakehub: false
       - name: Lint
-        run: |
-          cd dotfiles/nvim
-          nix develop ../.. -c selene .
+        run: nix develop -c task lint:nvim
   test:
     name: neovim (${{ matrix.nvim-version }})
     runs-on: ubuntu-latest

@@ -7,6 +7,7 @@ on:
       - '**/*.fzf'
       - 'flake.nix'
       - 'flake.lock'
+      - 'Taskfile.yml'
       - '.github/workflows/shell.yml'
   pull_request:
     branches: [main]
@@ -15,6 +16,7 @@ on:
       - '**/*.fzf'
       - 'flake.nix'
       - 'flake.lock'
+      - 'Taskfile.yml'
       - '.github/workflows/shell.yml'
   workflow_dispatch:
 jobs:
@@ -31,4 +33,4 @@ jobs:
         with:
           use-flakehub: false
       - name: Shellcheck
-        run: git ls-files -z '*.sh' '*.fzf' | xargs -0 nix develop -c shellcheck --severity=warning
+        run: nix develop -c task lint:shell

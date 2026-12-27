@@ -6,12 +6,14 @@ on:
       - '.github/workflows/**'
       - 'flake.nix'
       - 'flake.lock'
+      - 'Taskfile.yml'
   pull_request:
     branches: [main]
     paths:
       - '.github/workflows/**'
       - 'flake.nix'
       - 'flake.lock'
+      - 'Taskfile.yml'
   workflow_dispatch:
 jobs:
   lint:
@@ -27,4 +29,4 @@ jobs:
         with:
           use-flakehub: false
       - name: Actionlint
-        run: nix develop -c actionlint
+        run: nix develop -c task lint:actions

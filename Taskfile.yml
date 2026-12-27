@@ -39,15 +39,31 @@ tasks:
   lint:
     desc: Run formatting and linting checks
     cmds:
+      - task: lint:nix
+      - task: lint:nvim
+      - cd dotfiles/nvim && nvim --noplugin -u tests/minimal_init.lua -l tests/run.lua
+      - task: lint:actions
+      - task: lint:shell
+      - nix flake check --no-build
+  lint:nix:
+    desc: Check Nix formatting and lint
+    cmds:
       - alejandra --check .
       - statix check --ignore 'hosts/default/hardware-configuration.nix' .
       - deadnix --fail --exclude hosts/default/hardware-configuration.nix .
+  lint:nvim:
+    desc: Check Neovim config formatting and lint
+    cmds:
       - stylua --check dotfiles/nvim
       - cd dotfiles/nvim && selene .
-      - cd dotfiles/nvim && nvim --noplugin -u tests/minimal_init.lua -l tests/run.lua
+  lint:actions:
+    desc: Lint GitHub Actions workflows
+    cmds:
       - actionlint
+  lint:shell:
+    desc: Lint shell scripts
+    cmds:
       - git ls-files -z '*.sh' '*.fzf' | xargs -0 shellcheck --severity=warning
-      - nix flake check --no-build
   clean:
     desc: Clean old generations and run garbage collection
     cmds:
