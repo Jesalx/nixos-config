@@ -23,10 +23,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@v23
-      - name: Setup Nix cache
-        uses: DeterminateSystems/magic-nix-cache-action@v15
-        with:
-          use-flakehub: false
+        uses: cachix/install-nix-action@v32
       - name: Actionlint
         run: nix develop -c task lint:actions
