@@ -1,6 +1,6 @@
 ---
 name: design
-description: Interactive design session for exploring a feature or change through conversation — surfaces ambiguity, edge cases, trade-offs, and missing requirements, then consolidates agreed decisions into a clear summary. Only invoke when the user explicitly runs /design.
+description: Interactive design session for exploring a feature or change through conversation — surfaces ambiguity, edge cases, trade-offs, and missing requirements, settles the interface, then consolidates agreed decisions into a clear summary. Only invoke when the user explicitly runs /design.
 disable-model-invocation: true
 user-invocable: true
 argument-hint: [description of feature/change]
@@ -62,6 +62,18 @@ Bad: "Is this concurrent-safe?"
 If you can illustrate the concern with a short code snippet or concrete
 scenario, do it — it helps the user reason about the problem.
 
+### Designing the interface
+
+When the change adds or alters an interface that other code or users depend on
+(functions, types, CLI flags, an API), settle it before consolidating:
+
+- Sketch the call sites first, in the conversation. Where callers already exist,
+  show how a real one would look after the change.
+- Then show the signatures, types and errors, with no implementation.
+- If the shape is not obvious, offer two that differ in structure, not just
+  naming. Say what each makes easy and hard, and recommend one.
+- Check the choice against the hardest edge case discussed so far.
+
 ### Converging
 
 As questions get resolved, the conversation naturally shifts from big
@@ -89,6 +101,10 @@ Structure the summary as:
 **Decisions**: The key choices made during the conversation, stated as facts
 (not questions). Group related decisions together. Include the reasoning when
 it's not obvious.
+
+**Interface** (if one was designed): The agreed signatures, types and errors, with
+one example call. State that if implementation shows the interface is wrong, the
+implementer should stop and raise it, not change it or work around it.
 
 **Edge cases and error handling**: Specific scenarios discussed and how they'll
 be handled.
