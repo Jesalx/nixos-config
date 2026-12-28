@@ -25,6 +25,31 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
       'MD013',
     }
 
+    -- nvim-lint's own definition looks for go.mod once, from Neovim's working
+    -- directory, so it fails on files that belong to another module.
+    lint.linters.golangcilint = function()
+      local file = vim.api.nvim_buf_get_name(0)
+      local module_root = vim.fs.root(0, 'go.mod')
+      return {
+        cmd = 'golangci-lint',
+        cwd = module_root,
+        append_fname = false,
+        args = {
+          'run',
+          '--output.json.path=stdout',
+          '--output.text.path=',
+          '--show-stats=false',
+          '--issues-exit-code=0',
+          '--path-mode=abs',
+          '--allow-parallel-runners',
+          -- A file on its own cannot see the rest of its package
+          module_root and vim.fs.dirname(file) or file,
+        },
+        stream = 'stdout',
+        parser = require('lint.linters.golangcilint').parser,
+      }
+    end
+
     lint.linters_by_ft = {
       lua = { 'selene' },
       markdown = { 'markdownlint' },
@@ -34,53 +59,15 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
       ghaction = { 'actionlint' },
     }
 
-    -- Config resolution: project-level (.golangci.yml walking up from cwd) >
-    -- user-level (~/.config/golangci-lint/config.yml) > omit flag entirely.
-    -- Resolved at plugin-load time; consistent with how golangci-lint uses the
-    -- working directory when invoked.
-    local function build_golangci_args()
-      local args = { 'run' }
-      local project_cfg = vim.fn.findfile('.golangci.yml', vim.fn.getcwd() .. ';')
-      if project_cfg ~= '' then
-        vim.list_extend(args, {
-          '--config',
-          vim.fn.fnamemodify(project_cfg, ':p'),
-        })
-      else
-        local user_cfg = vim.fn.expand('~/.config/golangci-lint/config.yml')
-        if vim.fn.filereadable(user_cfg) == 1 then
-          vim.list_extend(args, { '--config', user_cfg })
-        end
-      end
-      vim.list_extend(args, {
-        '--output.json.path=stdout',
-        '--output.text.path=',
-        '--show-stats=false',
-        '--issues-exit-code=0',
-        '--path-mode=abs',
-        function()
-          return vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ':p')
-        end,
-      })
-      return args
-    end
-
-    lint.linters.golangcilint = {
-      cmd = 'golangci-lint',
-      stdin = false,
-      append_fname = false,
-      args = build_golangci_args(),
-      stream = 'stdout',
-      ignore_exitcode = true,
-      parser = require('lint.linters.golangcilint').parser,
-    }
-
     local function lint_buffer()
+      local file = vim.api.nvim_buf_get_name(0)
       -- Prompts opened from Claude Code are markdown files, but not documents
-      local is_claude_prompt = vim.fs.basename(vim.api.nvim_buf_get_name(0)):find('^claude%-prompt%-')
+      local is_claude_prompt = vim.fs.basename(file):find('^claude%-prompt%-')
       -- Only run the linter in buffers that you can modify
-      if vim.opt_local.modifiable:get() and not is_claude_prompt then
-        lint.try_lint()
+      if vim.bo.modifiable and not vim.bo.readonly and not is_claude_prompt then
+        -- Linters that do not read stdin would miss unsaved edits, or fail on a file not yet written
+        local is_saved = not vim.bo.modified and vim.fn.filereadable(file) == 1
+        lint.try_lint(nil, { filter = not is_saved and 'stdin' or nil })
       end
     end
 
