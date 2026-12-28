@@ -103,7 +103,15 @@
       "Read(~/.aws/sso/cache/**)",
       "Read(~/.aws/cli/cache/**)",
       "Read(~/.config/argocd/config)",
-      "Read(~/.kube/config)"
+      "Read(~/.kube/config)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.codex/auth.json)",
+      "Read(~/.local/share/opencode/auth.json)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.npmrc)"
     ],
     "ask": [
       "Bash(gh api *-X*)",
