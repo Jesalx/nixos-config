@@ -16,7 +16,8 @@ vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
       },
     })
 
-    require('mason').setup({})
+    -- Tools from Nix or a project's dev shell win; Mason fills in the rest
+    require('mason').setup({ PATH = 'append' })
 
     vim.filetype.add({
       pattern = {

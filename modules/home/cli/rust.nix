@@ -16,7 +16,5 @@
       clippy
       lld
     ];
-    # Neovim runs Mason's rust-analyzer, which lacks the nixpkgs wrapper that sets this.
-    home.sessionVariables.RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
   };
 }
