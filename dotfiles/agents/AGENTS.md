@@ -65,7 +65,7 @@
 
 ## Security
 
-- Never commit or hardcode secrets, credentials, API keys, or
+- Never commit, hardcode or log secrets, credentials, API keys, or
   tokens. Use environment variables or a secret manager.
 - If a file looks like it holds secrets (`.env`, `credentials.json`, `*.pem`)
   or you find an exposed secret, flag it before staging or committing.

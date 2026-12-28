@@ -150,6 +150,21 @@ Never add other external packages unless explicitly instructed by the user.
   completion. Use `errgroup.WithContext` when you want fail-fast cancellation
   on the first error.
 
+## Logging and Metrics
+
+- Follow the repo's existing logging and metrics setup.
+- Keep log messages constant and put the variable parts in structured fields:
+  "charge failed" with a `provider` field, not "charge to acme failed".
+- Attach the request or trace ID once, through the context or a request-scoped
+  logger, not at each call. Pass it on in outbound calls.
+- Never log whole request bodies.
+- Take metric labels from small, fixed sets such as the route pattern or status
+  class, never user IDs, raw URLs or error text. Each new combination creates a
+  time series.
+- Record latency in a histogram, not as an average, which hides slow requests.
+- When a service already exports metrics, cover each new endpoint, job or
+  external call with its rate, errors and duration.
+
 ## Panic and Recover
 
 - Panic only for unrecoverable conditions or impossible states. Return an
