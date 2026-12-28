@@ -133,7 +133,10 @@
 
   zramSwap.enable = true;
 
-  security.rtkit.enable = true;
+  security = {
+    rtkit.enable = true;
+    sudo.execWheelOnly = true;
+  };
 
   programs = {
     zsh.enable = true;
