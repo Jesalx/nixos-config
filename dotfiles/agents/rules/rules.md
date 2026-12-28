@@ -30,7 +30,7 @@ are a reference, not a narrative.
   Antigravity.
 - Use the YAML array form when listing multiple globs in `paths:`. A single
   glob may use the scalar form.
-- Write `globs:` as one comma-separated string, with braces expanded.
+- Write `globs:` as one comma-separated string. Do not use braces in either list.
 
 ```yaml
 ---

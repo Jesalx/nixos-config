@@ -4,7 +4,10 @@ paths:
   - "**/*.rs"
   - "**/*.py"
   - "**/*.lua"
-  - "**/*.{ts,tsx,js,jsx}"
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.jsx"
 trigger: glob
 globs: "**/*.go, **/*.rs, **/*.py, **/*.lua, **/*.ts, **/*.tsx, **/*.js, **/*.jsx"
 ---

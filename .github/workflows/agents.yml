@@ -1,0 +1,32 @@
+name: agents
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dotfiles/agents/**'
+      - 'dotfiles/*/agents/**'
+      - 'flake.nix'
+      - 'flake.lock'
+      - 'Taskfile.yml'
+      - '.github/workflows/agents.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'dotfiles/agents/**'
+      - 'dotfiles/*/agents/**'
+      - 'flake.nix'
+      - 'flake.lock'
+      - 'Taskfile.yml'
+      - '.github/workflows/agents.yml'
+  workflow_dispatch:
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+      - name: Lint agent files
+        run: nix develop -c task lint:agents

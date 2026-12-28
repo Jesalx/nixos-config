@@ -45,6 +45,7 @@ tasks:
       - cd dotfiles/nvim && nvim --noplugin -u tests/minimal_init.lua -l tests/run.lua
       - task: lint:actions
       - task: lint:shell
+      - task: lint:agents
       - nix flake check --no-build
   lint:nix:
     desc: Check Nix formatting and lint
@@ -65,6 +66,10 @@ tasks:
     desc: Lint shell scripts
     cmds:
       - git ls-files -z '*.sh' '*.fzf' | xargs -0 shellcheck --severity=warning
+  lint:agents:
+    desc: Check the conventions of shared agent rules and skills
+    cmds:
+      - bash dotfiles/agents/lint.sh
   clean:
     desc: Clean old generations and run garbage collection
     cmds:
