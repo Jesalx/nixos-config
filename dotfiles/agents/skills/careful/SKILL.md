@@ -7,13 +7,14 @@ hooks:
     - matcher: "Bash|Monitor"
       hooks:
         - type: command
-          # Only exit code 2 denies, so a missing or broken script must not fall through.
-          command: "bash ~/.agents/skills/careful/check.sh || exit 2"
+          command: "bash ~/.agents/skills/careful/check.sh"
+          # Without this, a missing, broken or timed-out script lets the command run.
+          onFailure: block
 ---
 
 For the rest of this session, do not run:
 
-- a recursive `rm`
+- a recursive `rm`, or `find` with `-delete` or `-rm`
 - `DROP TABLE`, `DROP DATABASE` or `DROP SCHEMA`
 - a force-push, or any `jj` push, which can force-push without a flag
 - `kubectl delete`

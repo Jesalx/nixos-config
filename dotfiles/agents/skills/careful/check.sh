@@ -18,6 +18,8 @@ deny() {
 }
 
 deny "recursive rm" "rm$args-(-|[a-z]*)r"
+# Claude Code's shell runs find as bfs, where -rm is another name for -delete.
+deny "find -delete" "find$args-(delete|rm)([^[:alnum:]_-]|$)"
 deny "SQL DROP" "drop[[:space:]]+(table|database|schema)"
 deny "git force-push" "git${args}push$args(--force|-[a-z]*f|[+])"
 # The short names are the aliases from .zshrc, which Claude Code's shell also loads.
