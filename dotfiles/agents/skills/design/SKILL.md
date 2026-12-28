@@ -118,3 +118,16 @@ left for later.
 Adapt this structure to fit the proposal. A small change might not need "out of
 scope." A complex feature might need additional sections. The point is to
 capture what was decided in a form that's useful downstream.
+
+## Fresh review
+
+After the summary, offer a fresh review if the design would be hard to reverse or
+crosses a module or service boundary. Run it only if the user accepts.
+
+Give a subagent the requirements, the decisions and interface without the reasoning
+behind them, and the paths of the relevant code. Ask it only for ways the design
+could fail to meet the requirements, or to say that it found none.
+
+The reviewer has not seen the conversation, so check each finding against the code
+and what was agreed. Report the ones that hold up, and update the summary with what
+the user decides.
