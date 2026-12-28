@@ -1,0 +1,153 @@
+add_newline = false
+command_timeout = 1000
+format = "$all"
+
+[aws]
+symbol = "  "
+
+[character]
+error_symbol = "[✗](bold red)"
+success_symbol = "[➜](bold green)"
+
+[cmd_duration]
+disabled = true
+
+[conda]
+symbol = " "
+
+# Plain git repos (not managed by jj): mirror the native git_branch look.
+[custom.git_branch]
+command = '''b=$(git branch --show-current); [ -z "$b" ] && b=$(git rev-parse --short HEAD 2>/dev/null); printf '%s' "$b"'''
+description = "Current git branch (non-jj repos only)"
+format = "on [$output]($style) "
+shell = ["sh"]
+style = "bold purple"
+when = "git rev-parse --is-inside-work-tree >/dev/null 2>&1 && ! jj root --ignore-working-copy >/dev/null 2>&1"
+
+# jj repos: show the closest ancestor bookmark (or this change's own)
+# and the working-copy change id, e.g. "main lmvktrkt". Needs shell =
+# ["sh"] because the script is piped to the shell's stdin (a "-c" form
+# would error with "option requires an argument").
+[custom.jj]
+command = '''b=$(jj log --ignore-working-copy --no-graph --color never -r 'latest(heads(::@ & bookmarks()))' -T 'bookmarks.join(",")' 2>/dev/null); c=$(jj log --ignore-working-copy --no-graph --color never -r @ -T 'change_id.shortest(8)' 2>/dev/null); [ -n "$b" ] && printf '%s ' "$b"; printf '%s' "$c"'''
+description = "Current jj change"
+format = "on [$output]($style) "
+ignore_timeout = true
+shell = ["sh"]
+style = "bold purple"
+when = "jj root --ignore-working-copy >/dev/null 2>&1"
+
+[dart]
+symbol = " "
+
+[directory]
+read_only = "  "
+style = "bold blue"
+truncate_to_repo = true
+truncation_length = 10
+
+[docker_context]
+detect_files = ["docker-compose.yml", "docker-compose.yaml", "Dockerfile"]
+detect_folders = []
+disabled = false
+format = "via [$symbol$context]($style) "
+only_with_files = true
+style = "blue bold"
+symbol = " "
+
+[elixir]
+symbol = " "
+
+[gcloud]
+disabled = true
+
+# Native git_branch/git_commit only see git's view of the world. In a
+# jj repo git keeps HEAD detached, so they render useless "HEAD (hash)"
+# noise. Disable them and drive the VCS segment from the custom modules
+# above: jj info in jj repos, git branch everywhere else.
+[git_branch]
+disabled = true
+
+[git_commit]
+disabled = true
+
+[git_state]
+am = "am"
+am_or_rebase = "am/rebase"
+bisect = "bisect"
+cherry_pick = "cherry"
+format = "[$state( $progress_current/$progress_total) ]($style)"
+merge = "merge"
+rebase = "rebase"
+revert = "revert"
+style = "bold red"
+
+[git_status]
+ahead = "⇡${count}"
+behind = "⇣${count}"
+conflicted = "[${count}~](red)"
+deleted = "[${count}-](red)"
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+modified = "[${count}+](yellow)"
+staged = "[${count}+](green)"
+stashed = "[${count}*](green)"
+untracked = "[${count}?](blue)"
+
+[golang]
+symbol = "󰟓 "
+
+[haskell]
+symbol = "λ "
+
+[hostname]
+disabled = false
+format = "on [$hostname](bold purple) "
+ssh_only = false
+trim_at = "."
+
+[memory_usage]
+symbol = " "
+
+[nim]
+symbol = " "
+
+[nix_shell]
+format = "[$symbol]($style) "
+symbol = " "
+
+[nodejs]
+detect_files = ["package.json", ".node-version"]
+detect_folders = ["node_modules"]
+format = "via [  $version](bold green) "
+
+[package]
+symbol = " "
+
+[perl]
+symbol = " "
+
+[python]
+detect_extensions = ["py"]
+detect_folders = ["!.config"]
+format = "via [${symbol}(${version} )(\\($virtualenv\\) )]($style)"
+pyenv_prefix = "venv "
+python_binary = ["./venv/bin/python", "python", "python3", "python2"]
+style = "bold yellow"
+symbol = " "
+version_format = "${raw}"
+
+[ruby]
+symbol = " "
+
+[rust]
+symbol = "🦀 "
+
+[swift]
+symbol = " "
+
+[username]
+disabled = false
+format = "[$user]($style) "
+show_always = true
+style_root = "red bold"
+style_user = "green bold"
