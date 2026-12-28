@@ -54,8 +54,8 @@
 
 ## Tooling
 
-- Prefer `rg` over `grep` and `fd` over `find` (the plain commands are denied
-  in settings by design). Prefer the Read tool over `cat` to inspect files.
+- Prefer `rg` over `grep` and `fd` over `find`. Prefer the Read tool over `cat`
+  to inspect files.
 
 ## Dependencies
 
