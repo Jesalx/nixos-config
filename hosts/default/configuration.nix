@@ -37,6 +37,7 @@
     overlays = [
       outputs.overlays.helium
       outputs.overlays.claude-desktop
+      outputs.overlays.betterleaks
       outputs.overlays.claude-code
       outputs.overlays.antigravity-cli
       inputs.neovim-nightly-overlay.overlays.default

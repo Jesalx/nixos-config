@@ -5,7 +5,7 @@ context: fork
 agent: lean
 background: false
 disable-model-invocation: true
-allowed-tools: Bash(jj diff *), Bash(jj split *), Bash(bash ~/.agents/skills/commit/split-patch.sh *), Bash(jj desc *), Bash(jj new *), Bash(jj log *)
+allowed-tools: Bash(jj diff *), Bash(set -o pipefail), Bash(betterleaks stdin *), Bash(jj split *), Bash(bash ~/.agents/skills/commit/split-patch.sh *), Bash(jj desc *), Bash(jj new *), Bash(jj log *)
 ---
 
 Commit the current changes with conventional commit messages, one commit per
@@ -14,9 +14,11 @@ unrelated change. Use `jj`, never `git`.
 Steps:
 
 1. Run `jj diff --git` to review all current changes before committing any of them
-2. If any file contains a secret, credential or key, stop. Make no commits at
-   all, not even for unrelated files: do not run `jj split`, `jj desc` or `jj new`.
-   Report the file and line without repeating the secret
+2. Scan them with
+   `set -o pipefail; jj diff --git | betterleaks stdin --git-diff --redact --no-banner`.
+   If it exits non-zero, or your review finds a secret, credential or key, stop.
+   Make no commits at all, not even for unrelated files: do not run `jj split`,
+   `jj desc` or `jj new`. Report the file and line without repeating the secret
 3. Group the changes by purpose, following the splitting rules below. Do not ask
    for confirmation
 4. Commit every group except the last, leaving the rest in the working copy:

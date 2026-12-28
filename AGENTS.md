@@ -78,6 +78,8 @@ instructions, skills and rules (only Claude Code and Antigravity read the rules)
 - Forked skills run in the `lean` subagent, defined in both
   `dotfiles/claude/agents/` and `dotfiles/antigravity/agents/`. Keep the two
   bodies the same.
+- The `commit` and `pr` skills scan for secrets with `betterleaks` and stop if it is
+  missing. They need 2.x for `--git-diff`.
 - In `dotfiles/claude/settings.json`:
   - Keep `"$defaults"` in every `autoMode` list, or the built-in rules are lost.
   - Reserve `permissions.ask` for rare, hard-to-undo actions.

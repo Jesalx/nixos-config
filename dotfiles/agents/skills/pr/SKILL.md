@@ -3,7 +3,7 @@ name: pr
 description: Push the committed jj changes to a new branch and open a GitHub pull request. Only invoke when the user explicitly asks to open a pull request.
 disable-model-invocation: true
 argument-hint: "[draft, or context for the description]"
-allowed-tools: Bash(jj git fetch *), Bash(jj git remote list *), Bash(jj st *), Bash(jj log *), Bash(jj diff *), Bash(jj git push --named *), Bash(gh repo view *), Bash(gh pr create *)
+allowed-tools: Bash(jj git fetch *), Bash(jj git remote list *), Bash(jj st *), Bash(jj log *), Bash(jj diff *), Bash(set -o pipefail), Bash(betterleaks stdin *), Bash(jj git push --named *), Bash(gh repo view *), Bash(gh pr create *)
 ---
 
 Open one pull request with every commit in `trunk()..@-`. Do not ask for
@@ -12,18 +12,21 @@ confirmation.
 1. Run `jj git fetch`, then `jj st`. If the working copy has changes, stop and ask
    the user to commit them first.
 2. Read the commits with `jj log -r 'trunk()..@-'` and the whole change with
-   `jj diff --git -r 'trunk()..@-'`. Stop if there are no commits, or if the diff
-   contains a secret, credential or key. Report its file and line without repeating it.
-3. Get the `origin` URL from `jj git remote list`, then run
+   `jj diff --git -r 'trunk()..@-'`. Stop if there are no commits.
+3. Scan each commit, since a secret removed by a later one is still pushed:
+   `set -o pipefail; jj log -p --git --no-graph -r 'trunk()..@-' | betterleaks stdin --git-diff --redact --no-banner`.
+   Stop if it exits non-zero, or if your review finds a secret, credential or key.
+   Report the file and line without repeating the secret.
+4. Get the `origin` URL from `jj git remote list`, then run
    `gh repo view <url> --json nameWithOwner,defaultBranchRef,pullRequestTemplates`.
    A `jj` workspace has no `.git`, so `gh` cannot find the repo or branch by itself.
-4. Write the title and description as described below.
-5. Push to a new branch with `jj git push --named '<branch>=@-'`.
-6. Create the pull request. Add `--draft` only if the user asked for a draft:
+5. Write the title and description as described below.
+6. Push to a new branch with `jj git push --named '<branch>=@-'`.
+7. Create the pull request. Add `--draft` only if the user asked for a draft:
    `gh pr create -R <nameWithOwner> --base <default branch> --head <branch> --title '<title>' --body-file - <<'EOF'
 <description>
 EOF`
-7. Reply with the pull request's URL.
+8. Reply with the pull request's URL.
 
 ## Branch
 

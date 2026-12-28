@@ -47,6 +47,10 @@
       claude-desktop = final: _: {
         claude-desktop = final.callPackage ./packages/claude-desktop {};
       };
+      # The commit and pr skills need 2.x for --git-diff, and nixpkgs has 1.x.
+      betterleaks = final: _: {
+        betterleaks = final.callPackage ./packages/betterleaks {};
+      };
       # Tracks Anthropic's latest release instead of waiting for nixpkgs.
       claude-code = _: prev: {
         claude-code = prev.claude-code.override {
