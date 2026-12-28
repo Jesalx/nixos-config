@@ -112,7 +112,7 @@ tasks:
         link "{{.DOTFILES}}/zsh/.zshrc"      "$HOME/.zshrc"
         link "{{.DOTFILES}}/nvim"            "$HOME/.config/nvim"
         link "{{.DOTFILES}}/starship/starship.toml" "$HOME/.config/starship.toml"
-        link "{{.DOTFILES}}/golangci-lint/config.yml" "$HOME/.config/golangci-lint/config.yml"
+        link "{{.DOTFILES}}/golangci-lint/config.yml" "$HOME/.golangci.yml"
         link "{{.DOTFILES}}/herdr/config.toml" "$HOME/.config/herdr/config.toml"
         link "{{.DOTFILES}}/herdr/reviewr.sh" "$HOME/.config/herdr/reviewr.sh"
         link "{{.DOTFILES}}/herdr/sessionizer.sh" "$HOME/.config/herdr/sessionizer.sh"

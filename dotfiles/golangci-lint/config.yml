@@ -4,6 +4,7 @@ run:
   timeout: 5m
   tests: true
   modules-download-mode: readonly
+  relative-path-mode: wd  # Default is relative to this file, which is linked into $HOME
 
 linters:
   enable:

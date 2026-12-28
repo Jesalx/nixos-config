@@ -18,6 +18,6 @@ in {
       golangci-lint
     ];
 
-    xdg.configFile."golangci-lint/config.yml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/golangci-lint/config.yml";
+    home.file.".golangci.yml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/golangci-lint/config.yml";
   };
 }
