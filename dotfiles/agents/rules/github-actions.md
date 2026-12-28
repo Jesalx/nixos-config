@@ -23,8 +23,8 @@ globs: "**/.github/workflows/**"
 ## Security
 
 - Never hardcode secrets. Use `${{ secrets.* }}` or `${{ github.token }}`
-- Use `${{ github.token }}` (scoped to the repo) over `${{ secrets.GITHUB_TOKEN }}`
-  where the default token permissions suffice
+- Prefer `${{ github.token }}` where its permissions suffice. Otherwise prefer a
+  GitHub App token over a personal access token
 - Prefer first-party (`actions/*`) and verified-creator actions over community
   actions to reduce supply chain risk
 - Avoid `pull_request_target` unless you understand the security implications.

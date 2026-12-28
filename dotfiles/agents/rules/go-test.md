@@ -23,7 +23,7 @@ globs: "**/*.go"
 
 - Use table-driven tests as the default pattern: named struct cases and
   `t.Run` subtests.
-- Match errors with `errors.Is`/`errors.As`, not substring checks against
+- Match errors with `errors.Is`/`errors.AsType`, not substring checks against
   `err.Error()`. Error strings are not a contract.
 - Use `t.Parallel()` in tests and subtests where safe.
 - Use `t.Context()` instead of `context.Background()` in tests that need a

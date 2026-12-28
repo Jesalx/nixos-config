@@ -18,7 +18,7 @@ you know. Look up only the details you are unsure of, in the AWS docs.
   role that Pod Identity already provides, including one in another account.
 - Set deadlines with `context`. The SDK already makes up to three attempts per call,
   so do not wrap calls in another retry loop. Tune the client's retryer instead.
-- Match errors with `errors.As` against the service's `types` package, or
+- Match errors with `errors.AsType` against the service's `types` package, or
   `smithy.APIError` for codes without a type.
 
 ## RDS and Aurora

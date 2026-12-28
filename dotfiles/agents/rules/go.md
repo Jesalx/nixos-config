@@ -38,7 +38,7 @@ Never add other external packages unless explicitly instructed by the user.
 - Always handle errors explicitly. Never discard an error with `_` unless there
   is a comment explaining why it is safe to do so.
 - Wrap errors with context using `fmt.Errorf("doing thing: %w", err)`.
-- Use `errors.Is` for sentinel matches, `errors.As` for type extraction.
+- Use `errors.Is` for sentinel matches, `errors.AsType` for type extraction.
   Never use `==` except against `nil`.
 - Define sentinel errors (`var ErrNotFound = errors.New("not found")`) at
   package level when callers need to match on them. Define custom error types

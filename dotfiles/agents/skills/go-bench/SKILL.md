@@ -71,7 +71,7 @@ benchstat old.txt new.txt
 
 Present `benchstat` output to the user. Focus on:
 
-- **time/op** change and whether it is statistically significant (p-value)
+- **sec/op** change and whether it is statistically significant (p-value)
 - **allocs/op** and **B/op** changes
 - Any regressions, even small ones
 
