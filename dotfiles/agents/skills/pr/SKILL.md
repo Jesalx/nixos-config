@@ -19,7 +19,8 @@ confirmation.
    Report the file and line without repeating the secret.
 4. Get the `origin` URL from `jj git remote list`, then run
    `gh repo view <url> --json nameWithOwner,defaultBranchRef,pullRequestTemplates`.
-   A `jj` workspace has no `.git`, so `gh` cannot find the repo or branch by itself.
+   Always pass `gh` the repo and branch: `jj` keeps Git's HEAD detached, and a
+   workspace that is not colocated has no `.git`.
 5. Write the title and description as described below.
 6. Push to a new branch with `jj git push --named '<branch>=@-'`.
 7. Create the pull request. Add `--draft` only if the user asked for a draft:
