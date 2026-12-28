@@ -23,6 +23,7 @@ in {
           init = ["git" "init"];
           pull = ["git" "fetch"];
           push = ["git" "push"];
+          sync = ["util" "exec" "--" "sh" "-c" "jj git fetch && jj rebase -o 'trunk()'"];
         };
 
         ui = {
