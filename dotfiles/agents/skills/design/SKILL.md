@@ -10,43 +10,21 @@ allowed-tools: Read, Grep, Glob
 Have a conversation with the user to explore and refine a feature or change
 until the design is solid, then consolidate everything into a clear summary.
 
-## How this works
+## Running the session
 
-This is a multi-turn conversation, not a one-shot analysis. You and the user
-will go back and forth — you ask questions, they answer, their answers raise new
-questions or resolve old ones, and gradually the design takes shape. The goal is
-to reach a point where both of you agree the important decisions have been made
-and the key risks are addressed.
+This is a multi-turn conversation, not a one-shot analysis. It ends when you and
+the user agree that the important decisions are made and the key risks are
+addressed.
 
-## Starting the session
+Before asking anything, read the code the change would affect. For a greenfield
+feature, read the system it will live in and the interfaces it must satisfy. Open
+with a sentence or two on what you think the user wants, so that a
+misunderstanding surfaces early.
 
-1. **Read the relevant code** — types, interfaces, call sites, anything that
-   would be affected. If this is a greenfield feature, focus on the system it
-   will live in and the interfaces it must satisfy.
-
-2. **Restate what you understand** — In a sentence or two, reflect back what you
-   think the user wants to accomplish. This catches misunderstandings early.
-
-3. **Ask your first round of questions** — Pick the 2-4 most important open
-   questions. Focus on the things that would most change the shape of the design
-   depending on the answer.
-
-## During the conversation
-
-Each turn, do three things:
-
-1. **Acknowledge what was decided** — When the user answers a question, briefly
-   confirm the decision ("So we'll use optimistic locking and surface
-   conflicts to the caller"). This builds a shared record.
-
-2. **Follow the thread** — Their answer may resolve one question but open
-   others. Follow up on what matters. If they said "we'll use a cache," ask
-   about invalidation. If they said "the caller handles errors," ask what the
-   caller does with them.
-
-3. **Ask the next round** — Prioritize by impact. Questions that could change
-   the fundamental approach come before questions about edge cases in a specific
-   code path.
+Ask a few questions at a time, starting with the ones whose answers could change
+the fundamental approach. Confirm each decision briefly as it is made, so that
+both of you share a record, and follow up on what an answer opens: "we'll use a
+cache" raises invalidation.
 
 ### What to explore
 

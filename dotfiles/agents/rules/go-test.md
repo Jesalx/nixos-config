@@ -52,10 +52,8 @@ globs: "**/*.go"
 ## Test Fixtures and `testdata/`
 
 - Store test fixtures, sample inputs, and golden files in a `testdata/`
-  directory within the package. The Go toolchain ignores `testdata/` during
-  build.
-- Reference fixtures with relative paths (`"testdata/input.json"`). `go test`
-  sets the working directory to the package's source directory.
+  directory within the package. Reference them with relative paths
+  (`"testdata/input.json"`).
 - For script-style or integration tests with multiple related files per case,
   use `txtar` (`golang.org/x/tools/txtar`) to pack them into one archive.
 

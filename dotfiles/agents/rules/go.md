@@ -88,9 +88,8 @@ Never add other external packages unless explicitly instructed by the user.
 
 ## Allocation
 
-- `make` is for slices, maps, and channels. It returns an initialized `T`.
-- `new(T)` returns `*T` to zeroed memory. Prefer composite literals like
-  `&File{fd: fd, name: name}` over `new` followed by field assignments.
+- Prefer composite literals like `&File{fd: fd, name: name}` over `new` followed
+  by field assignments.
 
 ## Embedding
 
@@ -155,8 +154,8 @@ Never add other external packages unless explicitly instructed by the user.
 
 - Panic only for unrecoverable conditions or impossible states. Return an
   `error` for anything a caller could reasonably handle.
-- `recover` only runs inside a deferred function. Convert internal panics
-  into returned errors so they never escape a package's public API.
+- Convert internal panics into returned errors so they never escape a package's
+  public API.
 
 ## Style and Conventions
 

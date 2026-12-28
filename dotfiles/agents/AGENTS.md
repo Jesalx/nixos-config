@@ -33,7 +33,7 @@
   they are met. Turn tasks into checks: "fix the bug" becomes write a failing
   test that reproduces it, then make it pass; "refactor X" becomes ensure tests
   pass before and after.
-- For multi-step work, state a brief plan with a verification step for each.
+- For multi-step work, state a brief plan.
 - Show evidence, not assertions. Report the command you ran and its output
   (test results, build exit code, diff), rather than claiming success.
 

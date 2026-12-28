@@ -10,16 +10,9 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Bash(go test *), Bash(go tool *), 
 
 Write, run, and analyze idiomatic Go benchmarks.
 
-## Process
-
-1. **Read the code under test** — understand the function signatures, hot paths,
-   allocations, and data structures before writing anything.
-2. **Read existing benchmarks** in the package — check for `Benchmark*` functions
-   that already cover the target code. Do not duplicate existing benchmarks.
-3. **Write or update benchmarks** following the conventions below.
-4. **Run the benchmarks** and present results clearly.
-5. **Analyze results** — identify bottlenecks, allocation patterns, and
-   optimization opportunities. Provide specific, actionable suggestions with code.
+Read the code under test and the package's existing benchmarks first, and extend a
+benchmark that already covers the target instead of duplicating it. Tie each
+optimization you suggest to a benchmark or profile result.
 
 ## Writing Benchmarks
 
@@ -85,21 +78,6 @@ go tool pprof -top cpu.out
 ```
 
 Available profiles: `-cpuprofile`, `-memprofile`, `-blockprofile`, `-mutexprofile`.
-
-## Optimization Checklist
-
-When analyzing results, check for:
-
-- **High allocs/op**: allocations inside hot loops — slices without size hints,
-  inefficient string concatenation, interface boxing, closures capturing variables.
-- **Unnecessary copies**: large structs passed by value, `range` over large values.
-- **String/byte conversions**: repeated `[]byte(s)` or `string(b)` in hot paths.
-- **Map overhead**: map operations in hot loops — profile to determine if the access
-  pattern justifies the hash overhead.
-- **Sync overhead**: lock contention under concurrent load — profile with
-  `-mutexprofile` to identify contended locks and evaluate granularity.
-- **Interface dispatch**: hot-path virtual calls — consider generics or concrete types.
-- **Inefficient I/O**: unbuffered reads/writes — wrap with `bufio`.
 
 ## Output
 
