@@ -27,13 +27,22 @@ linters:
     - dupword        # Duplicate word detection
     - goconst        # Repeated constant strings
 
-  disable:
-    - unused         # gopls already detects unused code
+    - sloglint       # Constant slog messages
+    - usetesting     # Testing package replacements such as t.Context()
+    - nolintlint     # Malformed nolint directives
+    - durationcheck  # Two durations multiplied together
+    - fatcontext     # Contexts nested in loops
+    - nilnesserr     # Returning a different, nil error
+    - perfsprint     # Slow fmt.Sprintf calls and string concatenation
+    - prealloc       # Slices that could be preallocated
 
   settings:
     gosec:
       excludes:
         - G104  # Duplicates errcheck
+
+    sloglint:
+      static-msg: true
 
     revive:
       rules:
@@ -79,6 +88,8 @@ linters:
         linters:
           - gosec
           - noctx
+          - goconst
+          - dupword
 
 issues:
   max-issues-per-linter: 0
