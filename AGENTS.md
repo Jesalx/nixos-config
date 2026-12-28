@@ -65,6 +65,10 @@ take effect without a rebuild. Prefer this pattern for editor/tool configs you
 iterate on frequently. `task macos:bootstrap` repeats the links that apply on
 macOS, so change both.
 
+`dotfiles/jj/shared.toml` holds the `jj` settings every machine shares. Identity and
+signing go in `~/.config/jj/config.toml`, which `modules/home/cli/jujutsu.nix`
+generates on NixOS and which is kept by hand on macOS.
+
 ### Coding agents
 
 `dotfiles/agents/` holds what Claude Code, Antigravity, Codex and opencode share:

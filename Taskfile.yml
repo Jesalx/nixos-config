@@ -109,6 +109,11 @@ tasks:
         link "{{.DOTFILES}}/herdr/reviewr.sh" "$HOME/.config/herdr/reviewr.sh"
         link "{{.DOTFILES}}/herdr/sessionizer.sh" "$HOME/.config/herdr/sessionizer.sh"
         link "{{.DOTFILES}}/herdr/reviewr.toml" "$HOME/.config/herdr/plugins/config/persiyanov.reviewr/config.toml"
+        # Without a config.toml, `jj config set --user` writes through the link
+        # into the repo.
+        mkdir -p "$HOME/.config/jj"
+        [ -e "$HOME/.config/jj/config.toml" ] || touch "$HOME/.config/jj/config.toml"
+        link "{{.DOTFILES}}/jj/shared.toml"  "$HOME/.config/jj/conf.d/shared.toml"
         for f in agents hooks keybindings.json settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
@@ -130,7 +135,7 @@ tasks:
           exit 1
         }
         # "formula:command" pairs; command defaults to formula when omitted.
-        tools="atuin bat direnv eza fd fzf gh go jq jujutsu:jj neovim:nvim \
+        tools="atuin bat direnv eza fd fzf gh git-delta:delta go jq jujutsu:jj neovim:nvim \
           ripgrep:rg starship herdr zoxide"
         missing=""
         for entry in $tools; do

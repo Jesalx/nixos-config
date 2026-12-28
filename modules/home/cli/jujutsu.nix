@@ -6,6 +6,7 @@
   ...
 }: let
   sshKeyPath = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
+  dotfiles = "${userConfig.flakeDir}/dotfiles";
 in {
   options = {
     jujutsu.enable = lib.mkEnableOption "enables custom jujutsu config";
@@ -19,43 +20,6 @@ in {
           email = userConfig.gitEmail;
         };
 
-        aliases = {
-          init = ["git" "init"];
-          pull = ["git" "fetch"];
-          push = ["git" "push"];
-          sync = ["util" "exec" "--" "sh" "-c" "jj git fetch && jj rebase -o 'trunk()'"];
-        };
-
-        ui = {
-          editor = "nvim";
-          paginate = "never";
-          default-command = "log";
-          diff-editor = ":builtin";
-          # doing this weirdly to avoid delta returning exit code 1 and getting a warning
-          diff-formatter = ["bash" "-c" "delta \"$left\" \"$right\" --file-transformation 's|.*/jj-diff-[^/]*/[^/]*/||' || true" "--"];
-        };
-
-        "--scope" = [
-          {
-            "--when" = {
-              commands = ["diff"];
-            };
-            ui = {
-              paginate = "auto";
-            };
-          }
-        ];
-
-        git = {
-          private-commits = "description(glob:'private:*')";
-        };
-
-        remotes = {
-          origin = {
-            auto-track-bookmarks = "glob:*";
-          };
-        };
-
         signing = {
           behavior = "own";
           backend = "ssh";
@@ -64,6 +28,8 @@ in {
         };
       };
     };
+
+    xdg.configFile."jj/conf.d/shared.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/jj/shared.toml";
 
     home.packages = with pkgs; [
       delta
