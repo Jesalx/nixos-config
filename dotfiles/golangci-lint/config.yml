@@ -2,8 +2,6 @@ version: "2"
 
 run:
   timeout: 5m
-  tests: true
-  modules-download-mode: readonly
   relative-path-mode: wd  # Default is relative to this file, which is linked into $HOME
 
 linters:
@@ -15,7 +13,7 @@ linters:
     - nilerr         # nil error return bugs
     - rowserrcheck   # SQL Rows.Err() checking
 
-    - gocritic       # 100+ checks for bugs, performance, style
+    - gocritic       # Checks for bugs and style
     - exhaustive     # Switch exhaustiveness for enums
     - unconvert      # Unnecessary type conversions
     - unparam        # Unused function parameters
@@ -41,6 +39,7 @@ linters:
     gosec:
       excludes:
         - G104  # Duplicates errcheck
+        - G115  # Flags most integer conversions, safe or not
 
     sloglint:
       static-msg: true
@@ -74,14 +73,10 @@ linters:
       enabled-tags:
         - diagnostic
         - style
-        - performance
-        - opinionated
 
     modernize:
       disable:
-        - any
-        - rangeint
-        - stringsbuilder
+        - stringsbuilder  # Duplicates perfsprint
 
   exclusions:
     rules:
