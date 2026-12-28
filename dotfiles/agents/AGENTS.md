@@ -42,8 +42,9 @@
 - Use `jj`, not `git`, for version control. Describe, commit or push only when
   asked, and avoid commands that open an editor or interactive picker.
 - Fail fast. Never silently swallow errors or proceed in a broken state.
-- Never weaken or remove test assertions to make a test pass. Fix
-  the implementation, not the test.
+- Never make a check pass by weakening it: no loosened or removed assertions,
+  skipped or deleted tests, new lint suppressions or lowered thresholds. Fix the
+  implementation. If the check itself looks wrong, say why and ask.
 - Add doc comments per the language's conventions. Add inline comments only
   when the _why_ is not obvious, never to explain _what_ the code does.
 - When a change introduces or modifies a convention, dependency, or
