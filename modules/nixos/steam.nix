@@ -7,11 +7,7 @@
     steam.enable = lib.mkEnableOption "enables steam";
   };
   config = lib.mkIf config.steam.enable {
-    programs.steam = {
-      enable = true;
-      remotePlay.openFirewall = true;
-      localNetworkGameTransfers.openFirewall = true;
-    };
+    programs.steam.enable = true;
 
     programs.gamemode.enable = true;
 
