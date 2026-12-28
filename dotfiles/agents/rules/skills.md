@@ -23,7 +23,8 @@ globs: "**/skills/**/SKILL.md, **/agents/**/*.md"
   - Otherwise, keep the description to what the skill does and when to use it.
 - Make the `description` of a skill the model can invoke slightly pushy, because
   agents tend to underuse skills. Name the situations that should trigger it,
-  including ones where the user does not name the topic.
+  including ones where the user does not name the topic or where the task looks
+  easy enough to do without the skill.
 - State in the `description` when a skill must only run on request. Other agents
   may ignore `disable-model-invocation`.
 - Fork a skill (`context: fork`) when its task needs only its instructions and
