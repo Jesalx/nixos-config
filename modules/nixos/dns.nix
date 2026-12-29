@@ -22,6 +22,10 @@
       };
     };
 
+    # Replies to multicast mDNS queries come from the responder's own address, so
+    # conntrack does not match them and `.local` lookups fail without this.
+    networking.firewall.interfaces.enp10s0.allowedUDPPorts = [5353];
+
     # Both keys are required: per NetworkManager.conf(5) the `main` setting "has
     # no effect if the main dns plugin is already systemd-resolved", which
     # resolved.nix:224 hardcodes, hence mkForce.
