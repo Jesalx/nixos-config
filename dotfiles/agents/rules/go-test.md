@@ -24,7 +24,8 @@ globs: "**/*.go"
   `err.Error()`. Error strings are not a contract.
 - Use `t.Parallel()` in tests and subtests where safe.
 - Use `t.Context()` instead of `context.Background()` in tests that need a
-  context. It cancels when the test ends.
+  context. It is canceled before `t.Cleanup` functions run, so cleanup that needs
+  a live context must create its own.
 - Prefer `t.Cleanup` over `defer` in tests. It runs at test end, so helpers
   can register their own teardown.
 - Prefer real implementations (in-memory stores, temp dirs, `httptest.NewServer`)
@@ -73,4 +74,5 @@ globs: "**/*.go"
   scheduling can be tested deterministically without real sleeps.
 - Write `FuzzXxx` targets for parsers and anything accepting untrusted input.
 - Add `ExampleXxx` functions for exported API where a short usage snippet
-  clarifies intent. They run as tests and appear in godoc.
+  clarifies intent. End them with an `// Output:` comment, or they compile but
+  never run.

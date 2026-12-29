@@ -15,7 +15,8 @@ Write clear, explicit Terraform. Favour readability and safe changes over DRY.
 
 - Standard file split: `main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`.
 - `snake_case` for all names. Don't repeat the resource type in the name.
-- Pin provider versions with `~>`: `version = "~> 6.0"`.
+- Pin provider versions with `~>` in root modules (`version = "~> 6.0"`). In
+  reusable modules, set only a minimum with `>=`, so callers can upgrade.
 
 ## Variables & Outputs
 

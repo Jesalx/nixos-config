@@ -8,8 +8,7 @@ globs: "**/rules/**/*.md"
 # Rule Files
 
 Rules capture stable preferences and conventions that agents should apply
-when working on matching files. Keep them declarative and imperative. They
-are a reference, not a narrative.
+when working on matching files. They are a reference, not a narrative.
 
 ## Location and Discovery
 
@@ -24,7 +23,7 @@ are a reference, not a narrative.
 
 - Give every rule a `trigger:`. Antigravity silently drops a rule without one;
   Claude Code ignores the field.
-- Use only `trigger: always_on` for universal rules (e.g. writing style).
+- Give a universal rule (e.g. writing style) `trigger: always_on` and no globs.
 - To scope a rule to specific files, frameworks, or directories, list the same
   globs twice: `paths:` for Claude Code, `trigger: glob` and `globs:` for
   Antigravity.

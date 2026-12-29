@@ -3,8 +3,9 @@
 ## Think Before Coding
 
 - Before non-trivial work, state assumptions and surface any ambiguity.
-- If a request has multiple plausible interpretations, or something is unclear,
-  ask rather than guess. Do not silently pick one.
+- If a request is unclear or has multiple plausible interpretations, check the
+  code and docs. If they do not settle it and the answer would change the result,
+  ask and include your best guess. Do not silently pick an interpretation.
 
 ## Simplicity First
 
@@ -13,8 +14,6 @@
   single-use code, no error handling for scenarios that cannot occur.
 - If a simpler approach exists, propose it before implementing. Push back when
   a request is more complex than its goal requires.
-- Test: would a senior engineer call this overcomplicated? If it could be
-  shorter without losing correctness or clarity, rewrite it.
 
 ## Surgical Changes
 
@@ -33,7 +32,6 @@
   they are met. Turn tasks into checks: "fix the bug" becomes write a failing
   test that reproduces it, then make it pass; "refactor X" becomes ensure tests
   pass before and after.
-- For multi-step work, state a brief plan.
 - Show evidence, not assertions. Report the command you ran and its output
   (test results, build exit code, diff), rather than claiming success.
 
