@@ -25,7 +25,8 @@ context; ask only for what is missing and would change the document.
 - **Evidence**: the sources, data or code the claims rest on.
 
 When revising, the existing text supplies most of this, and its facts are
-fixed.
+fixed. Keep the author's voice: fix what obscures meaning, not what differs from
+your taste.
 
 ## 2. Compress
 

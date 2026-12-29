@@ -57,12 +57,6 @@ conventions; these rules govern the words.
 > eviction policy matters more than cache size. Doubling memory raised the hit
 > rate by 2 points, while switching from LRU to LFU raised it by 11.
 
-Not:
-
-> It is worth noting that the caching layer plays a crucial role in the overall
-> performance of the system. There are several factors that contribute to this,
-> including memory usage, eviction strategy, and network latency.
-
 ## Tells
 
 Remove these, but keep a flagged word when it is the right word in context.
@@ -81,14 +75,5 @@ Applied mechanically, these rules produce their own monotony.
   "Essentially", "Simply".
 - Contrast with a claim nobody made: "This isn't just X, it's Y."
 - Triads by reflex: three adjectives or examples when one would do.
-- Stacked hedges: "may potentially help to some extent".
-- Bold, headings or bullets used as decoration.
 - Uniform rhythm: every sentence the same length and shape.
 - Em dashes. Use commas, colons, parentheses or separate sentences.
-
-## Editing others' text
-
-- Keep every number, quotation, name, claim and conclusion unless it is wrong,
-  and say so if it is.
-- Keep the author's voice. Fix what obscures meaning, not what differs from
-  your taste.
