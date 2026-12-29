@@ -234,6 +234,10 @@
   "feedbackSurveyRate": 0,
   "showThinkingSummaries": true,
   "editorMode": "vim",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
   "agentPushNotifEnabled": true,
   "inputNeededNotifEnabled": true,
   "remoteControlAtStartup": true,

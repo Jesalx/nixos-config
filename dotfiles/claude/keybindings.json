@@ -5,7 +5,8 @@
     {
       "context": "Chat",
       "bindings": {
-        "ctrl+e": "chat:externalEditor"
+        "ctrl+e": "chat:externalEditor",
+        "meta+k": "voice:pushToTalk"
       }
     }
   ]
