@@ -15,7 +15,9 @@ globs: "**/*.go, **/*.rs, **/*.py, **/*.lua, **/*.ts, **/*.tsx, **/*.js, **/*.js
 # Test-Driven Development
 
 Use red-green-refactor for every change with testable behavior, one behavior
-per cycle. Do not write a batch of tests up front.
+per cycle. Start with a failing acceptance test, then work in cycles until it
+passes. Until then, every other test must pass before the next cycle. Do not
+write a batch of tests up front.
 
 - **Red**: write the test before the implementation and run it. It must fail
   for the right reason (missing function, wrong value), not a syntax or import
