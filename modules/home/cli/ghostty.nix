@@ -14,7 +14,7 @@
       window-decoration = false
       gtk-titlebar = false
       confirm-close-surface = false
-      font-family = Berkeley Mono Variable
+      font-family = Kestrel Mono
       # https://github.com/srcery-colors/srcery-terminal/
       foreground = #fce8c3
       selection-foreground = #1c1b19
