@@ -72,7 +72,7 @@ globs: "**/*.go, **/go.mod"
   meaning. Use the terminology the target community uses.
 - `##` for top-level sections. `###` rarely needed; flatter is better.
 - An optional short intro paragraph at the top is useful for framing
-  philosophy (see `tdd.md`, `go.md`).
+  philosophy (see `go.md`).
 - Use **bold** sparingly for key terms inline. Avoid walls of bold.
 - Code samples only when the convention is easier to show than describe.
 - Do not qualify rules with language or tool versions (e.g. "in Go 1.22+",

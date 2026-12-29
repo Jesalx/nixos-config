@@ -15,9 +15,6 @@ globs: "**/*.go"
   itself looks wrong, present the details (which test, expected vs actual, and
   why) and let the user decide. Structural refactors (e.g. converting to
   table-driven) are always fine.
-- **Cover the code you change.** When writing or modifying code, add tests for
-  its uncovered edge cases, error paths, and boundary conditions without
-  waiting to be asked. Do not add tests for code the change does not touch.
 
 ## Style
 
