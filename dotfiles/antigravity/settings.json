@@ -12,10 +12,7 @@
       "command(su)",
       "command(passwd)",
       "command(shutdown)",
-      "command(reboot)",
-      "command(find)",
-      "command(grep)",
-      "command(cat)"
+      "command(reboot)"
     ],
     "ask": [
       "command(rm)",

@@ -53,11 +53,6 @@
 - Project-specific build, test, lint, and run commands belong in each project's
   AGENTS.md or CLAUDE.md, not here.
 
-## Tooling
-
-- Prefer `rg` over `grep` and `fd` over `find`. Prefer the Read tool over `cat`
-  to inspect files.
-
 ## Dependencies
 
 - Prefer the standard library. Do not add new dependencies without explicit
