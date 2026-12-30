@@ -77,16 +77,6 @@ if [[ -o interactive && -n "$HERDR_ENV" ]] && (( $+commands[jj] )); then
   precmd_functions+=(herdr_report_jj)
 fi
 
-# Keep trunk.sh's count of commits behind the remote fresh; starship's trunk_behind
-# segment shows it. Limited to your own project directories: a repo's .git/config
-# can run commands on fetch.
-export TRUNK_SH="${${(%):-%x}:A:h}/trunk.sh"
-_trunk_roots=("$HOME/Developer" "${TRUNK_SH:h:h:h}")
-_trunk_prefetch() {
-  [[ "$PWD/" == (${(~j:|:)_trunk_roots})/* ]] && "$TRUNK_SH" fetch
-}
-[[ -o interactive ]] && (( $+commands[git] )) && precmd_functions+=(_trunk_prefetch)
-
 # ---------------------------------------------------------------------------
 # Shell options
 # ---------------------------------------------------------------------------
