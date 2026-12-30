@@ -93,7 +93,13 @@ t.describe('autocmds', function()
   end)
 
   t.describe('file:line on open', function()
-    local path = vim.fn.tempname()
+    --- Return a temp path as Neovim names its buffer, with symlinks resolved (macOS links /tmp to /private/tmp).
+    --- @return string
+    local function tempname()
+      return vim.fn.resolve(vim.fn.tempname())
+    end
+
+    local path = tempname()
 
     --- Edit `name`, wait for the file:line redirect, and return the resulting buffer name and cursor.
     --- @param name string
@@ -143,7 +149,7 @@ t.describe('autocmds', function()
     end)
 
     t.it('leaves the name alone when the file does not exist', function()
-      local name = vim.fn.tempname() .. ':3'
+      local name = tempname() .. ':3'
       vim.cmd.edit(name)
       vim.wait(50)
       local bufname = vim.api.nvim_buf_get_name(0)
