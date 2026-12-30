@@ -67,9 +67,10 @@ tasks:
     cmds:
       - git ls-files -z '*.sh' '*.fzf' | xargs -0 shellcheck --severity=warning
   lint:agents:
-    desc: Check the conventions of shared agent rules and skills
+    desc: Check the conventions of shared agent rules and skills, and test the careful hook
     cmds:
       - bash dotfiles/agents/lint.sh
+      - bash dotfiles/agents/skills/careful/check-test.sh
   clean:
     desc: Clean old generations and run garbage collection
     cmds:

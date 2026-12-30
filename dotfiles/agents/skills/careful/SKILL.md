@@ -17,6 +17,7 @@ For the rest of this session, do not run:
 - a recursive `rm`, or `find` with `-delete` or `-rm`
 - `DROP TABLE`, `DROP DATABASE` or `DROP SCHEMA`
 - a force-push, or any `jj` push, which can force-push without a flag
+- `git push` with `--delete`, `-d` or `:<branch>`, which delete a remote branch
 - `kubectl delete`
 
 Do not get the same effect another way. Show the user the command and let them run it.

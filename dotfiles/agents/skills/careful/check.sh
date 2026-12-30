@@ -22,6 +22,7 @@ deny "recursive rm" "rm$args-(-|[a-z]*)r"
 deny "find -delete" "find$args-(delete|rm)([^[:alnum:]_-]|$)"
 deny "SQL DROP" "drop[[:space:]]+(table|database|schema)"
 deny "git force-push" "git${args}push$args(--force|-[a-z]*f|[+])"
+deny "remote branch deletion" "git${args}push$args(--delete|-[a-z]*d|:)"
 # The short names are the aliases from .zshrc, which Claude Code's shell also loads.
 # Excluding quotes keeps a commit message that mentions a push from matching.
 deny "jj push, which can force-push" "(jj|j|gg?)[[:space:]]([^;|&\"']*[[:space:]])?push([^[:alnum:]_-]|$)"
