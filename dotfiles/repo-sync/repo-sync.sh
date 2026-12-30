@@ -8,6 +8,9 @@
 
 # Nothing may prompt (nobody is there to answer) or hang on a dead link.
 export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=''
+# Keeps `git status` from taking the index lock, which would fail a git command
+# the user runs at the same moment.
+export GIT_OPTIONAL_LOCKS=0
 export GIT_CONFIG_COUNT=2
 export GIT_CONFIG_KEY_0=http.lowSpeedLimit GIT_CONFIG_VALUE_0=1
 export GIT_CONFIG_KEY_1=http.lowSpeedTime GIT_CONFIG_VALUE_1=30
