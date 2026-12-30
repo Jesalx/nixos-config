@@ -37,6 +37,16 @@ shell = ["sh"]
 style = "bold purple"
 when = "jj root --ignore-working-copy >/dev/null 2>&1"
 
+# Commits behind the remote's trunk, see dotfiles/zsh/trunk.sh. The .zshrc exports
+# TRUNK_SH; other shells show nothing.
+[custom.trunk_behind]
+command = '"${TRUNK_SH:-true}" status'
+description = "Commits behind the remote's trunk"
+format = "([⇣$output]($style) )"
+shell = ["sh"]
+style = "bold yellow"
+when = true
+
 [dart]
 symbol = " "
 
