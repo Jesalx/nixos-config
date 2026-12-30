@@ -58,6 +58,12 @@ if [[ -o interactive && -t 0 && -t 1 && -z "$HERDR_ENV" ]] && (( $+commands[herd
   herdr
 fi
 
+# Inside herdr: Claude Code does not recognize the terminal, so force the image
+# thumbnails it shows by default in Ghostty.
+if [[ -n "$HERDR_ENV" ]]; then
+  export CLAUDE_CODE_FORCE_TERMINAL_IMAGES=1 CLAUDE_CODE_IMAGE_THUMBNAILS=1
+fi
+
 # Inside herdr: report the closest jj bookmark ancestor as the workspace's
 # $jj_status token (shown in the spaces list; git HEAD is detached in colocated
 # jj repos, so herdr's own branch row is empty). Only calls herdr on change.
