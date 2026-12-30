@@ -4,10 +4,13 @@
 #   repo-sync.sh DIR
 #
 # A checkout moves to the new commit only if it has no local work: in jj an empty,
-# undescribed @ with only trunk commits under it, in git a clean default branch.
+# undescribed @ on the tip of trunk, in git a clean default branch.
 
 # Nothing may prompt (nobody is there to answer) or hang on a dead link.
 export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=''
+# Keeps `git status` from taking the index lock, which would fail a git command
+# the user runs at the same moment.
+export GIT_OPTIONAL_LOCKS=0
 export GIT_CONFIG_COUNT=2
 export GIT_CONFIG_KEY_0=http.lowSpeedLimit GIT_CONFIG_VALUE_0=1
 export GIT_CONFIG_KEY_1=http.lowSpeedTime GIT_CONFIG_VALUE_1=30
@@ -20,11 +23,13 @@ is_repo() {
 # branches deleted on the remote, which can remove files from under local work.
 sync_jj() {
   trunk="\"$branch\"@\"$remote\""
+  # Checked before the fetch moves trunk: an @ on an older commit was put there.
+  on_tip=$(jj log --no-graph -T '"x"' -r "@ & present($trunk)+") || return
   jj git fetch --quiet --remote "exact:\"$remote\"" --branch "exact:\"$branch\"" || return
   idle=$(jj log --no-graph -T '"x"' \
     -r "@ & empty() & description(exact:'') & visible_heads() ~ ($trunk)+") || return
   local_commits=$(jj log --no-graph -T '"x"' -r "$trunk..@-") || return
-  [ -n "$idle" ] && [ -z "$local_commits" ] || return 0
+  [ -n "$on_tip" ] && [ -n "$idle" ] && [ -z "$local_commits" ] || return 0
   # Not `jj new`: rebasing carries along an edit made since the check.
   jj rebase --quiet -s @ -o "$trunk" && echo "moved to $branch"
 }
@@ -90,4 +95,4 @@ for dir in "$root"/*/ "$root"/*/*/; do
   fi
 done
 # One dead remote must not mark the whole run as failed, so only report it.
-echo "checked $checked repos, $failed failed"
+echo "$(date '+%Y-%m-%d %H:%M:%S') checked $checked repos, $failed failed"
