@@ -95,4 +95,4 @@ for dir in "$root"/*/ "$root"/*/*/; do
   fi
 done
 # One dead remote must not mark the whole run as failed, so only report it.
-echo "checked $checked repos, $failed failed"
+echo "$(date '+%Y-%m-%d %H:%M:%S') checked $checked repos, $failed failed"
