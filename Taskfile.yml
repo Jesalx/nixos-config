@@ -125,6 +125,7 @@ tasks:
         for f in agents hooks keybindings.json settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
+        link "{{.DOTFILES}}/repo-sync/repo-sync.sh" "$HOME/.config/repo-sync/repo-sync.sh"
         link "{{.DOTFILES}}/antigravity/agents" "$HOME/.gemini/config/agents"
         link "{{.DOTFILES}}/antigravity/keybindings.json" "$HOME/.gemini/antigravity-cli/keybindings.json"
         for f in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/AGENTS.md; do
@@ -156,6 +157,18 @@ tasks:
           brew install $missing
         else
           echo "all CLI tools already on PATH; nothing to install"
+        fi
+      # Sync the repos in ~/Developer every 15 minutes. Copied, not linked, so that
+      # launchd reloads it only when it changed.
+      - |
+        label=dev.jesal.repo-sync
+        src="{{.DOTFILES}}/repo-sync/$label.plist"
+        dst="$HOME/Library/LaunchAgents/$label.plist"
+        if ! cmp -s "$src" "$dst" || ! launchctl print "gui/$(id -u)/$label" >/dev/null 2>&1; then
+          mkdir -p "$(dirname "$dst")" "$HOME/Library/Logs"
+          launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+          cp "$src" "$dst"
+          launchctl bootstrap "gui/$(id -u)" "$dst"
         fi
       # herdr plugins
       - |

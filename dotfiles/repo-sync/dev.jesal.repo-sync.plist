@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS counterpart of modules/home/cli/repo-sync.nix, installed by
+     `task macos:bootstrap`. launchd expands no variables, so sh does. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.jesal.repo-sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.nix-profile/bin:$PATH" exec "$HOME/.config/repo-sync/repo-sync.sh" "$HOME/Developer" &gt;&gt;"$HOME/Library/Logs/repo-sync.log" 2&gt;&amp;1</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>900</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>

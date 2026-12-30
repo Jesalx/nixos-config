@@ -14,6 +14,7 @@
     ./herdr.nix
     ./jujutsu.nix
     ./neovim.nix
+    ./repo-sync.nix
     ./starship.nix
     ./zsh.nix
   ];
@@ -32,6 +33,7 @@
   ghostty.enable = lib.mkDefault true;
   direnv.enable = lib.mkDefault true;
   neovim.enable = lib.mkDefault true;
+  repo-sync.enable = lib.mkDefault true;
   zsh.enable = lib.mkDefault true;
   starship.enable = lib.mkDefault true;
 }

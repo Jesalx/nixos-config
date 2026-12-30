@@ -69,6 +69,14 @@ macOS, so change both.
 signing go in `~/.config/jj/config.toml`, which `modules/home/cli/jujutsu.nix`
 generates on NixOS and which is kept by hand on macOS.
 
+### Repo sync
+
+`dotfiles/repo-sync/repo-sync.sh` keeps the default branch of every repo in
+`~/Developer` current, every 15 minutes. `modules/home/cli/repo-sync.nix` schedules it
+on NixOS and `dotfiles/repo-sync/dev.jesal.repo-sync.plist` on macOS, so change both.
+This repo stays out of it because its dotfiles are live: an update would change the
+running setup.
+
 ### Coding agents
 
 `dotfiles/agents/` holds what Claude Code, Antigravity, Codex and opencode share:

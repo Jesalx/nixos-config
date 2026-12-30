@@ -1,0 +1,93 @@
+#!/bin/sh
+# Keeps the default branch of every repo in a directory in sync with its remote,
+# without touching local work. Looks at DIR/* and, in plain folders, DIR/*/*.
+#   repo-sync.sh DIR
+#
+# A checkout moves to the new commit only if it has no local work: in jj an empty,
+# undescribed @ with only trunk commits under it, in git a clean default branch.
+
+# Nothing may prompt (nobody is there to answer) or hang on a dead link.
+export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=''
+export GIT_CONFIG_COUNT=2
+export GIT_CONFIG_KEY_0=http.lowSpeedLimit GIT_CONFIG_VALUE_0=1
+export GIT_CONFIG_KEY_1=http.lowSpeedTime GIT_CONFIG_VALUE_1=30
+
+is_repo() {
+  [ -e "$1/.jj" ] || [ -e "$1/.git" ]
+}
+
+# Fetches only the default branch. A full `jj git fetch` abandons the commits of
+# branches deleted on the remote, which can remove files from under local work.
+sync_jj() {
+  trunk="\"$branch\"@\"$remote\""
+  jj git fetch --quiet --remote "exact:\"$remote\"" --branch "exact:\"$branch\"" || return
+  idle=$(jj log --no-graph -T '"x"' \
+    -r "@ & empty() & description(exact:'') & visible_heads() ~ ($trunk)+") || return
+  local_commits=$(jj log --no-graph -T '"x"' -r "$trunk..@-") || return
+  [ -n "$idle" ] && [ -z "$local_commits" ] || return 0
+  # Not `jj new`: rebasing carries along an edit made since the check.
+  jj rebase --quiet -s @ -o "$trunk" && echo "moved to $branch"
+}
+
+sync_git() {
+  tracking=refs/remotes/$remote/$branch
+  git fetch --quiet --no-recurse-submodules "$remote" "+refs/heads/$branch:$tracking" || return
+  # Leave a default branch that is missing, current or has local commits.
+  git show-ref --verify --quiet "refs/heads/$branch" || return 0
+  git merge-base --is-ancestor "$tracking" "refs/heads/$branch" && return
+  git merge-base --is-ancestor "refs/heads/$branch" "$tracking" || return 0
+  if [ "$(git symbolic-ref --quiet --short HEAD)" != "$branch" ]; then
+    git fetch --quiet . "$tracking:refs/heads/$branch"
+  elif [ -z "$(git status --porcelain)" ]; then
+    git merge --quiet --ff-only "$tracking" && echo "moved to $branch"
+  fi
+}
+
+sync_repo() {
+  cd "$1" || return
+  if [ -e .jj ]; then
+    GIT_DIR=$(jj git root) || return
+    export GIT_DIR
+  fi
+  # In a fork, trunk is upstream's.
+  if git config remote.upstream.url >/dev/null; then
+    remote=upstream
+  elif git config remote.origin.url >/dev/null; then
+    remote=origin
+  else
+    return 0
+  fi
+  ssh=$(git config core.sshCommand || echo ssh)
+  export GIT_SSH_COMMAND="$ssh -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=10"
+  head=$(git ls-remote --symref "$remote" HEAD) || return
+  branch=$(printf '%s\n' "$head" | sed -n 's|^ref: refs/heads/\(.*\)[[:space:]]HEAD$|\1|p')
+  # An empty remote has no default branch yet.
+  [ -n "$branch" ] || return 0
+  if [ -e .jj ]; then
+    unset GIT_DIR
+    sync_jj
+  else
+    sync_git
+  fi
+}
+
+root=${1:?usage: repo-sync.sh DIR}
+[ -d "$root" ] || { echo "no such directory: $root" >&2; exit 1; }
+
+checked=0 failed=0
+for dir in "$root"/*/ "$root"/*/*/; do
+  dir=${dir%/}
+  is_repo "$dir" || continue
+  # Do not descend into repos.
+  parent=${dir%/*}
+  [ "$parent" != "$root" ] && is_repo "$parent" && continue
+  checked=$((checked + 1))
+  if out=$(sync_repo "$dir" 2>&1); then
+    [ -z "$out" ] || echo "${dir#"$root"/}: $out"
+  else
+    failed=$((failed + 1))
+    echo "${dir#"$root"/}: FAILED: $out"
+  fi
+done
+# One dead remote must not mark the whole run as failed, so only report it.
+echo "checked $checked repos, $failed failed"
