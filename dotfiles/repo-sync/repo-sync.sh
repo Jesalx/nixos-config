@@ -4,7 +4,8 @@
 #   repo-sync.sh DIR
 #
 # A checkout moves to the new commit only if it has no local work: in jj an empty,
-# undescribed @ on the tip of trunk, in git a clean default branch.
+# undescribed @ on the tip of trunk or untouched for 3 days, in git a clean default
+# branch. One left behind is logged with the reason.
 
 # Nothing may prompt (nobody is there to answer) or hang on a dead link.
 export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=''
@@ -23,15 +24,26 @@ is_repo() {
 # branches deleted on the remote, which can remove files from under local work.
 sync_jj() {
   trunk="\"$branch\"@\"$remote\""
-  # Checked before the fetch moves trunk: an @ on an older commit was put there.
-  on_tip=$(jj log --no-graph -T '"x"' -r "@ & present($trunk)+") || return
+  # Checked before the fetch moves trunk: an @ on an older commit may have been put
+  # there. That expires, or an @ that missed one move would stay behind for good.
+  movable=$(jj log --no-graph -T '"x"' \
+    -r "@ & (present($trunk)+ | committer_date(before:'3 days ago'))") || return
   jj git fetch --quiet --remote "exact:\"$remote\"" --branch "exact:\"$branch\"" || return
   idle=$(jj log --no-graph -T '"x"' \
     -r "@ & empty() & description(exact:'') & visible_heads() ~ ($trunk)+") || return
   local_commits=$(jj log --no-graph -T '"x"' -r "$trunk..@-") || return
-  [ -n "$on_tip" ] && [ -n "$idle" ] && [ -z "$local_commits" ] || return 0
-  # Not `jj new`: rebasing carries along an edit made since the check.
-  jj rebase --quiet -s @ -o "$trunk" && echo "moved to $branch"
+  # Local commits are a branch of their own, which is normally behind.
+  [ -z "$local_commits" ] || return 0
+  behind=$(jj log --no-graph -T '"x"' -r "$trunk ~ ::@") || return
+  [ -n "$behind" ] || return 0
+  if [ -z "$idle" ]; then
+    echo "behind $branch, not moved: local work"
+  elif [ -z "$movable" ]; then
+    echo "behind $branch, not moved: on an older commit, touched in the last 3 days"
+  else
+    # Not `jj new`: rebasing carries along an edit made since the check.
+    jj rebase --quiet -s @ -o "$trunk" && echo "moved to $branch"
+  fi
 }
 
 sync_git() {
@@ -40,11 +52,16 @@ sync_git() {
   # Leave a default branch that is missing, current or has local commits.
   git show-ref --verify --quiet "refs/heads/$branch" || return 0
   git merge-base --is-ancestor "$tracking" "refs/heads/$branch" && return
-  git merge-base --is-ancestor "refs/heads/$branch" "$tracking" || return 0
+  if ! git merge-base --is-ancestor "refs/heads/$branch" "$tracking"; then
+    echo "behind $branch, not moved: local commits"
+    return 0
+  fi
   if [ "$(git symbolic-ref --quiet --short HEAD)" != "$branch" ]; then
     git fetch --quiet . "$tracking:refs/heads/$branch"
   elif [ -z "$(git status --porcelain)" ]; then
     git merge --quiet --ff-only "$tracking" && echo "moved to $branch"
+  else
+    echo "behind $branch, not moved: uncommitted changes"
   fi
 }
 
