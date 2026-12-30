@@ -12,20 +12,18 @@
       enable = true;
       defaultFonts = {
         monospace = [
-          "MonaspiceNe Nerd Font"
+          "Kestrel Mono"
           "JetBrainsMono Nerd Font"
         ];
         sansSerif = [
+          "Kestrel Sans"
           "Inter"
-          "Roboto"
         ];
       };
     };
 
     home.packages = with pkgs; [
-      nerd-fonts.monaspace
       nerd-fonts.jetbrains-mono
-      roboto
       inter
     ];
   };
