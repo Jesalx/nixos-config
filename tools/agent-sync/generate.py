@@ -401,8 +401,12 @@ def build(dotfiles, home):
 
 def write(output, dotfiles):
     root = dotfiles / "generated"
-    for path in root.rglob("*"):
-        if path.is_file() and str(path.relative_to(root)) not in output:
+    # In reverse, a directory comes after its contents, so it is empty by then.
+    for path in sorted(root.rglob("*"), reverse=True):
+        if path.is_dir():
+            if not any(path.iterdir()):
+                path.rmdir()
+        elif str(path.relative_to(root)) not in output:
             path.unlink()
     for name, content in output.items():
         path = root / name

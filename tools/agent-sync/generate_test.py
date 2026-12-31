@@ -168,13 +168,15 @@ class GenerateTest(unittest.TestCase):
         codex = tomllib.loads(self.build()["codex/agents/a.toml"])
         self.assertEqual(codex["description"], "Does: - one # two")
 
-    def test_write_removes_stale_files(self):
+    def test_write_removes_stale_files_and_directories(self):
         self.add("generated/codex/agents/old.toml", "")
+        self.add("generated/skills/old/scripts/run.sh", "")
         generate.write({"codex/agents/new.toml": "x"}, self.dotfiles)
-        names = [
-            path.name for path in (self.dotfiles / "generated/codex/agents").iterdir()
-        ]
-        self.assertEqual(names, ["new.toml"])
+        root = self.dotfiles / "generated"
+        self.assertEqual(
+            {str(path.relative_to(root)) for path in root.rglob("*")},
+            {"codex", "codex/agents", "codex/agents/new.toml"},
+        )
 
     def test_skills_are_copied_and_adapted(self):
         source = (
