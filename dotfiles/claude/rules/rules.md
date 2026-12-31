@@ -16,7 +16,7 @@ when working on matching files. They are a reference, not a narrative.
   run `task agents:generate` in the dotfiles repo.
 - The canonical source can live elsewhere (e.g. a dotfiles repo) and be
   symlinked into place.
-- Universal rules load every session, alongside `AGENTS.md`. Path-scoped rules
+- Universal rules load every session, alongside the global `CLAUDE.md`. Path-scoped rules
   load only when the agent works on a matching file.
 
 ## Frontmatter
@@ -46,7 +46,7 @@ paths:
 - Split when a file mixes concerns. The `go.md` (language idioms) and
   `go-test.md` (testing conventions) pair is the canonical split.
 - Never create a `utils.md`, `misc.md`, or `general.md`. If a rule does not
-  fit a topic, it belongs in global `AGENTS.md`.
+  fit a topic, it belongs in the global `CLAUDE.md`.
 - Each rule stands alone. Avoid cross-file references.
 
 ## Naming
