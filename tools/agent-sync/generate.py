@@ -334,6 +334,10 @@ def translate_permissions(dotfiles, home):
         '[permissions.shared.filesystem.":workspace_roots"]',
         *(f'{quote(p[2:])} = "deny"' for p in files if p.startswith("//")),
         *(f'{quote(path)} = "read"' for path in CODEX_PROTECTED),
+        "",
+        # By default Codex sees only the names of skills when it picks one.
+        "[features]",
+        "omit_skill_descriptions = false",
     ]
     return {
         "antigravity/settings.json": json.dumps(agy, indent=2) + "\n",
