@@ -1,6 +1,7 @@
 #!/bin/sh
 # Keeps the default branch of every repo in a directory in sync with its remote,
-# without touching local work. Looks at DIR/* and, in plain folders, DIR/*/*.
+# without touching local work. Looks at DIR/* and, in plain folders, DIR/*/*, then
+# at the repo this script is in.
 #   repo-sync.sh DIR
 #
 # A checkout moves to the new commit only if it has no local work: in jj an empty,
@@ -8,6 +9,8 @@
 # branch. One left behind is logged with the reason.
 #
 # Does nothing while ~/.config/repo-sync/paused exists (`task repo-sync:pause`).
+# Leaves out the repos listed in ~/.config/repo-sync/skip, one absolute path per line,
+# and logs the entries that match no repo.
 
 # Nothing may prompt (nobody is there to answer) or hang on a dead link.
 export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=''
@@ -95,6 +98,11 @@ sync_repo() {
   fi
 }
 
+# Prints the path without symlinks, or unchanged if it is not a directory.
+resolve() {
+  (cd -P "$1" 2>/dev/null && pwd) || printf '%s\n' "$1"
+}
+
 root=${1:?usage: repo-sync.sh DIR}
 [ -d "$root" ] || { echo "no such directory: $root" >&2; exit 1; }
 
@@ -103,13 +111,39 @@ if [ -e "$HOME/.config/repo-sync/paused" ]; then
   exit 0
 fi
 
-checked=0 failed=0
-for dir in "$root"/*/ "$root"/*/*/; do
+nl='
+'
+skip_file=$HOME/.config/repo-sync/skip
+skip=$nl matched=$nl
+# -L: a dangling link must fail, not turn every entry off.
+if [ -e "$skip_file" ] || [ -L "$skip_file" ]; then
+  while read -r entry || [ -n "$entry" ]; do
+    [ -n "$entry" ] || continue
+    case $entry in
+      \~/*) entry=$HOME/${entry#??} ;;
+    esac
+    skip=$skip$(resolve "$entry")$nl
+  done <"$skip_file" || exit 1
+fi
+
+# ~/.config/repo-sync/repo-sync.sh is a link into the repo on macOS.
+self=$(readlink -f "$0") || exit 1
+
+checked=0 skipped=0 failed=0
+for dir in "$root"/*/ "$root"/*/*/ "${self%/dotfiles/*}"; do
   dir=${dir%/}
   is_repo "$dir" || continue
   # Do not descend into repos.
   parent=${dir%/*}
   [ "$parent" != "$root" ] && is_repo "$parent" && continue
+  real=$(resolve "$dir")
+  case $skip in
+    *"$nl$real$nl"*)
+      matched=$matched$real$nl
+      skipped=$((skipped + 1))
+      continue
+      ;;
+  esac
   checked=$((checked + 1))
   if out=$(sync_repo "$dir" 2>&1); then
     [ -z "$out" ] || echo "${dir#"$root"/}: $out"
@@ -118,5 +152,11 @@ for dir in "$root"/*/ "$root"/*/*/; do
     echo "${dir#"$root"/}: FAILED: $out"
   fi
 done
+printf '%s' "${skip#"$nl"}" | while IFS= read -r entry; do
+  case $matched in
+    *"$nl$entry$nl"*) ;;
+    *) echo "skip list: no repo to skip at $entry" ;;
+  esac
+done
 # One dead remote must not mark the whole run as failed, so only report it.
-echo "$(date '+%Y-%m-%d %H:%M:%S') checked $checked repos, $failed failed"
+echo "$(date '+%Y-%m-%d %H:%M:%S') checked $checked repos, $skipped skipped, $failed failed"

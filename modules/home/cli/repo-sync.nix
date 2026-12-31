@@ -8,12 +8,12 @@
   dotfiles = "${userConfig.flakeDir}/dotfiles";
 in {
   options = {
-    repo-sync.enable = lib.mkEnableOption "keeps the repos in ~/Developer in sync with their remotes";
+    repo-sync.enable = lib.mkEnableOption "keeps local repos in sync with their remotes";
   };
   config = lib.mkIf config.repo-sync.enable {
     # macOS runs the same script from dotfiles/repo-sync/dev.jesal.repo-sync.plist.
     systemd.user.services.repo-sync = {
-      Unit.Description = "Sync the default branch of every repo in ~/Developer";
+      Unit.Description = "Sync the default branch of local repos";
       Service = {
         Type = "oneshot";
         Environment = "PATH=${lib.makeBinPath [
@@ -28,7 +28,7 @@ in {
       };
     };
     systemd.user.timers.repo-sync = {
-      Unit.Description = "Sync the repos in ~/Developer every 15 minutes";
+      Unit.Description = "Sync local repos every 15 minutes";
       Timer = {
         OnCalendar = "*:0/15";
         Persistent = true;

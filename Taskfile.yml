@@ -93,12 +93,12 @@ tasks:
       # next shell rebuilds it instead of trusting it with -C for up to a day.
       - rm -f "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
   repo-sync:pause:
-    desc: Pause the sync of ~/Developer until repo-sync:resume (a run in progress finishes)
+    desc: Pause the repo sync until repo-sync:resume (a run in progress finishes)
     cmds:
       - mkdir -p "$HOME/.config/repo-sync"
       - touch "$HOME/.config/repo-sync/paused"
   repo-sync:resume:
-    desc: Resume the sync of ~/Developer at the next 15-minute run
+    desc: Resume the repo sync at the next 15-minute run
     cmds:
       - rm -f "$HOME/.config/repo-sync/paused"
   macos:bootstrap:
