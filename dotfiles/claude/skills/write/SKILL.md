@@ -57,7 +57,7 @@ that will be cut is wasted work.
 2. **Paragraphs**: read only the first sentences, in order. They should outline
    the argument.
 3. **Sentences**: apply the writing rule's sentence rules.
-4. **Cuts**: apply the delete test to every sentence.
+4. **Cuts**: apply the writing rule's "Cutting" section to every sentence.
 5. **Tells**: sweep for the writing rule's tells.
 6. **Facts**: compare against the brief and the sources. Every number, quote,
    name and claim must survive unchanged.
