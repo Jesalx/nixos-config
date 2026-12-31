@@ -40,7 +40,7 @@ tasks:
   agents:generate:
     desc: Translate the Claude Code config for Codex, Antigravity and opencode
     cmds:
-      - uv run --script dotfiles/agent-sync/generate.py
+      - uv run --script tools/agent-sync/generate.py
   lint:
     desc: Run formatting and linting checks
     cmds:
@@ -74,13 +74,13 @@ tasks:
   lint:python:
     desc: Check Python formatting and lint
     cmds:
-      - ruff format --check dotfiles/agent-sync
-      - ruff check dotfiles/agent-sync
+      - ruff format --check tools/agent-sync
+      - ruff check tools/agent-sync
   lint:agents:
     desc: Generate the agent config, which checks its sources, and test the generator and hooks
     cmds:
-      - uv run --script dotfiles/agent-sync/generate_test.py
-      - uv run --script dotfiles/agent-sync/guard_test.py
+      - uv run --script tools/agent-sync/generate_test.py
+      - uv run --script tools/agent-sync/guard_test.py
       - task: agents:generate
       - bash dotfiles/claude/skills/careful/check-test.sh
   clean:
@@ -147,7 +147,7 @@ tasks:
         for f in CLAUDE.md agents hooks keybindings.json settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
-        link "{{.DOTFILES}}/repo-sync/repo-sync.sh" "$HOME/.config/repo-sync/repo-sync.sh"
+        link "{{.ROOT_DIR}}/tools/repo-sync/repo-sync.sh" "$HOME/.config/repo-sync/repo-sync.sh"
         link "{{.DOTFILES}}/generated/antigravity/agents" "$HOME/.gemini/config/agents"
         link "{{.DOTFILES}}/generated/antigravity/hooks.json" "$HOME/.gemini/config/hooks.json"
         link "{{.DOTFILES}}/antigravity/keybindings.json" "$HOME/.gemini/antigravity-cli/keybindings.json"
@@ -158,7 +158,7 @@ tasks:
         for f in .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/AGENTS.md; do
           link "{{.DOTFILES}}/generated/AGENTS.md" "$HOME/$f"
         done
-        link "{{.DOTFILES}}/agent-sync/guard.py" "$HOME/.agents/guard.py"
+        link "{{.ROOT_DIR}}/tools/agent-sync/guard.py" "$HOME/.agents/guard.py"
         for d in .agents/skills .claude/skills; do
           link "{{.DOTFILES}}/claude/skills" "$HOME/$d"
         done
@@ -196,7 +196,7 @@ tasks:
       # launchd reloads it only when it changed.
       - |
         label=dev.jesal.repo-sync
-        src="{{.DOTFILES}}/repo-sync/$label.plist"
+        src="{{.ROOT_DIR}}/tools/repo-sync/$label.plist"
         dst="$HOME/Library/LaunchAgents/$label.plist"
         if ! cmp -s "$src" "$dst" || ! launchctl print "gui/$(id -u)/$label" >/dev/null 2>&1; then
           mkdir -p "$(dirname "$dst")" "$HOME/Library/Logs"

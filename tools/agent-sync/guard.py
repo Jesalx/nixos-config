@@ -17,7 +17,7 @@ import signal
 import sys
 from pathlib import Path
 
-SETTINGS = Path(__file__).resolve().parent.parent / "claude/settings.json"
+SETTINGS = Path(__file__).resolve().parents[2] / "dotfiles/claude/settings.json"
 # Both tools give the hook 10 seconds, then run the command.
 TIME_LIMIT = 7
 

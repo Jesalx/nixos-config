@@ -130,7 +130,7 @@ fi
 self=$(readlink -f "$0") || exit 1
 
 checked=0 skipped=0 failed=0
-for dir in "$root"/*/ "$root"/*/*/ "${self%/dotfiles/*}"; do
+for dir in "$root"/*/ "$root"/*/*/ "${self%/tools/*}"; do
   dir=${dir%/}
   is_repo "$dir" || continue
   # Do not descend into repos.

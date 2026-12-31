@@ -4,14 +4,12 @@
   pkgs,
   userConfig,
   ...
-}: let
-  dotfiles = "${userConfig.flakeDir}/dotfiles";
-in {
+}: {
   options = {
     repo-sync.enable = lib.mkEnableOption "keeps local repos in sync with their remotes";
   };
   config = lib.mkIf config.repo-sync.enable {
-    # macOS runs the same script from dotfiles/repo-sync/dev.jesal.repo-sync.plist.
+    # macOS runs the same script from tools/repo-sync/dev.jesal.repo-sync.plist.
     systemd.user.services.repo-sync = {
       Unit.Description = "Sync the default branch of local repos";
       Service = {
@@ -23,7 +21,7 @@ in {
           config.programs.git.package
           config.programs.jujutsu.package
         ]}";
-        ExecStart = "${pkgs.runtimeShell} ${dotfiles}/repo-sync/repo-sync.sh ${config.home.homeDirectory}/Developer";
+        ExecStart = "${pkgs.runtimeShell} ${userConfig.flakeDir}/tools/repo-sync/repo-sync.sh ${config.home.homeDirectory}/Developer";
         TimeoutStartSec = "10min";
       };
     };

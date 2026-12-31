@@ -18,7 +18,7 @@ import sys
 from itertools import takewhile
 from pathlib import Path
 
-DOTFILES = Path(__file__).resolve().parent.parent
+DOTFILES = Path(__file__).resolve().parents[2] / "dotfiles"
 
 # Claude Code tool to Antigravity tools. An empty list has no equivalent.
 # Antigravity subagents cannot open URLs, so WebFetch falls back to search.

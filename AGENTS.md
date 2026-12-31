@@ -38,6 +38,8 @@ A flake only sees files git tracks. The build tasks run
 - `hosts/default/`: the one host.
 - `modules/nixos/`: system-level config.
 - `modules/home/`: home-manager config, split into `cli/`, `gui/`, `extra/`.
+- `dotfiles/`: config for other programs, including the scripts they call.
+- `tools/`: standalone programs that belong to this repo.
 
 ### Module pattern
 
@@ -73,10 +75,10 @@ generates on NixOS and which is kept by hand on macOS.
 
 ### Repo sync
 
-`dotfiles/repo-sync/repo-sync.sh` keeps the default branch of every repo in
+`tools/repo-sync/repo-sync.sh` keeps the default branch of every repo in
 `~/Developer`, and of this one, current, every 15 minutes.
 `modules/home/cli/repo-sync.nix` schedules it on NixOS and
-`dotfiles/repo-sync/dev.jesal.repo-sync.plist` on macOS, so change both.
+`tools/repo-sync/dev.jesal.repo-sync.plist` on macOS, so change both.
 `task repo-sync:pause` and `task repo-sync:resume` work on both: they create and remove
 `~/.config/repo-sync/paused`, which the script checks at the start of each run.
 To leave a repo out on one machine, add its absolute path as a line in
@@ -89,7 +91,7 @@ plist changes `task macos:bootstrap`.
 ### Coding agents
 
 `dotfiles/claude/` is the source for every tool. It mirrors `~/.claude`, and Claude Code
-reads it through links, so edits apply at once. `dotfiles/agent-sync/generate.py` translates
+reads it through links, so edits apply at once. `tools/agent-sync/generate.py` translates
 it for Codex, Antigravity and opencode into `dotfiles/generated/`, which git ignores
 because it holds absolute paths and can include private agents. Edit the sources, never
 the output:
@@ -100,7 +102,7 @@ the output:
 - `skills/`: every tool reads these directly, through `~/.agents/skills`.
 - `agents/`: subagents. Opencode gets none.
 - `permissions.deny` and `permissions.ask` in `settings.json`. The shared `PreToolUse`
-  hook, `dotfiles/agent-sync/guard.py`, reads every deny from that file directly, because
+  hook, `tools/agent-sync/guard.py`, reads every deny from that file directly, because
   the tools' own permissions cannot express all of them.
 
 `dotfiles/antigravity/` holds what only Antigravity needs.

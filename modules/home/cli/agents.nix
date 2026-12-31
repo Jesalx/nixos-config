@@ -5,8 +5,7 @@
   userConfig,
   ...
 }: let
-  dotfiles = "${userConfig.flakeDir}/dotfiles";
-  link = path: {source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";};
+  link = path: {source = config.lib.file.mkOutOfStoreSymlink "${userConfig.flakeDir}/${path}";};
 in {
   options = {
     agents.enable = lib.mkEnableOption "enables instructions, rules and skills shared by coding agents";
@@ -18,22 +17,22 @@ in {
     ];
 
     home.file = {
-      ".claude/CLAUDE.md" = link "claude/CLAUDE.md";
+      ".claude/CLAUDE.md" = link "dotfiles/claude/CLAUDE.md";
       # Written by `task agents:generate`, with the rules that only Claude Code loads.
-      ".codex/AGENTS.md" = link "generated/AGENTS.md";
-      ".config/opencode/AGENTS.md" = link "generated/AGENTS.md";
-      ".gemini/AGENTS.md" = link "generated/AGENTS.md";
+      ".codex/AGENTS.md" = link "dotfiles/generated/AGENTS.md";
+      ".config/opencode/AGENTS.md" = link "dotfiles/generated/AGENTS.md";
+      ".gemini/AGENTS.md" = link "dotfiles/generated/AGENTS.md";
 
       # Codex, opencode and Antigravity all read ~/.agents/skills.
-      ".agents/skills" = link "claude/skills";
-      ".claude/skills" = link "claude/skills";
+      ".agents/skills" = link "dotfiles/claude/skills";
+      ".claude/skills" = link "dotfiles/claude/skills";
 
       # Tool-neutral path for the rules that skills and the generated AGENTS.md name.
-      ".agents/rules" = link "claude/rules";
-      ".claude/rules" = link "claude/rules";
+      ".agents/rules" = link "dotfiles/claude/rules";
+      ".claude/rules" = link "dotfiles/claude/rules";
 
       # The PreToolUse hook of both Codex and Antigravity.
-      ".agents/guard.py" = link "agent-sync/guard.py";
+      ".agents/guard.py" = link "tools/agent-sync/guard.py";
     };
   };
 }
