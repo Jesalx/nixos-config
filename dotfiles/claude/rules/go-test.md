@@ -28,13 +28,20 @@ paths:
   can register their own teardown.
 - Prefer real implementations (in-memory stores, temp dirs, `httptest.NewServer`)
   over mocks. Only mock at true external boundaries.
-- Always run tests with `-race`. Benchmark with `testing.B` before
-  optimizing; use `for b.Loop()` as the benchmark loop.
+- Always run tests with `-race`.
 - Use `cmp.Diff` (`github.com/google/go-cmp/cmp`) for comparing structs and
   complex types where the module already depends on it. It produces readable
   diffs in failure output. Do not add the dependency for this.
 - Use `t.Fatalf` when a failure would cause subsequent lines to panic, `t.Errorf`
   otherwise to continue collecting failures.
+
+## Benchmarks
+
+- Benchmark before optimizing, with `for b.Loop()` as the benchmark loop.
+- Run benchmarks with `-run='^$' -benchmem` and without `-race`, which distorts
+  timings.
+- To compare versions, run each with `-count=10` and compare them with
+  `benchstat`. Do not claim a speedup it does not report as significant.
 
 ## Test Helpers and `testing.TB`
 
