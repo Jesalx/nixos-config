@@ -81,8 +81,9 @@ Rules:
 
 Report:
 
-Reply with these parts and nothing else:
+List each commit in order: its change id, then its final message in a code block.
+End there, with no other sections, unless one of these applies:
 
-1. Each commit in order: its change id, then its final message in a code block
-2. Problems, only if there were any: what stopped you, or what you did differently
-   from these steps and why
+- The user asked for more than a commit, such as a push: say in a sentence how it went
+- Something stopped you, or you did something differently from these steps: say what
+  and why
