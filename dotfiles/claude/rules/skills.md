@@ -25,6 +25,11 @@ paths:
   easy enough to do without the skill.
 - State in the `description` when a skill must only run on request. Other agents
   may ignore `disable-model-invocation`.
+- Give a skill one job, and make it do that job well.
+- Do not repeat what the global instructions already say, unless the skill runs
+  without them.
+- In a skill meant to work anywhere, leave out steps and tools that only suit some
+  environments.
 - Write user agents in Claude Code's format, in `~/.claude/agents/`. After changing
   an agent or a skill, run `task agents:generate` in the dotfiles repo to update the
   other tools.
