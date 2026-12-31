@@ -1,8 +1,6 @@
 ---
 paths:
   - "**/rules/**/*.md"
-trigger: glob
-globs: "**/rules/**/*.md"
 ---
 
 # Rule Files
@@ -13,7 +11,9 @@ when working on matching files. They are a reference, not a narrative.
 ## Location and Discovery
 
 - Claude Code reads `~/.claude/rules/` (user) and `.claude/rules/` (project).
-  Antigravity reads `~/.gemini/config/rules/` and `.agents/rules/`.
+- Other agents read user rules through a generated `AGENTS.md`, which inlines the
+  universal rules and lists the path-scoped ones by glob. After changing a user rule,
+  run `task agents:generate` in the dotfiles repo.
 - The canonical source can live elsewhere (e.g. a dotfiles repo) and be
   symlinked into place.
 - Universal rules load every session, alongside `AGENTS.md`. Path-scoped rules
@@ -21,23 +21,17 @@ when working on matching files. They are a reference, not a narrative.
 
 ## Frontmatter
 
-- Give every rule a `trigger:`. Antigravity silently drops a rule without one;
-  Claude Code ignores the field.
-- Give a universal rule (e.g. writing style) `trigger: always_on` and no globs.
-- To scope a rule to specific files, frameworks, or directories, list the same
-  globs twice: `paths:` for Claude Code, `trigger: glob` and `globs:` for
-  Antigravity.
-- Use the YAML array form when listing multiple globs in `paths:`. A single
-  glob may use the scalar form.
-- Write `globs:` as one comma-separated string. Do not use braces in either list.
+- Give a universal rule (e.g. writing style) no frontmatter.
+- To scope a rule to specific files, frameworks, or directories, list globs in
+  `paths:`.
+- Use the YAML array form when listing multiple globs. A single glob may use the
+  scalar form. Do not use braces.
 
 ```yaml
 ---
 paths:
   - "**/*.go"
   - "**/go.mod"
-trigger: glob
-globs: "**/*.go, **/go.mod"
 ---
 ```
 

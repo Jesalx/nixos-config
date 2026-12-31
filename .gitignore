@@ -2,32 +2,29 @@ dotfiles/nvim/nvim-pack-lock.json
 dotfiles/nvim/spell/*.spl
 combined_output.txt
 mprocs.log
-dotfiles/agents/skills/synced/
-dotfiles/agents/skills/.trash/
-dotfiles/claude/agents/sun-*/
-dotfiles/agents/skills/sun-*/
-dotfiles/claude/skills/synced/
-dotfiles/agents/skills/_shared
-dotfiles/agents/skills/catalog-check
-dotfiles/agents/skills/pg-region-diff
-dotfiles/agents/skills/pws-location-audit
-dotfiles/agents/skills/sunspot
-dotfiles/claude/skills/.trash/
-dotfiles/agents/skills/gen-repo-docs
-dotfiles/agents/skills/hpa-audit
-dotfiles/agents/skills/add-manifest/
 __pycache__/
-dotfiles/claude/agents/argo-investigator.md
-dotfiles/claude/agents/aws-investigator.md
-dotfiles/claude/agents/code-investigator.md
-dotfiles/claude/agents/knowledge-investigator.md
-dotfiles/claude/agents/slack-investigator.md
-dotfiles/agents/skills/api-access
-dotfiles/agents/skills/code-sources/
-dotfiles/agents/skills/investigator-environment/
-dotfiles/claude/agents/grafana-investigator.md
-dotfiles/claude/agents/logs-investigator.md
-dotfiles/agents/skills/alb-logs/
-dotfiles/agents/skills/investigator-conventions/
 /result
 .direnv/
+# Skills and agents are private unless listed here, so that a new one is not published
+# by accident.
+dotfiles/claude/skills/*
+!dotfiles/claude/skills/aws-go/
+!dotfiles/claude/skills/aws-terraform/
+!dotfiles/claude/skills/careful/
+!dotfiles/claude/skills/commit/
+!dotfiles/claude/skills/design/
+!dotfiles/claude/skills/dev-shell/
+!dotfiles/claude/skills/go-bench/
+!dotfiles/claude/skills/pr/
+!dotfiles/claude/skills/quiz-me/
+!dotfiles/claude/skills/research/
+!dotfiles/claude/skills/write/
+dotfiles/claude/agents/*
+!dotfiles/claude/agents/code-researcher.md
+!dotfiles/claude/agents/lean.md
+!dotfiles/claude/agents/web-researcher.md
+# Can still hold private skills on machines that have not moved them to dotfiles/claude.
+dotfiles/agents/
+# Written by dotfiles/agent-sync/generate.py, and can include private agents.
+dotfiles/generated/
+dotfiles/claude/skills/*/agents/openai.yaml

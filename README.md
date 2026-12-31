@@ -24,9 +24,11 @@ will not boot:
 nixos-generate-config --show-hardware-config > hosts/default/hardware-configuration.nix
 ```
 
-Then build and activate:
+Generate the config of the coding agents, or they start without the shared
+instructions and permissions. Then build and activate:
 
 ```bash
+nix develop -c task agents:generate
 sudo nixos-rebuild switch --flake .#default
 ```
 

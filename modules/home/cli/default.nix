@@ -4,6 +4,7 @@
     ./antigravity.nix
     ./atuin.nix
     ./claude.nix
+    ./codex.nix
     ./development.nix
     ./go.nix
     ./keyboards.nix
@@ -23,6 +24,7 @@
   antigravity.enable = lib.mkDefault true;
   atuin.enable = lib.mkDefault true;
   claude.enable = lib.mkDefault true;
+  codex.enable = lib.mkDefault true;
   development.enable = lib.mkDefault true;
   go.enable = lib.mkDefault true;
   keyboards.enable = lib.mkDefault true;

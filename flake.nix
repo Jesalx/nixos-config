@@ -79,10 +79,13 @@
           alejandra
           deadnix
           go-task
+          python3
+          ruff
           selene
           shellcheck
           statix
           stylua
+          uv
         ];
       };
     });

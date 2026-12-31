@@ -287,7 +287,16 @@ alias c="claude"
 alias ca="claude agents"
 # Layered over agy's own settings.json, where it saves machine-local state such
 # as trustedWorkspaces.
-alias agy="agy --settings $_nixconfig/dotfiles/antigravity/settings.json"
+alias agy="agy --settings $_nixconfig/dotfiles/generated/antigravity/settings.json"
+# Layered over ~/.codex/config.toml, where Codex saves machine-local state. These
+# subcommands reject --profile.
+codex() {
+  case ${1-} in
+    agents|app|app-server|completion|debug|doctor|exec-server|features|help|login|logout|migrate-rollouts|plugin|remote-control|update|--version|-V|--help|-h)
+      command codex "$@" ;;
+    *) command codex --profile shared "$@" ;;
+  esac
+}
 # noglob lets questions contain ? and * unquoted; quote other shell characters,
 # with single quotes for $ and backticks.
 alias ask="noglob $_nixconfig/dotfiles/claude/ask.sh"

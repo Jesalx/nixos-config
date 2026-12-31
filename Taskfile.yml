@@ -14,7 +14,7 @@ tasks:
       - nh os build --hostname {{.HOST}} .
   switch:
     desc: Build and activate the configuration
-    deps: [track]
+    deps: [track, agents:generate]
     cmds:
       - nh os switch --hostname {{.HOST}} .
   update:packages:
@@ -27,16 +27,20 @@ tasks:
       - packages/betterleaks/update.sh
   update:
     desc: Update flake lockfile and custom packages, then apply changes
-    deps: [track]
+    deps: [track, agents:generate]
     cmds:
       - task: update:packages
       - nh os switch -u --hostname {{.HOST}} .
   update:fallback:
     desc: Update flake lockfile and custom packages and apply changes, building from source if substitutes fail
-    deps: [track]
+    deps: [track, agents:generate]
     cmds:
       - task: update:packages
       - nh os switch -u --hostname {{.HOST}} . -- --fallback
+  agents:generate:
+    desc: Translate the Claude Code config for Codex, Antigravity and opencode
+    cmds:
+      - uv run --script dotfiles/agent-sync/generate.py
   lint:
     desc: Run formatting and linting checks
     cmds:
@@ -45,6 +49,7 @@ tasks:
       - cd dotfiles/nvim && nvim --noplugin -u tests/minimal_init.lua -l tests/run.lua
       - task: lint:actions
       - task: lint:shell
+      - task: lint:python
       - task: lint:agents
       - nix flake check --no-build
   lint:nix:
@@ -66,11 +71,18 @@ tasks:
     desc: Lint shell scripts
     cmds:
       - git ls-files -z '*.sh' '*.fzf' | xargs -0 shellcheck --severity=warning
-  lint:agents:
-    desc: Check the conventions of shared agent rules and skills, and test the careful hook
+  lint:python:
+    desc: Check Python formatting and lint
     cmds:
-      - bash dotfiles/agents/lint.sh
-      - bash dotfiles/agents/skills/careful/check-test.sh
+      - ruff format --check dotfiles/agent-sync
+      - ruff check dotfiles/agent-sync
+  lint:agents:
+    desc: Generate the agent config, which checks its sources, and test the generator and hooks
+    cmds:
+      - uv run --script dotfiles/agent-sync/generate_test.py
+      - uv run --script dotfiles/agent-sync/guard_test.py
+      - task: agents:generate
+      - bash dotfiles/claude/skills/careful/check-test.sh
   clean:
     desc: Clean old generations and run garbage collection
     cmds:
@@ -132,22 +144,31 @@ tasks:
         mkdir -p "$HOME/.config/jj"
         [ -e "$HOME/.config/jj/config.toml" ] || touch "$HOME/.config/jj/config.toml"
         link "{{.DOTFILES}}/jj/shared.toml"  "$HOME/.config/jj/conf.d/shared.toml"
-        for f in agents hooks keybindings.json settings.json statusline-command.sh; do
+        for f in CLAUDE.md agents hooks keybindings.json settings.json statusline-command.sh; do
           link "{{.DOTFILES}}/claude/$f" "$HOME/.claude/$f"
         done
         link "{{.DOTFILES}}/repo-sync/repo-sync.sh" "$HOME/.config/repo-sync/repo-sync.sh"
-        link "{{.DOTFILES}}/antigravity/agents" "$HOME/.gemini/config/agents"
+        link "{{.DOTFILES}}/generated/antigravity/agents" "$HOME/.gemini/config/agents"
+        link "{{.DOTFILES}}/generated/antigravity/hooks.json" "$HOME/.gemini/config/hooks.json"
         link "{{.DOTFILES}}/antigravity/keybindings.json" "$HOME/.gemini/antigravity-cli/keybindings.json"
-        for f in .claude/CLAUDE.md .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/AGENTS.md; do
-          link "{{.DOTFILES}}/agents/AGENTS.md" "$HOME/$f"
+        link "{{.DOTFILES}}/generated/codex/agents" "$HOME/.codex/agents"
+        link "{{.DOTFILES}}/generated/codex/hooks.json" "$HOME/.codex/hooks.json"
+        link "{{.DOTFILES}}/generated/codex/shared.rules" "$HOME/.codex/rules/shared.rules"
+        link "{{.DOTFILES}}/generated/codex/shared.config.toml" "$HOME/.codex/shared.config.toml"
+        for f in .codex/AGENTS.md .config/opencode/AGENTS.md .gemini/AGENTS.md; do
+          link "{{.DOTFILES}}/generated/AGENTS.md" "$HOME/$f"
         done
+        link "{{.DOTFILES}}/agent-sync/guard.py" "$HOME/.agents/guard.py"
         for d in .agents/skills .claude/skills; do
-          link "{{.DOTFILES}}/agents/skills" "$HOME/$d"
+          link "{{.DOTFILES}}/claude/skills" "$HOME/$d"
         done
-        for d in .agents/rules .claude/rules .gemini/config/rules; do
-          link "{{.DOTFILES}}/agents/rules" "$HOME/$d"
+        for d in .agents/rules .claude/rules; do
+          link "{{.DOTFILES}}/claude/rules" "$HOME/$d"
         done
-      # Install CLI tools via Homebrew, skipping any already on PATH.
+        # The generated AGENTS.md replaced this link and would repeat its rules.
+        [ ! -L "$HOME/.gemini/config/rules" ] || rm "$HOME/.gemini/config/rules"
+      # Install CLI tools via Homebrew, skipping any already on PATH. The dev shell this
+      # runs in does not count, because its tools are gone afterwards.
       - |
         command -v brew >/dev/null 2>&1 || {
           echo "Homebrew not found; install it first: https://brew.sh" >&2
@@ -155,12 +176,14 @@ tasks:
         }
         # "formula:command" pairs; command defaults to formula when omitted.
         tools="atuin bat betterleaks direnv eza fd fzf gh git-delta:delta go jq jujutsu:jj neovim:nvim \
-          ripgrep:rg starship herdr zoxide"
+          ripgrep:rg starship herdr uv zoxide"
         missing=""
         for entry in $tools; do
           formula="${entry%%:*}"
           cmd="${entry#*:}"
-          command -v "$cmd" >/dev/null 2>&1 || missing="$missing $formula"
+          case "$(command -v "$cmd")" in
+            "" | /nix/store/*) missing="$missing $formula" ;;
+          esac
         done
         if [ -n "$missing" ]; then
           echo "installing:$missing"
@@ -168,6 +191,7 @@ tasks:
         else
           echo "all CLI tools already on PATH; nothing to install"
         fi
+      - task: agents:generate
       # Sync the repos in ~/Developer every 15 minutes. Copied, not linked, so that
       # launchd reloads it only when it changed.
       - |

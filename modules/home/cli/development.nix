@@ -10,7 +10,6 @@
   config = lib.mkIf config.development.enable {
     home.packages = with pkgs; [
       opencode
-      codex
       gh
       lsof
       nodejs_22

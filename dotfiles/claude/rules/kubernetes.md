@@ -7,8 +7,6 @@ paths:
   - "**/k8s/**/*.yaml"
   - "**/manifests/**/*.yaml"
   - "**/argocd/**/*.yaml"
-trigger: glob
-globs: "**/Chart.yaml, **/values*.yaml, **/templates/**/*.yaml, **/templates/**/*.tpl, **/k8s/**/*.yaml, **/manifests/**/*.yaml, **/argocd/**/*.yaml"
 ---
 
 # Kubernetes Preferences

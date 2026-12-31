@@ -16,8 +16,11 @@ in {
         antigravity-cli
       ];
 
-      file.".gemini/config/agents".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/antigravity/agents";
-      file.".gemini/antigravity-cli/keybindings.json".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/antigravity/keybindings.json";
+      file = {
+        ".gemini/config/agents".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/generated/antigravity/agents";
+        ".gemini/config/hooks.json".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/generated/antigravity/hooks.json";
+        ".gemini/antigravity-cli/keybindings.json".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/antigravity/keybindings.json";
+      };
     };
   };
 }

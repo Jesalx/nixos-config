@@ -1,7 +1,5 @@
 ---
 paths: "**/.github/workflows/**"
-trigger: glob
-globs: "**/.github/workflows/**"
 ---
 
 # GitHub Actions

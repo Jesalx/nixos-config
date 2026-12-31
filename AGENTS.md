@@ -20,6 +20,8 @@ This repo is public on GitHub: anything committed is published.
   `nix develop -c task lint`, or `direnv allow` once to load the shell on `cd`.
   The Neovim tests it runs use the `nvim` on `PATH`. CI calls its `lint:*` subtasks,
   so add new linters there.
+- `task agents:generate`: translate the Claude Code config for the other coding agents.
+  Run it after a pull or after editing any source listed under Coding agents.
 - `task update`: bump custom packages and the flake lockfile, then switch. Use
   `task update:fallback` to build from source if binary substitutes fail.
 
@@ -86,13 +88,30 @@ plist changes `task macos:bootstrap`.
 
 ### Coding agents
 
-`dotfiles/agents/` holds what Claude Code, Antigravity, Codex and opencode share:
-instructions, skills and rules (only Claude Code and Antigravity read the rules).
-`dotfiles/claude/` and `dotfiles/antigravity/` hold what is specific to each tool.
+`dotfiles/claude/` is the source for every tool. It mirrors `~/.claude`, and Claude Code
+reads it through links, so edits apply at once. `dotfiles/agent-sync/generate.py` translates
+it for Codex, Antigravity and opencode into `dotfiles/generated/`, which git ignores
+because it holds absolute paths and can include private agents. Edit the sources, never
+the output:
 
-- Forked skills run in the `lean` subagent, defined in both
-  `dotfiles/claude/agents/` and `dotfiles/antigravity/agents/`. Keep the two
-  bodies the same.
+- `CLAUDE.md` and `rules/`: the generated `AGENTS.md` inlines the universal rules and
+  lists the others by glob, because Codex cannot scope a rule to files and Antigravity
+  1.6.2 does not load one that is.
+- `skills/`: every tool reads these directly, through `~/.agents/skills`.
+- `agents/`: subagents. Opencode gets none.
+- `permissions.deny` and `permissions.ask` in `settings.json`. The shared `PreToolUse`
+  hook, `dotfiles/agent-sync/guard.py`, reads every deny from that file directly, because
+  the tools' own permissions cannot express all of them.
+
+`dotfiles/antigravity/` holds what only Antigravity needs.
+
+Other notes:
+
+- Git ignores new skills and subagents, so that a private one is not published by
+  accident. To publish one, add it to the list in `.gitignore`.
+- In Codex, approve the guard hook once with `/hooks`. Until then Codex skips it, and
+  nothing blocks reads of `~/.ssh`, which the sandbox allows so that `jj` can sign.
+- Forked skills run in the `lean` subagent.
 - The `commit` and `pr` skills scan for secrets with `betterleaks` and stop if it is
   missing. They need 2.x for `--git-diff`.
 - In `dotfiles/claude/settings.json`:
@@ -103,11 +122,14 @@ instructions, skills and rules (only Claude Code and Antigravity read the rules)
   - `herdr integration install claude` rewrites the `SessionStart` hook with an
     absolute home path. Restore it to
     `bash ~/.claude/hooks/herdr-agent-state.sh session`.
-- `dotfiles/antigravity/settings.json` is maintained separately and not linked.
-  The `agy` alias passes it with `--settings`, which overrides the untracked
+- `dotfiles/antigravity/settings.base.json` holds the settings and `ask` rules that only
+  Antigravity needs. The generator adds Claude's rules to it. The `agy` alias passes the
+  result with `--settings`, which overrides the untracked
   `~/.gemini/antigravity-cli/settings.json` key by key (arrays are replaced). Keep
   machine-local keys such as `trustedWorkspaces` out of the repo. Launching `agy`
   without the alias skips the shared permissions.
+- The `codex` function in `.zshrc` selects the generated `shared` profile. Launching
+  Codex without it skips the denied reads.
 - `agy` rewrites the linked `dotfiles/antigravity/keybindings.json` at launch, filling
   in every default shortcut. Those diffs are expected.
 

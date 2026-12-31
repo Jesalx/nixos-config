@@ -3,8 +3,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'dotfiles/agents/**'
-      - 'dotfiles/*/agents/**'
+      - 'dotfiles/agent-sync/**'
+      - 'dotfiles/antigravity/**'
+      - 'dotfiles/claude/**'
       - 'flake.nix'
       - 'flake.lock'
       - 'Taskfile.yml'
@@ -12,8 +13,9 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'dotfiles/agents/**'
-      - 'dotfiles/*/agents/**'
+      - 'dotfiles/agent-sync/**'
+      - 'dotfiles/antigravity/**'
+      - 'dotfiles/claude/**'
       - 'flake.nix'
       - 'flake.lock'
       - 'Taskfile.yml'
@@ -29,4 +31,4 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@v32
       - name: Lint agent files
-        run: nix develop -c task lint:agents
+        run: nix develop -c task lint:python lint:agents
