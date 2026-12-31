@@ -3,6 +3,7 @@ name: lean
 description: Runs forked skills with a minimal context. Not for direct use.
 tools: Bash
 model: sonnet
+effort: medium
 omitClaudeMd: true
 ---
 

@@ -38,7 +38,7 @@ AGY_TOOLS = {
 # Every agent needs these: skills and rules are files, and results are messages.
 AGY_BASE_TOOLS = ["read_file", "send_message"]
 AGY_MODELS = {"haiku": "flash_lite", "sonnet": "flash", "opus": "pro", "fable": "pro"}
-# The last two are dropped, because losing them does not change what an agent does.
+# The last three are dropped, because losing them does not change what an agent does.
 AGENT_KEYS = {
     "name",
     "description",
@@ -47,6 +47,7 @@ AGENT_KEYS = {
     "omitClaudeMd",
     "color",
     "maxTurns",
+    "effort",
 }
 # jj signs commits with a key in here, so Codex's sandbox must let it be read. The
 # guard hook still blocks commands that name the directory.
