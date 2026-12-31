@@ -34,6 +34,9 @@ everything left is needed for the failure. Skip this if the case is already smal
 
 ## 3. Explain
 
+Trace a bad value back to where it first went wrong. The line that fails is often not the
+one at fault.
+
 List the plausible causes, most likely first, each with a prediction that could prove it
 wrong: "if X is the cause, then input Y will not fail". Include more than one unless the
 evidence already rules out the rest. Tell the user the list and carry on without waiting.
