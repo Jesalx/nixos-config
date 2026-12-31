@@ -22,9 +22,10 @@ with a sentence or two on what you think the user wants, so that a
 misunderstanding surfaces early.
 
 Ask a few questions at a time, starting with the ones whose answers could change
-the fundamental approach. Confirm each decision briefly as it is made, so that
-both of you share a record, and follow up on what an answer opens: "we'll use a
-cache" raises invalidation.
+the fundamental approach. Number them, and give your recommended answer and the
+reason with each, worded so that "yes" accepts it. Confirm each decision briefly
+as it is made, so that both of you share a record, and follow up on what an
+answer opens: "we'll use a cache" raises invalidation.
 
 ### What to explore
 
