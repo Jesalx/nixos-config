@@ -33,8 +33,9 @@ ARITHMETIC = re.compile(r"\$\(\([^()]*(?:\([^()]*\)[^()]*)*\)\)")
 VARIABLE = re.compile(r"\$\{\w+\}")
 ANSI_STRING = re.compile(r"\$'([^'\\]*(?:\\.[^'\\]*)*)'", re.DOTALL)
 REDIRECT = re.compile(r"<<<|<<-?|<>|<&|>&|&>>?|>>|>\||[<>](?!\()")
-PLAIN = re.compile(r"[^\s;&|()<>'\"\\`$]+")
-QUOTED = re.compile(r"[^\"\\`$]+")
+PLAIN = re.compile(r"[^ \t\r\n;&|()<>'\"\\`$]+")
+BRACES = re.compile(r"\{([^{}]*)\}")
+QUOTED = re.compile(r'"|[^"\\`$]+')
 
 
 class Denied(Exception):
@@ -47,6 +48,7 @@ class Command:
     def __init__(self):
         self.words = []
         self.reads = []
+        self.here_strings = []
 
 
 class Parser:
@@ -63,52 +65,62 @@ class Parser:
     def parse(self, stop=""):
         """Reads commands up to an unquoted stop character, or to the end."""
         command = Command()
-        word = None
-        role = "word"
+        words = None
+        redirect = None
         quoted = False
-        depth = 0
+        # The open brackets and `case`s, because a `)` also ends a `case` pattern.
+        nesting = []
         while True:
             char = self.text[self.pos : self.pos + 1]
-            if word is not None and (
+            if words is not None and (
                 not char or char in " \t\r\n;&|()<>" or char == stop
             ):
-                if role == "word":
-                    command.words.append(word)
-                elif role == "read":
-                    command.reads.append(word)
-                elif role.startswith("<<"):
-                    self.heredocs.append((word, quoted, role == "<<-"))
-                word, role, quoted = None, "word", False
+                if redirect is None:
+                    if KEYWORDS.issuperset(command.words):
+                        if words == ["case"]:
+                            nesting.append("case")
+                        elif words == ["esac"] and nesting[-1:] == ["case"]:
+                            nesting.pop()
+                    command.words += words
+                elif redirect in ("<", "<>"):
+                    command.reads += words
+                elif redirect == "<<<":
+                    command.here_strings += words
+                elif redirect in ("<<", "<<-"):
+                    self.heredocs.append((words[0], quoted, redirect == "<<-"))
+                words, redirect, quoted = None, None, False
             if not char and stop:
                 raise Denied("This command has an unclosed quote or bracket")
-            if not char or (char == stop and not depth):
+            if not char or (char == stop and not nesting):
                 self.pos += 1
                 self.finish(command)
                 return
             if match := REDIRECT.match(self.text, self.pos):
                 self.pos = match.end()
-                operator = match[0]
-                if operator in ("<<", "<<-"):
-                    role = operator
-                else:
-                    role = "read" if operator in ("<", "<>") else "other"
+                redirect = match[0]
             elif char in "\n;&|()":
                 self.pos += 1
-                depth += (char == "(") - (char == ")" and depth > 0)
+                if char == "(":
+                    nesting.append(char)
+                elif char == ")" and nesting[-1:] == ["("]:
+                    nesting.pop()
                 self.finish(command)
                 command = Command()
                 if char == "\n":
                     self.end_line()
             elif char in " \t\r<>":
                 self.pos += 1
-            elif char == "#" and word is None:
+            elif char == "#" and words is None:
                 end = self.text.find("\n", self.pos)
                 self.pos = len(self.text) if end < 0 else end
             elif self.text.startswith("\\\n", self.pos):
                 self.pos += 2
             else:
                 quoted = quoted or char in "'\"\\"
-                word = (word or "") + self.piece(char)
+                pieces = [self.piece(char)]
+                if char not in "'\"\\$`":
+                    pieces = expand_braces(pieces[0])
+                words = [word + piece for word in words or [""] for piece in pieces]
 
     def piece(self, char):
         """Reads the next part of a word."""
@@ -130,8 +142,8 @@ class Parser:
         if char in "$`":
             return self.expansion(char)
         match = PLAIN.match(self.text, self.pos)
-        self.pos = match.end() if match else self.pos + 1
-        return match[0] if match else char
+        self.pos = match.end()
+        return match[0]
 
     def quoted_text(self, stop):
         """Reads double-quoted text, or an unquoted heredoc if stop is empty."""
@@ -150,8 +162,8 @@ class Parser:
                 parts.append(self.expansion(char))
             else:
                 match = QUOTED.match(self.text, self.pos)
-                self.pos = match.end() if match else self.pos + 1
-                parts.append(match[0] if match else char)
+                self.pos = match.end()
+                parts.append(match[0])
 
     def expansion(self, char):
         """Reads a substitution, whose commands count, or a variable as it is."""
@@ -169,6 +181,8 @@ class Parser:
     def finish(self, command):
         if command.words or command.reads:
             self.commands.append(command)
+        for text in command.here_strings:
+            self.feed(text, set(stdin_readers(command)))
 
     def end_line(self):
         """Reads the bodies of the heredocs that the line before opened."""
@@ -183,19 +197,36 @@ class Parser:
             body = self.text[self.pos : match.start()]
             self.pos = match.end()
             readers = {name for command in line for name in stdin_readers(command)}
-            if readers & SHELLS:
-                self.include(body, Parser.parse)
-            elif readers:
-                self.code.append(body)
-            elif not quoted:
+            self.feed(body, readers)
+            if not readers and not quoted:
                 self.include(body, lambda parser: parser.quoted_text(""))
         self.line_start = len(self.commands)
+
+    def feed(self, text, readers):
+        """Reads text that the given shells and interpreters get as their stdin."""
+        if readers & SHELLS:
+            self.include(text, Parser.parse)
+        elif readers:
+            self.code.append(text)
 
     def include(self, text, read):
         parser = Parser(text)
         read(parser)
         self.commands += parser.commands
         self.code += parser.code
+
+
+def expand_braces(text):
+    """Returns the words that braces such as {a,b} stand for, innermost first."""
+    for match in BRACES.finditer(text):
+        if "," in match[1]:
+            head, tail = text[: match.start()], text[match.end() :]
+            return [
+                word
+                for part in match[1].split(",")
+                for word in expand_braces(head + part + tail)
+            ]
+    return [text]
 
 
 def command_name(word):
@@ -233,11 +264,19 @@ def command_starts(words):
     return starts
 
 
-def inline_code(arguments, flags):
+def inline_code(name, arguments):
     """Returns the code that follows an option such as -c or -lc, if any."""
     for i, word in enumerate(arguments[:-1]):
-        if re.match(rf"-\w*[{flags}]$", word):
+        if name in INTERPRETERS and re.match(r"-\w*[ce]$", word):
             return arguments[i + 1]
+        if name in SHELLS and re.match(r"-\w*c\w*$", word):
+            # More options can come first, and -o takes a value.
+            rest = iter(arguments[i:])
+            for argument in rest:
+                if re.match(r"[-+]\w*o$", argument):
+                    next(rest, None)
+                elif not argument.startswith(("-", "+")):
+                    return argument
     return None
 
 
@@ -246,7 +285,7 @@ def stdin_readers(command):
     for start in command_starts(command.words):
         name = command_name(command.words[start])
         arguments = command.words[start + 1 :]
-        if name not in SHELLS | INTERPRETERS or inline_code(arguments, "ce"):
+        if name not in SHELLS | INTERPRETERS or inline_code(name, arguments):
             continue
         # A first argument that is not an option is a script file, except after -o.
         options = [
@@ -299,9 +338,9 @@ class Guard:
             text = " ".join([name, *arguments, ""])
             if self.commands.match(text):
                 raise Denied(f"A deny rule blocks this command: {text[:200]}")
-            if name in SHELLS and (code := inline_code(arguments, "c")):
+            if name in SHELLS and (code := inline_code(name, arguments)):
                 self.check_script(code)
-            elif name in INTERPRETERS and (code := inline_code(arguments, "ce")):
+            elif name in INTERPRETERS and (code := inline_code(name, arguments)):
                 self.check_code(code)
             elif name == "eval":
                 self.check_script(" ".join(arguments))
@@ -309,13 +348,15 @@ class Guard:
             return
         for word in words[starts[0] :]:
             self.check_file(word)
-            # Such as --env-file=.env, and curl's --data @.env.
-            for value in (word.partition("=")[2], word.partition("@")[2]):
-                if value:
+            # Such as --env-file=.env, curl's --data @.env, and git's HEAD:.env.
+            for separator in "=@:":
+                if value := word.partition(separator)[2]:
                     self.check_file(value)
         if command_name(words[starts[0]]) in ("cd", "pushd"):
             target = next((w for w in words[starts[0] + 1 :] if w[:1] != "-"), "~")
-            self.directories += [self.resolve(target, d) for d in self.directories]
+            targets = [self.resolve(target, d) for d in self.directories]
+            # Without duplicates, or every `cd` would double the list.
+            self.directories = list(dict.fromkeys(self.directories + targets))
 
     def check_code(self, code):
         """Checks the paths in code that is not a shell script."""
@@ -329,8 +370,7 @@ class Guard:
         return path[1:] if path.startswith("//") else path
 
     def check_file(self, word):
-        for directory in self.directories:
-            path = self.resolve(word, directory)
+        for path in dict.fromkeys(self.resolve(word, d) for d in self.directories):
             paths = [path]
             if glob.has_magic(path):
                 paths += glob.iglob(path)

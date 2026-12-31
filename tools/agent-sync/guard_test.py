@@ -44,7 +44,15 @@ BLOCKED = [
     "timeout 10 sudo ls",
     'bash -c "sudo ls"',
     "bash -lc 'cd x; sudo ls'",
+    "bash -cl 'sudo ls'",
+    "bash -ceuo pipefail 'sudo ls'",
+    "bash -c -l 'sudo ls'",
     "eval 'sudo ls'",
+    "{sudo,ls} x",
+    'x="$(case a in a) sudo ls ;; esac)"',
+    'x="$(case a in\n  (a) ls ;;\n  b) sudo ls ;;\nesac)"',
+    'x="$( (case a in a) ls ;; esac); sudo ls)"',
+    'x="$(case a in a) ls ;; esac)"; sudo ls',
     "ls \\\n  && sudo ls",
     "echo it # it's a comment\nsudo ls",
     "echo $((1 << 2))\nsudo ls",
@@ -65,6 +73,11 @@ BLOCKED = [
     "cd ~/.aws && cat credentials",
     "(cd /tmp) && cat .env",
     "rg . ~/.ssh",
+    "cat .env{,.local}",
+    "cat app/{x,.env.{local,production}}",
+    'cat "$HOME"/{.netrc,x}',
+    "git show HEAD:.env",
+    "scp host:~/.ssh/id_ed25519 .",
     "tar cf x.tar ~/.ssh/",
     "python3 -c 'print(open(\".env\").read())'",
     # Heredocs
@@ -74,6 +87,9 @@ BLOCKED = [
     "cat <<'X' | sh\nsudo ls\nX",
     "cat <<X\n$(sudo ls)\nX",
     "python3 - <<'X'\nopen('.env')\nX",
+    "bash -e -s <<'X'\nsudo ls\nX",
+    "bash <<< 'sudo ls'",
+    "python3 - <<< 'open(\".env\")'",
     # Text that cannot be checked
     "echo 'a\nsudo ls",
     "cat <<'X'\nsudo ls",
@@ -96,6 +112,13 @@ ALLOWED = [
     "bash ~/.agents/skills/commit/split-patch.sh 'msg' <<'X'\n+sudo ls\n+cat .env\nX",
     "python3 - <<'X'\nprint(\"it's fine\")\nX",
     "case x in a) ls ;; esac",
+    'x="$(case a in a) echo "sudo ls" ;; esac)"; ls',
+    "cat <<< 'sudo ls'",
+    "bash x.sh <<< 'sudo ls'",
+    "echo {a,b}.txt",
+    "curl -d '" + '{"a": 1, "b": [' + '{"c": 1, "d": 2}, ' * 40 + "]}' localhost",
+    "git show HEAD:main.go",
+    'jj desc -m "fix: .env is ignored"',
     "[[ $x =~ ^(a|b)$ ]] && ls 2>&1 | head",
 ]
 
@@ -145,6 +168,10 @@ class GuardTest(unittest.TestCase):
             for quote in ("'X'", "X"):
                 command = f"cat <<{quote}\n{text}\nX\nsudo ls"
                 self.assertEqual(self.decide("codex", CommandLine=command), "deny")
+
+    def test_many_directory_changes_are_quick(self):
+        command = "cd pkg && ls && cd .. && " * 20 + "sudo ls"
+        self.assertEqual(self.decide("codex", CommandLine=command), "deny")
 
     def run_hook(self, tool, call, **options):
         hook = generate.guard_hook(tool, "")["PreToolUse"][0]["hooks"][0]["command"]
