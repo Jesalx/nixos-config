@@ -292,7 +292,7 @@ alias agy="agy --settings $_nixconfig/dotfiles/generated/antigravity/settings.js
 # subcommands reject --profile.
 codex() {
   case ${1-} in
-    agents|app|app-server|completion|debug|doctor|exec-server|features|help|login|logout|migrate-rollouts|plugin|remote-control|update|--version|-V|--help|-h)
+    app|app-server|completion|debug|doctor|exec-server|features|help|login|logout|migrate-rollouts|plugin|remote-control|update|--version|-V|--help|-h)
       command codex "$@" ;;
     *) command codex --profile shared "$@" ;;
   esac
