@@ -77,5 +77,12 @@ Rules:
 - Do not speculate about reasons or motivations for changes — only include _why_ if the user provided that context. Stick to what is observable in the diff
 - There must be a blank line between the summary and the bullet points
 - Do not include the ``` fences in the applied message
-- After applying, output each final message so the user can see what was set
 - Never `cd` — run all `jj` commands from the current working directory. `jj` works from any subdirectory within a repo, so changing directories is unnecessary and unwanted
+
+Report:
+
+Reply with these parts and nothing else:
+
+1. Each commit in order: its change id, then its final message in a code block
+2. Problems, only if there were any: what stopped you, or what you did differently
+   from these steps and why
