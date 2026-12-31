@@ -16,6 +16,7 @@ dotfiles/claude/skills/*
 !dotfiles/claude/skills/dev-shell/
 !dotfiles/claude/skills/diagnose/
 !dotfiles/claude/skills/go-bench/
+!dotfiles/claude/skills/handoff/
 !dotfiles/claude/skills/pr/
 !dotfiles/claude/skills/quiz-me/
 !dotfiles/claude/skills/research/
