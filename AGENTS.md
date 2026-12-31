@@ -74,6 +74,8 @@ generates on NixOS and which is kept by hand on macOS.
 `dotfiles/repo-sync/repo-sync.sh` keeps the default branch of every repo in
 `~/Developer` current, every 15 minutes. `modules/home/cli/repo-sync.nix` schedules it
 on NixOS and `dotfiles/repo-sync/dev.jesal.repo-sync.plist` on macOS, so change both.
+`task repo-sync:pause` and `task repo-sync:resume` work on both: they create and remove
+`~/.config/repo-sync/paused`, which the script checks at the start of each run.
 This repo stays out of it because its dotfiles are live: an update would change the
 running setup.
 

@@ -6,6 +6,8 @@
 # A checkout moves to the new commit only if it has no local work: in jj an empty,
 # undescribed @ on the tip of trunk or untouched for 3 days, in git a clean default
 # branch. One left behind is logged with the reason.
+#
+# Does nothing while ~/.config/repo-sync/paused exists (`task repo-sync:pause`).
 
 # Nothing may prompt (nobody is there to answer) or hang on a dead link.
 export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=''
@@ -95,6 +97,11 @@ sync_repo() {
 
 root=${1:?usage: repo-sync.sh DIR}
 [ -d "$root" ] || { echo "no such directory: $root" >&2; exit 1; }
+
+if [ -e "$HOME/.config/repo-sync/paused" ]; then
+  echo "$(date '+%Y-%m-%d %H:%M:%S') paused"
+  exit 0
+fi
 
 checked=0 failed=0
 for dir in "$root"/*/ "$root"/*/*/; do
