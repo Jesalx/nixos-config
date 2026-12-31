@@ -226,6 +226,9 @@
     "gopls-lsp@claude-plugins-official": true,
     "cowork-plugin-management@synced": false
   },
+  "deniedMcpServers": [
+    { "serverName": "claude.ai Claude Fleets" }
+  ],
   "outputStyle": "Concise",
   "modelSettings": {
     "claude-sonnet-5-6": {
