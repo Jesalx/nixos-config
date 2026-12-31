@@ -71,6 +71,8 @@ tasks:
     desc: Lint shell scripts
     cmds:
       - git ls-files -z '*.sh' '*.fzf' | xargs -0 shellcheck --severity=warning
+      # shellcheck does not support zsh. One file per call, because zsh -n checks only the first.
+      - git ls-files -z '*.zsh' '*.zshrc' | xargs -0 -n1 zsh -n
   lint:python:
     desc: Check Python formatting and lint
     cmds:
