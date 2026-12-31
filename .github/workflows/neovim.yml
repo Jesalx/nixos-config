@@ -40,10 +40,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
       - name: Install Neovim
-        uses: rhysd/action-setup-vim@v1
-        with:
-          neovim: true
-          version: ${{ matrix.nvim-version }}
+        shell: bash
+        run: |
+          curl -fsSL "https://github.com/neovim/neovim/releases/download/${{ matrix.nvim-version }}/nvim-linux-x86_64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/nvim-linux-x86_64/bin" >> "$GITHUB_PATH"
       - name: Show Neovim version
         run: nvim --version
       - name: Run tests
