@@ -5,7 +5,7 @@ context: fork
 agent: lean
 background: false
 disable-model-invocation: true
-allowed-tools: Bash(jj diff *), Bash(set -o pipefail), Bash(betterleaks stdin *), Bash(jj split *), Bash(bash ~/.agents/skills/commit/split-patch.sh *), Bash(jj desc *), Bash(jj new *), Bash(jj log *)
+allowed-tools: Bash(jj diff *), Bash(set -o pipefail), Bash(betterleaks stdin *), Bash(jj split *), Bash(bash ~/.claude/skills/commit/split-patch.sh *), Bash(jj desc *), Bash(jj new *), Bash(jj log *)
 ---
 
 Commit the current changes with conventional commit messages, one commit per
@@ -26,7 +26,7 @@ Steps:
      current directory
    - Part of a file: pass a patch with only this group's changes, copied from the
      `jj diff --git` output and including any whole files in the group:
-     `bash ~/.agents/skills/commit/split-patch.sh '<message>' <<'EOF'
+     `bash ~/.claude/skills/commit/split-patch.sh '<message>' <<'EOF'
 <patch>
 EOF`
 5. Describe the last (or only) group by running: `jj desc --stdin <<'EOF'

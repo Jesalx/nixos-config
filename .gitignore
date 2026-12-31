@@ -25,6 +25,5 @@ dotfiles/claude/agents/*
 !dotfiles/claude/agents/web-researcher.md
 # Can still hold private skills on machines that have not moved them to dotfiles/claude.
 dotfiles/agents/
-# Written by tools/agent-sync/generate.py, and can include private agents.
+# Written by tools/agent-sync/generate.py, and can include private skills and agents.
 dotfiles/generated/
-dotfiles/claude/skills/*/agents/openai.yaml

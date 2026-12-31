@@ -23,9 +23,9 @@ in {
       ".config/opencode/AGENTS.md" = link "dotfiles/generated/AGENTS.md";
       ".gemini/AGENTS.md" = link "dotfiles/generated/AGENTS.md";
 
-      # Codex, opencode and Antigravity all read ~/.agents/skills.
-      ".agents/skills" = link "dotfiles/claude/skills";
       ".claude/skills" = link "dotfiles/claude/skills";
+      # Codex, opencode and Antigravity all read ~/.agents/skills.
+      ".agents/skills" = link "dotfiles/generated/skills";
 
       # Tool-neutral path for the rules that skills and the generated AGENTS.md name.
       ".agents/rules" = link "dotfiles/claude/rules";

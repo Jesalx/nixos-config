@@ -44,7 +44,7 @@ as `feat/pr-skill`.
 ## Description
 
 Fill in the repo's own template from `pullRequestTemplates`. If it has none, use
-`~/.agents/skills/pr/template.md`. Keep the headings and replace the comments with
+`~/.claude/skills/pr/template.md`. Keep the headings and replace the comments with
 content.
 
 - Take the reason for the change from the conversation, the commits or the user's

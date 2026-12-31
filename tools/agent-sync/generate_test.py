@@ -36,7 +36,7 @@ class GenerateTest(unittest.TestCase):
         self.add("claude/settings.json", json.dumps(settings))
 
     def build(self):
-        return generate.build(self.dotfiles, HOME, generate.load_skills(self.dotfiles))
+        return generate.build(self.dotfiles, HOME)
 
     def test_universal_rules_are_inlined_and_others_indexed(self):
         self.add("claude/rules/writing.md", "# Writing\n\nBe plain.\n")
@@ -176,19 +176,33 @@ class GenerateTest(unittest.TestCase):
         ]
         self.assertEqual(names, ["new.toml"])
 
-    def test_skill_policy_follows_the_skill_and_spares_other_files(self):
-        self.add(
-            "claude/skills/a/SKILL.md",
-            "---\nname: a\ndisable-model-invocation: true\n---\n",
+    def test_skills_are_copied_and_adapted(self):
+        source = (
+            "---\nname: a\ndisable-model-invocation: true\n---\n"
+            "Run ~/.claude/skills/a/run.sh\n"
         )
+        self.add("claude/skills/a/SKILL.md", source)
+        self.add("claude/skills/a/run.sh", "true\n")
+        (self.dotfiles / "claude/skills/a/run.sh").chmod(0o755)
         self.add("claude/skills/b/SKILL.md", "---\nname: b\n---\n")
-        self.add("claude/skills/b/agents/openai.yaml", generate.OPENAI_YAML)
-        self.add("claude/skills/c/SKILL.md", "---\nname: c\n---\n")
-        self.add("claude/skills/c/agents/openai.yaml", "interface: {}\n")
-        generate.write_skill_policies(generate.load_skills(self.dotfiles))
-        found = sorted(self.dotfiles.glob("claude/skills/*/agents/openai.yaml"))
-        self.assertEqual([path.parts[-3] for path in found], ["a", "c"])
-        self.assertEqual(found[1].read_text(), "interface: {}\n")
+        self.add("generated/skills/old/SKILL.md", "")
+        (self.dotfiles / "claude/skills/b/data").write_text("")
+        (self.dotfiles / "claude/skills/b/data").chmod(0o444)
+        for _ in range(2):
+            generate.write(self.build(), self.dotfiles)
+
+        copies = self.dotfiles / "generated/skills"
+        found = {str(p.relative_to(copies)) for p in copies.rglob("*") if p.is_file()}
+        self.assertEqual(
+            found,
+            {"a/SKILL.md", "a/run.sh", "a/agents/openai.yaml", "b/SKILL.md", "b/data"},
+        )
+        self.assertIn("~/.agents/skills/a/run.sh", (copies / "a/SKILL.md").read_text())
+        self.assertEqual((copies / "a/run.sh").stat().st_mode & 0o777, 0o755)
+        self.assertEqual(
+            (self.dotfiles / "claude/skills/a/SKILL.md").read_text(), source
+        )
+        self.assertFalse((self.dotfiles / "claude/skills/a/agents").exists())
 
 
 if __name__ == "__main__":

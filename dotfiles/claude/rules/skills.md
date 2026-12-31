@@ -7,9 +7,9 @@ paths:
 # Skills and Agents
 
 - Write skills so that any agent can run them. Point to bundled files through
-  `~/.agents/skills/` and shared rules through `~/.agents/rules/`. Omit
-  `$ARGUMENTS`: only Claude Code expands it, and it appends the arguments when
-  the placeholder is missing.
+  `~/.claude/skills/`, which the generator rewrites for other tools, and to shared
+  rules through `~/.agents/rules/`. Omit `$ARGUMENTS`: only Claude Code expands it,
+  and it appends the arguments when the placeholder is missing.
 - Keep a skill's `description` out of sessions that do not need it. The body loads
   only on use, but the description of every skill the model can invoke loads each
   session. Pick the first that fits:
@@ -26,8 +26,8 @@ paths:
 - State in the `description` when a skill must only run on request. Other agents
   may ignore `disable-model-invocation`.
 - Write user agents in Claude Code's format, in `~/.claude/agents/`. After changing
-  one, or a skill's frontmatter, run `task agents:generate` in the dotfiles repo to
-  translate it for Codex and Antigravity.
+  an agent or a skill, run `task agents:generate` in the dotfiles repo to update the
+  other tools.
 - Fork a skill (`context: fork`) when its task needs only its instructions and
   the files it reads. Keep it inline when it needs the conversation, or when it
   mostly runs in short sessions.

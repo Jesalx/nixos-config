@@ -7,7 +7,7 @@ hooks:
     - matcher: "Bash|Monitor"
       hooks:
         - type: command
-          command: "bash ~/.agents/skills/careful/check.sh"
+          command: "bash ~/.claude/skills/careful/check.sh"
           # Without this, a missing, broken or timed-out script lets the command run.
           onFailure: block
 ---

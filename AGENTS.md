@@ -93,13 +93,15 @@ plist changes `task macos:bootstrap`.
 `dotfiles/claude/` is the source for every tool. It mirrors `~/.claude`, and Claude Code
 reads it through links, so edits apply at once. `tools/agent-sync/generate.py` translates
 it for Codex, Antigravity and opencode into `dotfiles/generated/`, which git ignores
-because it holds absolute paths and can include private agents. Edit the sources, never
+because it holds absolute paths and can include private skills and agents. Edit the sources, never
 the output:
 
 - `CLAUDE.md` and `rules/`: the generated `AGENTS.md` inlines the universal rules and
   lists the others by glob, because Codex cannot scope a rule to files and Antigravity
   1.6.2 does not load one that is.
-- `skills/`: every tool reads these directly, through `~/.agents/skills`.
+- `skills/`: copied to `generated/skills`, which the other tools read through
+  `~/.agents/skills`. The copies of request-only skills get the `agents/openai.yaml`
+  that stops Codex from invoking them.
 - `agents/`: subagents. Opencode gets none.
 - `permissions.deny` and `permissions.ask` in `settings.json`. The shared `PreToolUse`
   hook, `tools/agent-sync/guard.py`, reads every deny from that file directly, because

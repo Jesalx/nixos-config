@@ -159,9 +159,8 @@ tasks:
           link "{{.DOTFILES}}/generated/AGENTS.md" "$HOME/$f"
         done
         link "{{.ROOT_DIR}}/tools/agent-sync/guard.py" "$HOME/.agents/guard.py"
-        for d in .agents/skills .claude/skills; do
-          link "{{.DOTFILES}}/claude/skills" "$HOME/$d"
-        done
+        link "{{.DOTFILES}}/claude/skills" "$HOME/.claude/skills"
+        link "{{.DOTFILES}}/generated/skills" "$HOME/.agents/skills"
         for d in .agents/rules .claude/rules; do
           link "{{.DOTFILES}}/claude/rules" "$HOME/$d"
         done
