@@ -275,10 +275,14 @@ done
 alias nixconfig="nvim $_nixconfig"
 alias vimconfig="nvim $_nixconfig/dotfiles/nvim"
 alias dt="ssh jesal@deepthought"
-alias ls="eza"
-alias l="eza -al"
-alias ll="eza -al"
-alias cat="bat --paging=never"
+# Require a terminal, so that coding agents get the real commands. Without one, eza
+# reads file names from stdin when given no path: it hangs or lists nothing.
+if [[ -t 0 ]]; then
+  alias ls="eza"
+  alias l="eza -al"
+  alias ll="eza -al"
+  alias cat="bat --paging=never"
+fi
 alias gg="jj"
 alias g="jj"
 alias j="jj"
