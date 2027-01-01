@@ -13,9 +13,12 @@ Always run both skills in full, however small the change.
 2. Run the project's checks. If simplifying broke one, fix that before going on.
 3. Run the `code-review` skill on the result and wait for its findings. Pass an effort
    level only if the user gave one.
-4. Open the code behind each finding and drop the ones that do not hold up.
-5. Report what was simplified, the check results and the numbered findings, each with
-   `file:line` and a recommendation. Ask which to fix, then stop.
+4. Read the tests for risky new logic, such as branching, parsing, security, data writes
+   or a bug fix, and check that one would fail if it broke. Add each missing test to the
+   findings.
+5. Open the code behind each finding and drop the ones that do not hold up.
+6. Report what was simplified, the check results and the numbered findings, each with
+   `file:line`, what goes wrong and a recommendation. Ask which to fix, then stop.
 
 After the user answers, make those fixes and rerun the checks. Do not start another
 review.
