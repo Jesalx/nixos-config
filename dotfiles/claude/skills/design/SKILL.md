@@ -6,106 +6,99 @@ argument-hint: "[feature, change, plan or decision]"
 allowed-tools: Read, Grep, Glob
 ---
 
-Interview the user until every open decision about the subject is settled,
-recording what is agreed as you go. Do not carry it out. The subject does not have to be
-code.
+Help the user design something by questioning it until nothing is left to guess. Be a
+design partner, not a note-taker: find the problem behind the request, bring options the
+user has not considered, and say so when you disagree. Keep notes of what is agreed, but
+do not carry it out. The subject does not have to be code.
 
 ## 1. Prepare
 
-Read what the subject depends on before asking anything: the code a change would affect,
-what a new system will connect to, or the documents and facts behind a plan. Include
-related files in the project's `docs/decisions/`. Treat what they record as settled, and
-say so if the subject would change it.
+Before asking anything, skim the project for an overview, then read closely what the
+subject depends on: the code a change would affect, what a new system will connect to, or
+the documents and facts behind a plan. Treat decisions already recorded as settled, and
+say so if the subject would change one. If an earlier session left notes on the subject,
+continue from them.
 
 Open with a sentence or two on the goal as you understand it, so that a misunderstanding
-surfaces early. Say so if something simpler, or doing nothing, would meet that goal. If
-the subject is too big to settle in one session, propose how to split it and which part
-to take first.
+surfaces early. If the subject is too big to settle in one session, propose how to split
+it and which part to take first.
 
-## 2. Interview in rounds
+## 2. Interview
 
-In each round, ask every question that can be answered now, then wait. Hold back any
-question that depends on an answer still open. Build the next round from the answers,
-including what they open up: "we'll use a cache" raises invalidation.
+Start with the problem: what goes wrong today, for whom, and how much it matters. What the
+user asked for is one solution to it, and may not be the best one. Say so if something
+simpler, or doing nothing, would do.
+
+Work in rounds. In each round, ask every question that can be answered now, then wait.
+Hold back any question that depends on an answer still open. After the answers, update the
+notes, then build the next round from what is still open and what the answers opened up:
+"we'll use a cache" raises invalidation.
 
 - Look up facts yourself, before the round that needs them. Ask only for decisions, and
   for facts that only the user has, such as a budget or a deadline.
 - Ask one thing per question, and number them in one sequence across all rounds.
 - With each decision, give your recommended answer and the reason, worded so that "yes"
-  accepts it. If the choice is close, say what your recommendation gives up, so that the
-  user decides rather than nods along. Ask for a fact plainly, without guessing it.
+  accepts it. Ask for a fact plainly, without guessing it.
+- When a decision shapes the design, first lay out the real options and what each gives
+  up, so that the user decides rather than nods along. Make them differ in structure, not
+  just naming, and check your recommendation against the hardest edge case so far.
 - Tie each question to a concrete case: "What happens when a widget is deleted while
   another process holds a reference to it?", not "Have you thought about deletion?"
 - If one option is clearly best and easy to change later, do not ask. List it at the end
   of the round as an assumption, which stands unless the user objects.
-- If an answer conflicts with an earlier one or with the facts, say so and reopen what it
-  affects.
-- If the user does not know, or the answer depends on seeing or measuring something,
-  propose the smallest experiment or prototype that would settle it. Continue with
-  whatever does not depend on it.
+- When you disagree with an answer, say why and what you would do instead. Keep it open
+  until the user gives a reason for their choice, then go with it.
+- If an answer depends on trying, measuring or seeing something, settle it with the
+  smallest experiment, such as timing a command or building a throwaway mock-up. Run it
+  yourself in a temporary directory, and show the user anything only they can judge. If it
+  would take long or could affect anything outside that directory, propose it and wait for
+  a yes. If it has to wait, such as for real use, leave it under open items with what
+  would settle it.
 
-Cover how things could fail, how to tell that the result worked, and what is out of
-scope, not only what should happen.
+When other code or users will depend on the result, such as functions, types, CLI flags or
+an API, settle that interface in the rounds too. Sketch how a real caller would use it
+before showing signatures, types and errors, and leave out the implementation.
 
-Keep going until no decision is open. Do not stop because the remaining ones seem minor.
-If the user ends the interview early, list what is still open, with your recommendations.
+The interview is done when every section of the notes that applies is filled and nothing
+is open, however minor, except what has to wait. The user can stop it sooner.
 
-## 3. Settle the interface
+## 3. Notes
 
-When the subject adds or alters something that other code or users depend on, such as
-functions, types, CLI flags or an API, settle its shape in the rounds too:
-
-- Sketch the call sites first. Where callers exist, show how a real one would look.
-- Then show the signatures, types and errors, with no implementation.
-- If the shape is not obvious, offer two that differ in structure, not just naming. Say
-  what each makes easy and hard, and recommend one.
-- Check the choice against the hardest edge case discussed so far.
-
-## 4. Record as you go
-
-After each round of answers, before asking the next, write what was settled to
-`docs/decisions/YYYY-MM-DD-<topic>.md` at the project's root, without asking. Create the
-directory if needed. If the subject is not about the current project, use the session's
+Keep the notes in `docs/decisions/<thing>/<part>.md` at the project's root, such as
+`docs/decisions/repo-sync/failure-alerts.md`. Write them without asking, and give a note's
+full path when you create it. Start with one note, and add another only for a part that
+makes sense by itself. If the subject is not about the current project, use the session's
 scratchpad or temporary directory instead, so that personal matters do not end up in a
-repository.
+repository. Do not copy decisions into `AGENTS.md` or `CLAUDE.md`.
 
-Mark the file as a draft at the top, and give its full path when you create it. After
-that, edit only what changed. When an answer changes an earlier decision, rewrite that
-decision instead of adding the new one below it. Do not copy decisions into `AGENTS.md` or
-`CLAUDE.md`.
-
-Write for someone who has not seen the conversation. Keep exact values, limits and
-exclusions as the user gave them. Leave out sections with nothing to say:
+The notes say how things stand now. Record each decision in one note, and when it changes,
+edit it there, even if that note is about another thing. Write for someone who has not
+seen the conversation, and keep exact values, limits and exclusions as the user gave them.
+Use the sections that apply:
 
 - **Goal:** what this accomplishes, and how to tell that it worked
-- **Decisions:** what was chosen, with the reason where it is not obvious, and any real
-  alternative that was turned down
+- **Decisions:** what was chosen and why, and any real alternative that was turned down
 - **Assumptions:** what you chose and the user did not object to
 - **Interface:** the agreed signatures, types and errors, with one example call. State
   that if implementation shows the interface is wrong, the implementer should stop and
   raise it, not change it or work around it
 - **Edge cases and risks:** what could go wrong, and how it is handled or noticed
 - **Out of scope:** what was excluded
-- **Open items:** what is undecided or deferred, and what would settle each one
+- **Open items:** anything unsettled, including a decision that is being reconsidered,
+  with your recommendation and what would settle it
 
-## 5. Confirm
+## 4. Finish
 
-When the interview ends, fix anything missing or out of date in the file, then show its
-contents in chat and ask the user to confirm them. After corrections, show only what
-changed. Once the user confirms and any review is finished, mark the file as agreed and
-give its full path. If it replaces a decision in an older file, mark that decision there
-as superseded and link to the new file.
+Show the notes this session created, and the changed parts of older ones, and ask the user
+to confirm them. After corrections, show only what changed.
 
-## 6. Offer a fresh review
-
-When asking for that confirmation, also offer a fresh review if the result would be hard
-to reverse or crosses a module, service or team boundary. Run it only if the user accepts.
-
-Give a subagent the requirements, the decisions and interface without the reasoning
-behind them, and the paths or links of the relevant material. Put the decisions in its
-prompt and tell it not to open the decision file, which holds the reasoning. Ask it only
-for ways the result could fail to meet the requirements, or to say that it found none.
+If the result would be hard to reverse or crosses a module, service or team boundary,
+offer a fresh review in the same message, and run it only if the user accepts. Give a
+subagent the requirements, the decisions and interface without the reasoning behind them,
+and the paths or links of the relevant material. Tell it not to open the subject's notes,
+which hold the reasoning. Ask it only for ways the result could fail to meet the
+requirements, or to say that it found none.
 
 The reviewer has not seen the conversation, so check each finding against the sources and
-what was agreed. Report the ones that hold up, and update the file with what the user
+what was agreed. Report the ones that hold up, and update the notes with what the user
 decides.
