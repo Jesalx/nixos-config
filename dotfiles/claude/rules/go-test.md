@@ -72,12 +72,22 @@ paths:
   (e.g. `filepath.Join("testdata", t.Name()+".golden")`).
 - Commit golden files to version control. Diffs in review are the point.
 
+## Property Tests
+
+- Use `pgregory.net/rapid` for property tests: `rapid.Check` with `Draw`, and
+  `t.Repeat` to compare a stateful type with a simple model. Adding it as a test
+  dependency is approved.
+- Turn each failure it finds into an ordinary test case instead of committing
+  `testdata/rapid`. Those files can stop working when the test changes.
+- Do not use `testing/quick`. It is frozen and does not shrink failures.
+
 ## Other Test Kinds
 
 - Use `testing/synctest` for time-dependent code. `synctest.Test` gives every
   goroutine in the bubble a virtual clock, so timeouts, tickers, and
   scheduling can be tested deterministically without real sleeps.
-- Write `FuzzXxx` targets for parsers and anything accepting untrusted input.
+- Write `FuzzXxx` targets for parsers and anything accepting untrusted input. Run
+  each new or changed target briefly with `-fuzz` and `-fuzztime=30s`.
 - Add `ExampleXxx` functions for exported API where a short usage snippet
   clarifies intent. End them with an `// Output:` comment, or they compile but
   never run.
