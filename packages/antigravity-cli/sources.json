@@ -1,10 +1,10 @@
 {
-  "version": "1.6.7",
+  "version": "1.6.8",
   "platforms": {
     "x86_64-linux": {
       "glibc": {
-        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.7-6098544143237120/linux-x64/cli_linux_x64.tar.gz",
-        "hash": "sha512-LeIVUNjuv5iyHnxbu0MNrezj3GahrgIcqz/uqy/kK3b8Vyn0RvTXFY9kUiUDS3hGXcvbzaS3yrIFAHRN5Y+6aw=="
+        "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.8-6591656015822848/linux-x64/cli_linux_x64.tar.gz",
+        "hash": "sha512-sNRTTi3ZBGz5VGPdgyLyyeqlKsF+XK+imZwZDHIq08YX02n6xAJe6OliyEjqXJzwgdi+QeuFelnm54q+Y0E+Pw=="
       }
     }
   }
