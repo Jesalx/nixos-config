@@ -44,7 +44,8 @@ Material that does not goes to an appendix or out.
   enough to need them.
 - Prefer prose. Use a list only for items that are truly parallel or ordered,
   and a table only for data with real rows and columns.
-- Cite the source of every factual claim: `file:line`, a link or a reference.
+- Cite a source for claims the reader may doubt or need to check: `file:line`, a
+  link or a reference.
 - State limitations where they apply, not in a disclaimer at the end.
 
 ## 4. Revise
