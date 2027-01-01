@@ -220,7 +220,7 @@
       "$defaults",
       "**Trusted repos**: every repository under ~/Developer, and nixos-config, with their configured remotes.",
       "**Version control**: Jujutsu (`jj`). Judge `jj git push` like `git push --force-with-lease`. Local `jj` history commands can be undone, except `jj op abandon` and `jj util gc`.",
-      "**Remote infrastructure**: AWS, Kubernetes, Argo CD, Grafana and cloud resources managed by Terraform. Treat a target as production unless its name, the command or the user says otherwise. A `kubectl` or `helm` command without an explicit context counts as production."
+      "**Remote infrastructure**: AWS, Kubernetes, Argo CD, Grafana and cloud resources managed by Terraform. Treat a target as production unless its name, the command or the user says otherwise. Always treat a `kubectl` or `helm` command without an explicit context as production."
     ],
     "soft_deny": [
       "$defaults",
