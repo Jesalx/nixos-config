@@ -11,7 +11,9 @@ Find vulnerabilities that a real attacker could use, and report them. Do not fix
 
 Change nothing in the repository or on any remote, and do not query live systems. Run
 commands only to search, to read files and history, and to run harmless checks in a
-temporary directory.
+temporary directory. Before you run any of the project's code, read everything that will
+run. Do not run it if it installs anything, or touches credentials, the internet or files
+outside that directory.
 
 ## 1. Scope
 
