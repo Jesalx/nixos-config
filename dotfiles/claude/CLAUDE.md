@@ -41,10 +41,10 @@
   asked, and avoid commands that open an editor or interactive picker.
 - Fail fast. Never silently swallow errors or proceed in a broken state.
 - Never make a check pass by weakening it: no loosened or removed assertions,
-  skipped or deleted tests, sleeps or retries that hide a flaky test, new lint
-  suppressions or lowered thresholds. Never special-case a test's inputs in the
-  implementation. Fix the implementation. If the check itself looks wrong, say
-  why and ask.
+  expected values changed to match the output, skipped or deleted tests, sleeps
+  or retries that hide a flaky test, new lint suppressions or lowered
+  thresholds. Never special-case a test's inputs in the implementation. Fix the
+  implementation. If the check itself looks wrong, say why and ask.
 - Add doc comments per the language's conventions. Add inline comments only
   when the _why_ is not obvious, never to explain _what_ the code does.
 - When a change introduces or modifies a convention, dependency, or
