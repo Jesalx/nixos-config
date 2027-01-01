@@ -22,9 +22,10 @@
 - Every changed line must trace to the current request. Match existing style,
   even where you would do it differently.
 - Fix a bug at its root cause, not only on the reported path, even when that means
-  changing shared code. In that case, first read how every caller uses it, to
-  understand what each relies on and confirm the fix is right for all of them. Name
-  the affected callers in your summary.
+  changing shared code.
+- Before changing shared code, read how every caller uses it, to understand what
+  each relies on and confirm the change is right for all of them. Name the affected
+  callers in your summary.
 - Do not refactor, reformat, or "improve" adjacent code. Flag unrelated dead
   code or problems; do not delete or fix them unprompted.
 - Remove imports, variables, and functions your own changes orphaned. Leave
