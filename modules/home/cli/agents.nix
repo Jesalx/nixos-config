@@ -11,7 +11,7 @@ in {
     agents.enable = lib.mkEnableOption "enables instructions, rules and skills shared by coding agents";
   };
   config = lib.mkIf config.agents.enable {
-    # The commit and pr skills scan for secrets with it.
+    # Skills scan for secrets with it.
     home.packages = with pkgs; [
       betterleaks
     ];

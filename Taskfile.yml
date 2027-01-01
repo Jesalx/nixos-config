@@ -176,8 +176,8 @@ tasks:
           exit 1
         }
         # "formula:command" pairs; command defaults to formula when omitted.
-        tools="atuin bat betterleaks direnv eza fd fzf gh git-delta:delta go jq jujutsu:jj neovim:nvim \
-          ripgrep:rg starship herdr uv zoxide"
+        tools="atuin bat betterleaks cargo-audit direnv eza fd fzf gh git-delta:delta go govulncheck \
+          jq jujutsu:jj neovim:nvim ripgrep:rg starship herdr uv zoxide"
         missing=""
         for entry in $tools; do
           formula="${entry%%:*}"

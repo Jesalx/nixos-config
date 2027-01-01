@@ -11,6 +11,7 @@
     home.packages = with pkgs; [
       rustc
       cargo
+      cargo-audit
       rust-analyzer
       rustfmt
       clippy

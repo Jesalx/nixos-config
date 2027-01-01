@@ -16,6 +16,7 @@ in {
       gopls
       gofumpt
       golangci-lint
+      govulncheck
     ];
 
     home.file.".golangci.yml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/golangci-lint/config.yml";

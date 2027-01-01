@@ -119,6 +119,8 @@ Other notes:
   `security-reviewer`.
 - The `commit` and `pr` skills scan for secrets with `betterleaks` and stop if it is
   missing. They need 2.x for `--git-diff`.
+- To add a language to the `security-audit` skill, add a file to its `scanners/` directory,
+  and the scanner to the Nix modules and `task macos:bootstrap`.
 - In `dotfiles/claude/settings.json`:
   - Keep `"$defaults"` in every `autoMode` list, or the built-in rules are lost.
   - Reserve `permissions.ask` for rare, hard-to-undo actions.
