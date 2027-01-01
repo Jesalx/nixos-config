@@ -5,19 +5,11 @@ paths:
 
 # Go Testing Preferences
 
-## Tests Are the Specification
-
-- **Existing test expectations are authoritative.** Never modify assertions
-  without explicit user confirmation that the behavioral contract has changed.
-  When a test fails, fix the implementation without asking. If the assertion
-  itself looks wrong, present the details (which test, expected vs actual, and
-  why) and let the user decide. Structural refactors (e.g. converting to
-  table-driven) are always fine.
-
 ## Style
 
 - Use table-driven tests as the default pattern: named struct cases and
-  `t.Run` subtests.
+  `t.Run` subtests. Restructuring existing tests, such as into this pattern, is fine
+  if their assertions stay the same.
 - Match errors with `errors.Is`/`errors.AsType`, not substring checks against
   `err.Error()`. Error strings are not a contract.
 - Use `t.Parallel()` in tests and subtests where safe.
