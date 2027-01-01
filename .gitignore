@@ -18,6 +18,7 @@ dotfiles/claude/skills/*
 !dotfiles/claude/skills/handoff/
 !dotfiles/claude/skills/improve/
 !dotfiles/claude/skills/pr/
+!dotfiles/claude/skills/preflight/
 !dotfiles/claude/skills/quiz-me/
 !dotfiles/claude/skills/research/
 !dotfiles/claude/skills/write/

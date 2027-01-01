@@ -1,0 +1,21 @@
+---
+name: preflight
+description: Simplify the current changes, review them for bugs, then fix what the user picks. Only invoke when the user explicitly runs /preflight.
+disable-model-invocation: true
+argument-hint: "[low|medium|high|xhigh|max]"
+---
+
+Clean up and review the current changes.
+
+Always run both skills in full, however small the change.
+
+1. Run the `simplify` skill.
+2. Run the project's checks. If simplifying broke one, fix that before going on.
+3. Run the `code-review` skill on the result and wait for its findings. Pass an effort
+   level only if the user gave one.
+4. Open the code behind each finding and drop the ones that do not hold up.
+5. Report what was simplified, the check results and the numbered findings, each with
+   `file:line` and a recommendation. Ask which to fix, then stop.
+
+After the user answers, make those fixes and rerun the checks. Do not start another
+review.
