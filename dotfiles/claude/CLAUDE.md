@@ -77,6 +77,6 @@
 ## Verifying Claims
 
 - For factual claims about code behavior, storage, or data structures, verify
-  against the source and cite `file:line`. If you cannot cite it, say
-  "unverified" instead of asserting.
+  against the source or by running it, and cite `file:line` or the command that
+  shows it. If you cannot cite either, say "unverified" instead of asserting.
 - Do not rationalize existing code. If something looks wrong, flag it.
