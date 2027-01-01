@@ -5,6 +5,7 @@ context: fork
 agent: lean
 background: false
 disable-model-invocation: true
+argument-hint: "[why, or other instructions]"
 allowed-tools: Bash(jj diff *), Bash(set -o pipefail), Bash(betterleaks stdin *), Bash(jj split *), Bash(bash ~/.claude/skills/commit/split-patch.sh *), Bash(jj desc *), Bash(jj new *), Bash(jj log *)
 ---
 
