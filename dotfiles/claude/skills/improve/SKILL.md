@@ -43,8 +43,7 @@ Reopen the source behind each candidate and try to prove it wrong. Keep it only 
 
 - A problem has a concrete case: this input or situation leads to this bad result.
   Search the whole project, including config and tests, before calling code unused.
-- A feature or design idea rests on something specific to this project. Drop ideas that
-  would suit any project of its kind.
+- A feature or design idea rests on something specific to this project.
 - The gain is worth the change and the upkeep. Prefer fixes that remove something.
 
 Drop matters of taste, unless the user asked about style or design.
