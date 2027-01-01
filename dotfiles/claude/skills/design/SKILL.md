@@ -1,38 +1,56 @@
 ---
 name: design
-description: Interactive design session that explores a feature or change through conversation, settles the open decisions and the interface, then summarizes what was agreed. Only invoke when the user explicitly runs /design.
+description: Interview the user about a feature, change, plan or decision until nothing about it is left to guess, then summarize what was agreed. Only invoke when the user explicitly runs /design.
 disable-model-invocation: true
-user-invocable: true
-argument-hint: [description of feature/change]
+argument-hint: "[feature, change, plan or decision]"
 allowed-tools: Read, Grep, Glob
 ---
 
-Work out a feature or change with the user in conversation, then summarize what was
-agreed. Do not implement it.
+Interview the user until every open decision about the subject is settled, then
+summarize what was agreed. Do not carry it out. The subject does not have to be code.
 
-## 1. Explore
+## 1. Prepare
 
-Read the code the change would affect before asking anything. For a new system, read
-what it will connect to. Open with a sentence or two on what you think the user wants,
-so that a misunderstanding surfaces early.
+Read what the subject depends on before asking anything: the code a change would affect,
+what a new system will connect to, or the documents and facts behind a plan.
 
-Ask a few questions at a time, starting with those that could change the whole approach.
-Number them, and give your recommended answer and the reason with each, worded so that
-"yes" accepts it.
+Open with a sentence or two on the goal as you understand it, so that a misunderstanding
+surfaces early. Say so if something simpler, or doing nothing, would meet that goal. If
+the subject is too big to settle in one session, propose how to split it and which part
+to take first.
 
-- Ask only what the code and docs cannot answer and what would change the design.
-- Tie each question to the proposal or the code, with a concrete case: "What happens
-  when a widget is deleted while another process holds a reference to it?", not "Have
-  you thought about deletion?"
-- Say so if the change does too much, or if something simpler would meet the goal.
+## 2. Interview in rounds
 
-Confirm each decision briefly as it is made, and follow up on what it opens: "we'll use
-a cache" raises invalidation.
+In each round, ask every question that can be answered now, then wait. Hold back any
+question that depends on an answer still open. Build the next round from the answers,
+including what they open up: "we'll use a cache" raises invalidation.
 
-## 2. Settle the interface
+- Look up facts yourself, before the round that needs them. Ask only for decisions, and
+  for facts that only the user has, such as a budget or a deadline.
+- Ask one thing per question, and number them in one sequence across all rounds.
+- With each decision, give your recommended answer and the reason, worded so that "yes"
+  accepts it. If the choice is close, say what your recommendation gives up, so that the
+  user decides rather than nods along. Ask for a fact plainly, without guessing it.
+- Tie each question to a concrete case: "What happens when a widget is deleted while
+  another process holds a reference to it?", not "Have you thought about deletion?"
+- If one option is clearly best and easy to change later, do not ask. List it at the end
+  of the round as an assumption, which stands unless the user objects.
+- If an answer conflicts with an earlier one or with the facts, say so and reopen what it
+  affects.
+- If the user does not know, or the answer depends on seeing or measuring something,
+  propose the smallest experiment or prototype that would settle it. Continue with
+  whatever does not depend on it.
 
-Do this when the change adds or alters something that other code or users depend on,
-such as functions, types, CLI flags or an API:
+Cover how things could fail, how to tell that the result worked, and what is out of
+scope, not only what should happen.
+
+Keep going until no decision is open. Do not stop because the remaining ones seem minor.
+If the user ends the interview early, list what is still open, with your recommendations.
+
+## 3. Settle the interface
+
+When the subject adds or alters something that other code or users depend on, such as
+functions, types, CLI flags or an API, settle its shape in the rounds too:
 
 - Sketch the call sites first. Where callers exist, show how a real one would look.
 - Then show the signatures, types and errors, with no implementation.
@@ -40,30 +58,33 @@ such as functions, types, CLI flags or an API:
   what each makes easy and hard, and recommend one.
 - Check the choice against the hardest edge case discussed so far.
 
-## 3. Summarize
+## 4. Summarize
 
-When only minor questions remain, name them and ask whether to settle them now or leave
-them for implementation. Once the user is satisfied, write a summary that someone who
-has not seen the conversation could build from. Leave out sections with nothing to say:
+Write a summary that someone who has not seen the conversation could act on. Keep exact
+values, limits and exclusions as the user gave them. Leave out sections with nothing to
+say:
 
-- **Goal:** what this accomplishes, in a sentence or two
+- **Goal:** what this accomplishes, and how to tell that it worked
 - **Decisions:** what was chosen, with the reason where it is not obvious
+- **Assumptions:** what you chose and the user did not object to
 - **Interface:** the agreed signatures, types and errors, with one example call. State
   that if implementation shows the interface is wrong, the implementer should stop and
   raise it, not change it or work around it
-- **Edge cases and errors:** each case discussed and how it is handled
-- **Out of scope:** what was deferred or excluded
-- **Open items:** questions left for later
+- **Edge cases and risks:** what could go wrong, and how it is handled or noticed
+- **Out of scope:** what was excluded
+- **Open items:** what was deferred, and what would settle each one
 
-## 4. Offer a fresh review
+Ask the user to confirm the summary. Nothing is agreed until they do.
 
-End the summary by offering one if the design would be hard to reverse or crosses a
-module or service boundary. Run it only if the user accepts.
+## 5. Offer a fresh review
+
+When asking for that confirmation, also offer a fresh review if the result would be hard
+to reverse or crosses a module, service or team boundary. Run it only if the user accepts.
 
 Give a subagent the requirements, the decisions and interface without the reasoning
-behind them, and the paths of the relevant code. Ask it only for ways the design could
-fail to meet the requirements, or to say that it found none.
+behind them, and the paths or links of the relevant material. Ask it only for ways the
+result could fail to meet the requirements, or to say that it found none.
 
-The reviewer has not seen the conversation, so check each finding against the code and
+The reviewer has not seen the conversation, so check each finding against the sources and
 what was agreed. Report the ones that hold up, and update the summary with what the user
 decides.
