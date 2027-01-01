@@ -12,7 +12,8 @@ confirmation.
 1. Run `jj git fetch`, then `jj st`. If the working copy has changes, stop and ask
    the user to commit them first.
 2. Read the commits with `jj log -r 'trunk()..@-'` and the whole change with
-   `jj diff --git -r 'trunk()..@-'`. Stop if there are no commits.
+   `jj diff --git --from 'fork_point(trunk() | @-)' --to @-`. Stop if there are no
+   commits.
 3. Scan each commit, since a secret removed by a later one is still pushed:
    `set -o pipefail; jj log -p --git --no-graph -r 'trunk()..@-' | betterleaks stdin --git-diff --redact --no-banner`.
    Stop if it exits non-zero, or if your review finds a secret, credential or key.
