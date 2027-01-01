@@ -16,6 +16,9 @@ paths:
   define "done" as its user or caller would see it, because unit tests can all
   pass while the feature is broken. Run them first and confirm they fail because
   the behavior is missing.
+- Before writing the acceptance tests, list their cases and expected results in a
+  short message, then continue without waiting. Stop to ask only if an expected
+  result is a guess.
 - For a bug fix, the test that reproduces the bug is the acceptance test.
 - Before refactoring thinly tested code, add tests that capture its current
   behavior.
