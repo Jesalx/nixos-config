@@ -1,18 +1,21 @@
 ---
 name: design
-description: Interview the user about a feature, change, plan or decision until nothing about it is left to guess, then summarize what was agreed. Only invoke when the user explicitly runs /design.
+description: Interview the user about a feature, change, plan or decision until nothing about it is left to guess, recording what is agreed in the project's `docs/decisions/`. Only invoke when the user explicitly runs /design.
 disable-model-invocation: true
 argument-hint: "[feature, change, plan or decision]"
 allowed-tools: Read, Grep, Glob
 ---
 
-Interview the user until every open decision about the subject is settled, then
-summarize what was agreed. Do not carry it out. The subject does not have to be code.
+Interview the user until every open decision about the subject is settled,
+recording what is agreed as you go. Do not carry it out. The subject does not have to be
+code.
 
 ## 1. Prepare
 
 Read what the subject depends on before asking anything: the code a change would affect,
-what a new system will connect to, or the documents and facts behind a plan.
+what a new system will connect to, or the documents and facts behind a plan. Include
+related files in the project's `docs/decisions/`. Treat what they record as settled, and
+say so if the subject would change it.
 
 Open with a sentence or two on the goal as you understand it, so that a misunderstanding
 surfaces early. Say so if something simpler, or doing nothing, would meet that goal. If
@@ -58,33 +61,51 @@ functions, types, CLI flags or an API, settle its shape in the rounds too:
   what each makes easy and hard, and recommend one.
 - Check the choice against the hardest edge case discussed so far.
 
-## 4. Summarize
+## 4. Record as you go
 
-Write a summary that someone who has not seen the conversation could act on. Keep exact
-values, limits and exclusions as the user gave them. Leave out sections with nothing to
-say:
+After each round of answers, before asking the next, write what was settled to
+`docs/decisions/YYYY-MM-DD-<topic>.md` at the project's root, without asking. Create the
+directory if needed. If the subject is not about the current project, use the session's
+scratchpad or temporary directory instead, so that personal matters do not end up in a
+repository.
+
+Mark the file as a draft at the top, and give its full path when you create it. After
+that, edit only what changed. When an answer changes an earlier decision, rewrite that
+decision instead of adding the new one below it. Do not copy decisions into `AGENTS.md` or
+`CLAUDE.md`.
+
+Write for someone who has not seen the conversation. Keep exact values, limits and
+exclusions as the user gave them. Leave out sections with nothing to say:
 
 - **Goal:** what this accomplishes, and how to tell that it worked
-- **Decisions:** what was chosen, with the reason where it is not obvious
+- **Decisions:** what was chosen, with the reason where it is not obvious, and any real
+  alternative that was turned down
 - **Assumptions:** what you chose and the user did not object to
 - **Interface:** the agreed signatures, types and errors, with one example call. State
   that if implementation shows the interface is wrong, the implementer should stop and
   raise it, not change it or work around it
 - **Edge cases and risks:** what could go wrong, and how it is handled or noticed
 - **Out of scope:** what was excluded
-- **Open items:** what was deferred, and what would settle each one
+- **Open items:** what is undecided or deferred, and what would settle each one
 
-Ask the user to confirm the summary. Nothing is agreed until they do.
+## 5. Confirm
 
-## 5. Offer a fresh review
+When the interview ends, fix anything missing or out of date in the file, then show its
+contents in chat and ask the user to confirm them. After corrections, show only what
+changed. Once the user confirms and any review is finished, mark the file as agreed and
+give its full path. If it replaces a decision in an older file, mark that decision there
+as superseded and link to the new file.
+
+## 6. Offer a fresh review
 
 When asking for that confirmation, also offer a fresh review if the result would be hard
 to reverse or crosses a module, service or team boundary. Run it only if the user accepts.
 
 Give a subagent the requirements, the decisions and interface without the reasoning
-behind them, and the paths or links of the relevant material. Ask it only for ways the
-result could fail to meet the requirements, or to say that it found none.
+behind them, and the paths or links of the relevant material. Put the decisions in its
+prompt and tell it not to open the decision file, which holds the reasoning. Ask it only
+for ways the result could fail to meet the requirements, or to say that it found none.
 
 The reviewer has not seen the conversation, so check each finding against the sources and
-what was agreed. Report the ones that hold up, and update the summary with what the user
+what was agreed. Report the ones that hold up, and update the file with what the user
 decides.
