@@ -115,7 +115,8 @@ Other notes:
   accident. To publish one, add it to the list in `.gitignore`.
 - In Codex, approve the guard hook once with `/hooks`. Until then Codex skips it, and
   nothing blocks reads of `~/.ssh`, which the sandbox allows so that `jj` can sign.
-- Forked skills run in the `lean` subagent.
+- Forked skills run in the `lean` subagent, except `security-audit`, which runs in
+  `security-reviewer`.
 - The `commit` and `pr` skills scan for secrets with `betterleaks` and stop if it is
   missing. They need 2.x for `--git-diff`.
 - In `dotfiles/claude/settings.json`:

@@ -21,10 +21,12 @@ dotfiles/claude/skills/*
 !dotfiles/claude/skills/preflight/
 !dotfiles/claude/skills/quiz-me/
 !dotfiles/claude/skills/research/
+!dotfiles/claude/skills/security-audit/
 !dotfiles/claude/skills/write/
 dotfiles/claude/agents/*
 !dotfiles/claude/agents/code-researcher.md
 !dotfiles/claude/agents/lean.md
+!dotfiles/claude/agents/security-reviewer.md
 !dotfiles/claude/agents/web-researcher.md
 # Can still hold private skills on machines that have not moved them to dotfiles/claude.
 dotfiles/agents/

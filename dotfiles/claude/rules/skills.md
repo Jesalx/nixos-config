@@ -37,7 +37,8 @@ paths:
   the files it reads. Keep it inline when it needs the conversation, or when it
   mostly runs in short sessions.
 - Point a forked skill at the `lean` agent (`agent: lean`). It loads no global
-  instructions, so repeat any rule the skill needs in the skill itself.
+  instructions, so repeat any rule the skill needs in the skill itself. Give the skill
+  its own agent only if it needs a stronger model or the project's instructions.
 - Only Claude Code reads `context` and `agent`. For other tools, the generator names
   each forked skill in the `description` of its agent, which tells the main agent to
   delegate. Keep delegation instructions out of the skill.
@@ -45,6 +46,7 @@ paths:
   that suffix and picks one by `description`.
 - Name models and tools only in an agent's frontmatter, which the generator
   translates. Their values differ between tools.
-- Set `background: false` when the skill changes the working copy.
+- Set `background: false` when the skill changes the working copy, or when another skill
+  needs its result before going on.
 - Never set `model` on an inline skill. Switching models re-reads the
   conversation uncached.
