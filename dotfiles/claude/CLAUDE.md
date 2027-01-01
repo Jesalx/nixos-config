@@ -45,7 +45,9 @@
   or retries that hide a flaky test, new lint suppressions or lowered
   thresholds. Never special-case a test's inputs in the implementation. Fix the
   implementation. If the check itself looks wrong, say why and ask.
-- Add doc comments per the language's conventions.
+- Add doc comments per the language's conventions. Match the surrounding code's
+  inline comment density, but only explain a non-obvious _why_, never _what_ the
+  code does.
 - When a change introduces or modifies a convention, dependency, or
   architectural pattern, update the project AGENTS.md or CLAUDE.md. This is the
   one sanctioned exception to Surgical Changes; keep the edit minimal.
