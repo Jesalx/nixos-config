@@ -1,5 +1,8 @@
 ---
-paths: "**/.github/workflows/**"
+paths:
+  - "**/.github/workflows/**"
+  - "**/action.yml"
+  - "**/action.yaml"
 ---
 
 # GitHub Actions
