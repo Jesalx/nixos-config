@@ -10,9 +10,9 @@ Change nothing until they do.
 
 ## 1. Scope
 
-Use the area or goal the user named. If they named none, cover the whole project and
-start with what changed recently, since improvements there pay off soonest. Do not
-repeat a suggestion that was already done or turned down in this conversation.
+Use the area or goal the user named. If they named none, survey the whole project before
+choosing where to look closely. Do not repeat a suggestion that was already done or
+turned down in this conversation.
 
 Read the project's instructions, README, docs and recent history first. Work out what
 the project is for, who uses it and at what scale, because that decides what counts as
@@ -23,8 +23,8 @@ unless the reason no longer holds.
 
 Cover what fits the project and the request:
 
-- **Problems:** wrong results, lost data, security holes, slowness that users would
-  notice, risky code without a test
+- **Problems:** wrong results, lost data, security holes, the same rule applied
+  differently in two places, slowness, risky code without a test
 - **Excess:** dead code, duplication, dependencies or options nobody needs, layers that
   only pass calls through
 - **Use:** confusing behavior, output, layout or docs. Run or view the project when
