@@ -63,6 +63,7 @@ paths:
   not explain what the rule is. The rule is the bullet.
 - Be concise and idiomatic. Prefer the shortest phrasing that preserves
   meaning. Use the terminology the target community uses.
+- Cut any line that would not change what the agent does.
 - `##` for top-level sections. `###` rarely needed; flatter is better.
 - An optional short intro paragraph at the top is useful for framing
   philosophy (see `go.md`).
