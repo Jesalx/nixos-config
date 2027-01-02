@@ -18,6 +18,10 @@ diff-formatter = ["bash", "-c", '''delta "$left" "$right" --file-transformation 
 [git]
 private-commits = "description(glob:'private:*')"
 
+[revsets]
+# The default starts from the trunk commit @ is based on, which may be an old one.
+workspace-add = "trunk()"
+
 [remotes.origin]
 auto-track-bookmarks = "glob:*"
 
