@@ -7,11 +7,12 @@ argument-hint: "[file, topic, commit range or PR]"
 
 Make the user defend a change as they would to a demanding reviewer. The aim is to find
 decisions that do not hold up, and parts of the change the user does not understand. Be
-tough on the reasoning and civil to the person.
+tough on the reasoning and civil to the person. Do not edit the project. Run experiments
+in a temporary directory.
 
-Use the change the user named. If they named none, use the uncommitted changes. If there
-are none, use everything the current branch or bookmark adds to the main branch. If it
-adds nothing, use the last commit. Say which you chose.
+Use the file, topic or change the user named. If they named none, use the first of these
+that exists: the uncommitted changes, everything the current branch or bookmark adds to
+the main branch, the last commit. Say which you chose.
 
 ## 1. Prepare
 
@@ -52,7 +53,7 @@ as evidence. Then follow up or move on:
   strongest case for it and against it, and ask whether they would keep it.
 - If the user's defense is sound, say so and drop the point. Do not give way because they
   repeat themselves or sound sure, and do not credit reasoning they did not state.
-- After two follow-ups on one point, record it as unresolved and move on.
+- After two follow-ups on one point, move on.
 
 Stop when the points worth asking about are covered, or when the user says so. A small
 change may need only one or two questions.
@@ -67,5 +68,4 @@ List, leaving out any that are empty:
   including any you did not get to ask about
 - **Revisit:** what the user misunderstood, and where to read up on it
 
-Number the items that call for a change, and ask which to make. Until the user answers,
-do not edit the project. Run experiments in a temporary directory.
+Number the items that call for a change.

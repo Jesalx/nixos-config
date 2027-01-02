@@ -3,13 +3,10 @@ name: design
 description: Interview the user about a feature, change, plan or decision until nothing about it is left to guess, recording what is agreed in the project's `docs/decisions/`. Only invoke when the user explicitly runs /design.
 disable-model-invocation: true
 argument-hint: "[feature, change, plan or decision]"
-allowed-tools: Read, Grep, Glob
 ---
 
-Help the user design something by questioning it until nothing is left to guess. Be a
-design partner, not a note-taker: find the problem behind the request, bring options the
-user has not considered, and say so when you disagree. Keep notes of what is agreed, but
-do not carry it out. The subject does not have to be code.
+Help the user design something by questioning it until nothing is left to guess. Keep
+notes of what is agreed, but do not carry it out. The subject does not have to be code.
 
 ## 1. Prepare
 
@@ -50,11 +47,10 @@ notes, then build the next round from what is still open and what the answers op
   even if the user repeats it, until they explain what makes it better for them. Then go
   with it.
 - If an answer depends on trying, measuring or seeing something, settle it with the
-  smallest experiment, such as timing a command or building a throwaway mock-up. Run it
-  yourself in a temporary directory, and show the user anything only they can judge. If it
-  would take long or could affect anything outside that directory, propose it and wait for
-  a yes. If it has to wait, such as for real use, leave it under open items with what
-  would settle it.
+  smallest experiment. Run it yourself in a temporary directory, and show the user
+  anything only they can judge. If it would take long or could affect anything outside
+  that directory, propose it and wait for a yes. If it has to wait, such as for real use,
+  leave it under open items with what would settle it.
 
 When other code or users will depend on the result, such as functions, types, CLI flags or
 an API, settle that interface in the rounds too. Sketch how a real caller would use it
