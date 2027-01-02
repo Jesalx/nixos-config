@@ -126,19 +126,9 @@ Other notes:
   - Reserve `permissions.ask` for rare, hard-to-undo actions.
   - Every machine shares this file, so name no organization, host or account in it.
   - Some `permissions.deny` patterns back up `autoMode.hard_deny` rules on purpose.
-  - `sandbox` covers common work. Anything else fails once, and auto mode reviews the rerun
-    outside it. It omits `enabled` until it is tested on NixOS.
-    - `allowWrite` holds the projects folder and whole cache folders. Never add a folder on
-      `PATH`, or one that holds startup files or agent config.
-    - `allowedDomains` holds only the hosts used all the time, because auto mode reviews
-      others per command. Keep out broad cloud wildcards, where anyone can host a bucket.
-    - On macOS, `Read` denies also bind the programs Claude runs, so one that opens `.env`
-      fails. Use `direnv` to pass those values. `allowRead` reopens only the `gh` login file
-      and public SSH keys, so that `jj` can sign through the SSH agent. Add cloud credentials
-      only when a script needs them. Those for AWS, gcloud and Terraform must go in this
-      file, because Claude Code ignores them in project settings.
-    - `excludedCommands` holds tools that need SSH, which the sandbox blocks, and the cloud
-      CLIs. Keep `curl` out of it, where it would bypass `allowedDomains`.
+  - `sandbox` is off by default on purpose. Keep its lists short. Never add `curl` to
+    `excludedCommands`, where it would bypass `allowedDomains`, or a folder that holds
+    programs, startup files or agent config to `allowWrite`.
   - `herdr integration install claude` rewrites the `SessionStart` hook with an
     absolute home path. Restore it to
     `bash ~/.claude/hooks/herdr-agent-state.sh session`.
