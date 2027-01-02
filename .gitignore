@@ -11,6 +11,7 @@ dotfiles/claude/skills/*
 !dotfiles/claude/skills/aws-go/
 !dotfiles/claude/skills/aws-terraform/
 !dotfiles/claude/skills/careful/
+!dotfiles/claude/skills/challenge/
 !dotfiles/claude/skills/commit/
 !dotfiles/claude/skills/design/
 !dotfiles/claude/skills/dev-shell/
@@ -19,7 +20,6 @@ dotfiles/claude/skills/*
 !dotfiles/claude/skills/improve/
 !dotfiles/claude/skills/pr/
 !dotfiles/claude/skills/preflight/
-!dotfiles/claude/skills/quiz-me/
 !dotfiles/claude/skills/research/
 !dotfiles/claude/skills/security-audit/
 !dotfiles/claude/skills/write/
