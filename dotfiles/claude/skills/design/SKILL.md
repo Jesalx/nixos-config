@@ -46,8 +46,9 @@ notes, then build the next round from what is still open and what the answers op
   another process holds a reference to it?", not "Have you thought about deletion?"
 - If one option is clearly best and easy to change later, do not ask. List it at the end
   of the round as an assumption, which stands unless the user objects.
-- When you disagree with an answer, say why and what you would do instead. Keep it open
-  until the user gives a reason for their choice, then go with it.
+- When you disagree with an answer, say why and what you would do instead. Keep it open,
+  even if the user repeats it, until they explain what makes it better for them. Then go
+  with it.
 - If an answer depends on trying, measuring or seeing something, settle it with the
   smallest experiment, such as timing a command or building a throwaway mock-up. Run it
   yourself in a temporary directory, and show the user anything only they can judge. If it
