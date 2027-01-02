@@ -128,8 +128,10 @@ Other notes:
   - Some `permissions.deny` patterns back up `autoMode.hard_deny` rules on purpose.
   - `sandbox` allows most things and protects a short list, so that new tools need no entry.
     It omits `enabled` until it is tested on NixOS.
-    - `denyWrite` holds files and folders whose contents run later, such as shell startup
-      files, folders on `PATH`, editor plugins and agent config. Add new ones there.
+    - `denyWrite` holds the main files and folders whose contents run later, such as shell
+      startup files, folders on `PATH` and login items. It is kept short on purpose.
+    - `allowedDomains` holds only the hosts used all the time, because auto mode reviews
+      others per command. Keep out broad cloud wildcards, where anyone can host a bucket.
     - On macOS, `Read` denies also bind the programs Claude runs, so one that opens `.env`
       fails. Use `direnv` to pass those values. `allowRead` reopens only the `gh` login file
       and public SSH keys, so that `jj` can sign through the SSH agent. Add cloud credentials
