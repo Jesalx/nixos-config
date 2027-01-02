@@ -9,6 +9,11 @@
 
 ## Simplicity First
 
+- Before settling on an approach, look for a simpler one that meets the goal: doing
+  nothing, removing something, changing a setting, reusing what exists or a smaller
+  design.
+- When a solution needs workarounds for its own side effects, or outgrows what you
+  first described, stop patching and rethink it from the original goal.
 - Write the minimum code that solves the stated problem. Nothing speculative:
   no features beyond what was asked, no configurability or abstractions for
   single-use code, no error handling for scenarios that cannot occur.
@@ -16,8 +21,8 @@
   the case given.
 - Never simplify away input validation at trust boundaries, security checks, error
   handling that prevents data loss, or accessibility.
-- If a simpler approach exists, propose it before implementing. Push back when
-  a request is more complex than its goal requires.
+- When a request is more complex than its goal requires, propose the simpler approach
+  before implementing.
 
 ## Surgical Changes
 
