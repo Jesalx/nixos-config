@@ -1,6 +1,7 @@
 {
   "env": {
-    "FORCE_HYPERLINK": "1"
+    "FORCE_HYPERLINK": "1",
+    "UV_TLS_CA_STORE": "bundled"
   },
   "syncClaudeAiSkills": false,
   "skillOverrides": {
@@ -102,6 +103,66 @@
       "Bash(firebase *)"
     ],
     "defaultMode": "auto"
+  },
+  "sandbox": {
+    "excludedCommands": [
+      "jj *",
+      "git fetch *",
+      "git pull *",
+      "git push *",
+      "ssh *",
+      "gh *",
+      "aws *",
+      "gcloud *",
+      "terraform *",
+      "kubectl *",
+      "helm *",
+      "argocd *",
+      "nix *",
+      "go get *",
+      "go mod *",
+      "curl *",
+      "jq *",
+      "head *",
+      "tail *"
+    ],
+    "filesystem": {
+      "allowWrite": [
+        "~/Library/Caches/go-build",
+        "~/.cache/go-build",
+        "~/go/pkg/mod",
+        "~/.npm",
+        "~/.cache/uv",
+        "~/Library/Caches/pip",
+        "~/.cache/pip",
+        "~/.cargo/registry",
+        "~/.cargo/git",
+        "~/.cache/huggingface",
+        "~/.cache/torch"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "proxy.golang.org",
+        "sum.golang.org",
+        "registry.npmjs.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "index.crates.io",
+        "static.crates.io",
+        "download.pytorch.org",
+        "download-r2.pytorch.org"
+      ],
+      "allowLocalBinding": true
+    },
+    "credentials": {
+      "envVars": [
+        { "name": "AWS_ACCESS_KEY_ID", "mode": "deny" },
+        { "name": "AWS_SECRET_ACCESS_KEY", "mode": "deny" },
+        { "name": "AWS_SESSION_TOKEN", "mode": "deny" },
+        { "name": "GITHUB_TOKEN", "mode": "deny" }
+      ]
+    }
   },
   "model": "opus",
   "hooks": {

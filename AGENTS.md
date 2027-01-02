@@ -126,6 +126,9 @@ Other notes:
   - Reserve `permissions.ask` for rare, hard-to-undo actions.
   - Every machine shares this file, so name no organization, host or account in it.
   - Some `permissions.deny` patterns back up `autoMode.hard_deny` rules on purpose.
+  - `sandbox` omits `enabled` on purpose: turn it on per repo with `/sandbox`. Never add a
+    folder on `PATH`, or one that holds plugins, to `allowWrite`. `UV_TLS_CA_STORE` in `env`
+    is there because the macOS sandbox blocks the system certificate check.
   - `herdr integration install claude` rewrites the `SessionStart` hook with an
     absolute home path. Restore it to
     `bash ~/.claude/hooks/herdr-agent-state.sh session`.
