@@ -208,6 +208,9 @@ fi
 # ---------------------------------------------------------------------------
 # Tool integrations (each guarded so missing binaries are harmless)
 # ---------------------------------------------------------------------------
+# Keep Claude Code's worktrees out of zoxide, so `cd <project>` never lands in
+# one (`jw` reaches them). Setting this replaces the default, $HOME, so repeat it.
+export _ZO_EXCLUDE_DIRS="$HOME:$HOME/.claude/worktrees/*"
 # zoxide owns cd (--cmd cd) and registers its own completion; `cdi` and
 # `cd <space><tab>` open the interactive picker.
 (( $+commands[zoxide] ))   && eval "$(zoxide init zsh --cmd cd)"
@@ -358,6 +361,25 @@ if [[ -x "$_jj_fzf" ]] && (( $+commands[fzf] && $+commands[jj] )); then
   alias jjb="'$_jj_fzf' b"
 fi
 unset _jj_fzf
+
+# jw [query] — cd into one of this repo's jj workspaces, including Claude Code's
+# worktrees (dotfiles/claude/hooks/worktree-create.sh); `jw default` returns to
+# the main checkout. The preview is as of each workspace's last snapshot.
+if (( $+commands[fzf] && $+commands[jj] )); then
+  jw() {
+    local dir
+    # root is last so a tab in a path cannot shift the other columns; {2} sits
+    # outside the double quotes, where fzf's quoting of it holds.
+    dir=$(jj workspace list --ignore-working-copy \
+        -T 'join("\t", name, target.commit_id(), target.description().first_line(), root) ++ "\n"' |
+      fzf --delimiter '\t' --with-nth 1,3 --nth 1 --accept-nth -1 --select-1 --exit-0 --query "${1-}" \
+        --reverse --prompt 'workspace> ' --preview-window 'up:border-down' \
+        --preview 'COLUMNS=$FZF_PREVIEW_COLUMNS jj log --ignore-working-copy --color=always --stat -r "trunk().."{2}') || return
+    # jj renders the root of a workspace whose directory is gone as <Error: ...>.
+    [[ -d $dir ]] || { print -ru2 -- "jw: $dir"; return 1 }
+    cd "$dir"
+  }
+fi
 
 alias tf="terraform"
 alias dev="cd ~/Developer"

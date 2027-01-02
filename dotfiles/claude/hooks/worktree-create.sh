@@ -15,7 +15,8 @@ if [[ $git_root == "$root"/* ]]; then
   echo "$git_root is a git repo without jj, inside the jj repo $root" >&2
   exit 1
 fi
-# Must live outside the repo, or Claude Code rejects it.
+# Must live outside the repo, or Claude Code rejects it. dotfiles/zsh/.zshrc
+# keeps this path out of zoxide, so change both.
 dir="$HOME/.claude/worktrees/$(basename "$root")/$name"
 
 mkdir -p "$(dirname "$dir")"
