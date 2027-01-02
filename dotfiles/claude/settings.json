@@ -117,8 +117,6 @@
       "git fetch *",
       "git pull *",
       "git push *",
-      "ssh *",
-      "scp *",
       "aws *",
       "gcloud *",
       "terraform *",
@@ -128,27 +126,13 @@
     ],
     "filesystem": {
       "allowWrite": [
-        "~/"
-      ],
-      "denyWrite": [
-        "~/.ssh",
-        "~/.zshrc",
-        "~/.zshenv",
-        "~/.zprofile",
-        "~/.gitconfig",
-        "~/.config/git",
-        "~/.config/jj",
-        "~/.config/direnv",
-        "~/.local/bin",
-        "~/go/bin",
-        "~/.cargo/bin",
-        "~/Library/LaunchAgents",
-        "~/.config/systemd",
-        "~/.claude",
-        "~/.config/nixos-config/dotfiles/claude",
-        "~/.config/nixos-config/dotfiles/zsh",
-        "~/nixos-config/dotfiles/claude",
-        "~/nixos-config/dotfiles/zsh"
+        "~/Developer",
+        "~/.cache",
+        "~/Library/Caches",
+        "~/go/pkg",
+        "~/.cargo/registry",
+        "~/.cargo/git",
+        "~/.npm"
       ],
       "allowRead": [
         "~/.ssh/*.pub",

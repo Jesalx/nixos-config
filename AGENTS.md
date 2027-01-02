@@ -126,10 +126,10 @@ Other notes:
   - Reserve `permissions.ask` for rare, hard-to-undo actions.
   - Every machine shares this file, so name no organization, host or account in it.
   - Some `permissions.deny` patterns back up `autoMode.hard_deny` rules on purpose.
-  - `sandbox` allows most things and protects a short list, so that new tools need no entry.
-    It omits `enabled` until it is tested on NixOS.
-    - `denyWrite` holds the main files and folders whose contents run later, such as shell
-      startup files, folders on `PATH` and login items. It is kept short on purpose.
+  - `sandbox` covers common work. Anything else fails once, and auto mode reviews the rerun
+    outside it. It omits `enabled` until it is tested on NixOS.
+    - `allowWrite` holds the projects folder and whole cache folders. Never add a folder on
+      `PATH`, or one that holds startup files or agent config.
     - `allowedDomains` holds only the hosts used all the time, because auto mode reviews
       others per command. Keep out broad cloud wildcards, where anyone can host a bucket.
     - On macOS, `Read` denies also bind the programs Claude runs, so one that opens `.env`
