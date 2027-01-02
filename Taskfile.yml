@@ -46,7 +46,7 @@ tasks:
     cmds:
       - task: lint:nix
       - task: lint:nvim
-      - cd dotfiles/nvim && nvim --noplugin -u tests/minimal_init.lua -l tests/run.lua
+      - cd dotfiles/nvim && XDG_STATE_HOME="$(mktemp -d)" nvim --noplugin -u tests/minimal_init.lua -l tests/run.lua
       - task: lint:actions
       - task: lint:shell
       - task: lint:python

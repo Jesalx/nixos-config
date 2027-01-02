@@ -126,6 +126,9 @@ Other notes:
   - Reserve `permissions.ask` for rare, hard-to-undo actions.
   - Every machine shares this file, so name no organization, host or account in it.
   - Some `permissions.deny` patterns back up `autoMode.hard_deny` rules on purpose.
+  - `sandbox` is off by default on purpose. Keep its lists short. Never add `curl` to
+    `excludedCommands`, where it would bypass `allowedDomains`, or a folder that holds
+    programs, startup files or agent config to `allowWrite`.
   - `herdr integration install claude` rewrites the `SessionStart` hook with an
     absolute home path. Restore it to
     `bash ~/.claude/hooks/herdr-agent-state.sh session`.

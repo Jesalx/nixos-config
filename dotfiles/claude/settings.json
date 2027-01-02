@@ -53,6 +53,7 @@
       "Bash(kubectl *get* secret*-o*custom-columns*)",
       "Bash(kubectl *get* secret*template*)",
       "Bash(argocd app sync *)",
+      "Bash(jj util exec *)",
       "Read(//**/.env)",
       "Read(//**/.env*.local)",
       "Read(//**/.env.production)",
@@ -66,6 +67,9 @@
       "Read(~/.aws/credentials)",
       "Read(~/.aws/sso/cache/**)",
       "Read(~/.aws/cli/cache/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.terraformrc)",
+      "Read(~/.terraform.d/credentials.tfrc.json)",
       "Read(~/.config/argocd/config)",
       "Read(~/.kube/config)",
       "Read(~/.claude/.credentials.json)",
@@ -102,6 +106,52 @@
       "Bash(firebase *)"
     ],
     "defaultMode": "auto"
+  },
+  "sandbox": {
+    "enableWeakerNetworkIsolation": true,
+    "excludedCommands": [
+      "jj *",
+      "git fetch *",
+      "git pull *",
+      "git push *",
+      "aws *",
+      "gcloud *",
+      "terraform *",
+      "kubectl *",
+      "helm *",
+      "argocd *"
+    ],
+    "filesystem": {
+      "allowWrite": [
+        "~/Developer",
+        "~/.cache",
+        "~/Library/Caches",
+        "~/go/pkg",
+        "~/.cargo/registry",
+        "~/.cargo/git",
+        "~/.npm"
+      ],
+      "allowRead": [
+        "~/.ssh/*.pub",
+        "~/.config/gh/hosts.yml"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "*.github.com",
+        "*.githubusercontent.com",
+        "proxy.golang.org",
+        "sum.golang.org",
+        "index.crates.io",
+        "static.crates.io",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "registry.npmjs.org"
+      ],
+      "allowAllUnixSockets": true,
+      "allowLocalBinding": true
+    }
   },
   "model": "opus",
   "hooks": {
