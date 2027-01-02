@@ -12,6 +12,8 @@
 - Write the minimum code that solves the stated problem. Nothing speculative:
   no features beyond what was asked, no configurability or abstractions for
   single-use code, no error handling for scenarios that cannot occur.
+- Generalize from examples and corrections: solve the underlying problem, not only
+  the case given.
 - Never simplify away input validation at trust boundaries, security checks, error
   handling that prevents data loss, or accessibility.
 - If a simpler approach exists, propose it before implementing. Push back when
