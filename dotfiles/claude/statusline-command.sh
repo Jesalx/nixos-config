@@ -22,7 +22,18 @@ eval "$(echo "$input" | jq -r '
 ')"
 
 work_dir="${cwd:-$(pwd)}"
-printf "\033[1;34m%s\033[0m" "$(basename "$work_dir")"
+# In a secondary jj workspace, show project:workspace/path like the shell prompt
+# ([custom.jj_project] in dotfiles/starship/starship.toml), so change both.
+dir_name=$(
+    cd "$work_dir" 2>/dev/null &&
+        main=$(jj workspace root --name default --ignore-working-copy 2>/dev/null) &&
+        root=$(jj root --ignore-working-copy) &&
+        [ "$main" != "$root" ] &&
+        [ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$root" ] &&
+        printf '%s:%s/%s' "$(basename "$main")" "$(basename "$root")" "$(git rev-parse --show-prefix)"
+)
+dir_name=${dir_name%/}
+printf "\033[1;34m%s\033[0m" "${dir_name:-$(basename "$work_dir")}"
 
 if git -C "$work_dir" rev-parse --git-dir > /dev/null 2>&1; then
     staged=0 modified=0 untracked=0

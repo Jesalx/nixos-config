@@ -1,6 +1,6 @@
 add_newline = false
 command_timeout = 1000
-format = "$all"
+format = "$username$hostname${custom.jj_project}$all"
 
 [aws]
 symbol = "  "
@@ -36,6 +36,20 @@ ignore_timeout = true
 shell = ["sh"]
 style = "bold purple"
 when = "jj root --ignore-working-copy >/dev/null 2>&1"
+
+# Secondary jj workspaces (such as Claude Code's worktrees) are named after the
+# task, so prefix the directory with the main checkout's name. The git
+# check skips nested git repos, and workspaces without .git, where the directory
+# module shows the full path. The outer parentheses in format drop the ":" when
+# there is no output. dotfiles/claude/statusline-command.sh does the same, so
+# change both.
+[custom.jj_project]
+command = '''main=$(jj workspace root --name default --ignore-working-copy 2>/dev/null) && root=$(jj root --ignore-working-copy) && [ "$main" != "$root" ] && [ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$root" ] && basename "$main"'''
+description = "Project that a secondary jj workspace belongs to"
+format = "([$output:]($style))"
+shell = ["sh"]
+style = "bold blue"
+when = true
 
 [dart]
 symbol = " "
