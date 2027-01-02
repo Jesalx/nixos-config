@@ -126,12 +126,16 @@ Other notes:
   - Reserve `permissions.ask` for rare, hard-to-undo actions.
   - Every machine shares this file, so name no organization, host or account in it.
   - Some `permissions.deny` patterns back up `autoMode.hard_deny` rules on purpose.
-  - `sandbox` omits `enabled` on purpose: turn it on per repo with `/sandbox`. Never add a
-    folder on `PATH`, or one that holds plugins or programs run outside the sandbox (such as
-    `~/go/pkg/mod` or `~/.npm/_npx`), to `allowWrite`. Keep `curl` out of `excludedCommands`,
-    where it would bypass `allowedDomains`. Excluded commands can read what the sandbox
-    hides, so back hidden credentials with `Read` denies. `UV_TLS_CA_STORE` in `env` is there
-    because the macOS sandbox blocks the system certificate check.
+  - `sandbox` allows most things and protects a short list, so that new tools need no entry.
+    It omits `enabled` until it is tested on NixOS.
+    - `denyWrite` holds files and folders whose contents run later, such as shell startup
+      files, folders on `PATH`, editor plugins and agent config. Add new ones there.
+    - `Read` denies also bind the programs Claude runs. `allowRead` reopens the ones that
+      development programs need, such as `.env` and cloud credentials. Claude itself still
+      cannot read them. Public SSH keys are among them so that `jj` can sign through the
+      SSH agent while the private key stays hidden.
+    - `excludedCommands` holds tools that need SSH, which the sandbox blocks, and the cloud
+      CLIs. Keep `curl` out of it, where it would bypass `allowedDomains`.
   - `herdr integration install claude` rewrites the `SessionStart` hook with an
     absolute home path. Restore it to
     `bash ~/.claude/hooks/herdr-agent-state.sh session`.

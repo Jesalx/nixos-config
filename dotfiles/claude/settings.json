@@ -1,7 +1,6 @@
 {
   "env": {
-    "FORCE_HYPERLINK": "1",
-    "UV_TLS_CA_STORE": "bundled"
+    "FORCE_HYPERLINK": "1"
   },
   "syncClaudeAiSkills": false,
   "skillOverrides": {
@@ -112,65 +111,115 @@
     "defaultMode": "auto"
   },
   "sandbox": {
+    "enableWeakerNetworkIsolation": true,
     "excludedCommands": [
       "jj *",
       "git fetch *",
       "git pull *",
       "git push *",
       "ssh *",
-      "gh *",
+      "scp *",
       "aws *",
       "gcloud *",
       "terraform *",
       "kubectl *",
       "helm *",
-      "argocd *",
-      "nix *",
-      "go get *",
-      "go mod *",
-      "jq *",
-      "head *",
-      "tail *"
+      "argocd *"
     ],
     "filesystem": {
       "allowWrite": [
-        "~/Library/Caches/go-build",
-        "~/.cache/go-build",
-        "~/.npm/_cacache",
-        "~/.npm/_logs",
-        "~/.cache/uv",
-        "~/Library/Caches/pip",
-        "~/.cache/pip",
-        "~/.cargo/registry",
-        "~/.cargo/git",
-        "~/.cache/huggingface",
-        "~/.cache/torch"
+        "~/"
+      ],
+      "denyWrite": [
+        "~/.ssh",
+        "~/.gnupg",
+        "~/.zshrc",
+        "~/.zshenv",
+        "~/.zprofile",
+        "~/.zlogin",
+        "~/.bashrc",
+        "~/.bash_profile",
+        "~/.profile",
+        "~/.gitconfig",
+        "~/.config/git",
+        "~/.config/jj",
+        "~/.config/direnv",
+        "~/.config/nvim",
+        "~/.local/share/nvim",
+        "~/.local/share/zsh",
+        "~/.local/bin",
+        "~/go/bin",
+        "~/.cargo/bin",
+        "~/.nix-profile",
+        "~/.local/state/nix",
+        "~/Library/LaunchAgents",
+        "~/.config/systemd",
+        "~/.config/autostart",
+        "~/.claude",
+        "~/.codex",
+        "~/.gemini",
+        "~/.agents",
+        "~/.config/opencode",
+        "~/.config/nixos-config/dotfiles/claude",
+        "~/.config/nixos-config/dotfiles/zsh",
+        "~/.config/nixos-config/tools",
+        "~/nixos-config/dotfiles/claude",
+        "~/nixos-config/dotfiles/zsh",
+        "~/nixos-config/tools"
+      ],
+      "allowRead": [
+        "/**/.env",
+        "/**/.env*.local",
+        "/**/.env.production",
+        "/**/.env.development",
+        "/**/.env.staging",
+        "/**/.env.prod",
+        "/**/.env.dev",
+        "/**/.env.test",
+        "~/.ssh/*.pub",
+        "~/.config/gh/hosts.yml",
+        "~/.aws",
+        "~/.aws/credentials",
+        "~/.aws/sso/cache/**",
+        "~/.aws/cli/cache/**",
+        "~/.config/gcloud",
+        "~/.config/gcloud/**",
+        "~/.terraformrc",
+        "~/.terraform.d/credentials.tfrc.json",
+        "~/.kube/config",
+        "~/.config/argocd/config",
+        "~/.docker/config.json",
+        "~/.npmrc",
+        "~/.netrc",
+        "~/.git-credentials"
       ]
     },
     "network": {
       "allowedDomains": [
+        "github.com",
+        "*.github.com",
+        "*.githubusercontent.com",
         "proxy.golang.org",
         "sum.golang.org",
-        "registry.npmjs.org",
-        "pypi.org",
-        "files.pythonhosted.org",
         "index.crates.io",
         "static.crates.io",
+        "static.rust-lang.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "registry.npmjs.org",
         "download.pytorch.org",
-        "download-r2.pytorch.org"
+        "download-r2.pytorch.org",
+        "huggingface.co",
+        "*.huggingface.co",
+        "*.hf.co",
+        "*.amazonaws.com",
+        "*.googleapis.com",
+        "registry.terraform.io",
+        "releases.hashicorp.com",
+        "cache.nixos.org"
       ],
+      "allowAllUnixSockets": true,
       "allowLocalBinding": true
-    },
-    "credentials": {
-      "envVars": [
-        { "name": "AWS_ACCESS_KEY_ID", "mode": "deny" },
-        { "name": "AWS_SECRET_ACCESS_KEY", "mode": "deny" },
-        { "name": "AWS_SESSION_TOKEN", "mode": "deny" },
-        { "name": "GITHUB_TOKEN", "mode": "deny" },
-        { "name": "GH_TOKEN", "mode": "deny" },
-        { "name": "HF_TOKEN", "mode": "deny" },
-        { "name": "NPM_TOKEN", "mode": "deny" }
-      ]
     }
   },
   "model": "opus",
