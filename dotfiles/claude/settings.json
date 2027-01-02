@@ -54,6 +54,7 @@
       "Bash(kubectl *get* secret*-o*custom-columns*)",
       "Bash(kubectl *get* secret*template*)",
       "Bash(argocd app sync *)",
+      "Bash(jj util exec *)",
       "Read(//**/.env)",
       "Read(//**/.env*.local)",
       "Read(//**/.env.production)",
@@ -67,6 +68,12 @@
       "Read(~/.aws/credentials)",
       "Read(~/.aws/sso/cache/**)",
       "Read(~/.aws/cli/cache/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.okta/**)",
+      "Read(~/.vault-token)",
+      "Read(~/.terraformrc)",
+      "Read(~/.terraform.d/credentials.tfrc.json)",
       "Read(~/.config/argocd/config)",
       "Read(~/.kube/config)",
       "Read(~/.claude/.credentials.json)",
@@ -121,7 +128,6 @@
       "nix *",
       "go get *",
       "go mod *",
-      "curl *",
       "jq *",
       "head *",
       "tail *"
@@ -130,8 +136,8 @@
       "allowWrite": [
         "~/Library/Caches/go-build",
         "~/.cache/go-build",
-        "~/go/pkg/mod",
-        "~/.npm",
+        "~/.npm/_cacache",
+        "~/.npm/_logs",
         "~/.cache/uv",
         "~/Library/Caches/pip",
         "~/.cache/pip",
@@ -160,7 +166,10 @@
         { "name": "AWS_ACCESS_KEY_ID", "mode": "deny" },
         { "name": "AWS_SECRET_ACCESS_KEY", "mode": "deny" },
         { "name": "AWS_SESSION_TOKEN", "mode": "deny" },
-        { "name": "GITHUB_TOKEN", "mode": "deny" }
+        { "name": "GITHUB_TOKEN", "mode": "deny" },
+        { "name": "GH_TOKEN", "mode": "deny" },
+        { "name": "HF_TOKEN", "mode": "deny" },
+        { "name": "NPM_TOKEN", "mode": "deny" }
       ]
     }
   },
