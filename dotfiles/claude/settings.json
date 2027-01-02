@@ -177,21 +177,7 @@
         "/**/.env.dev",
         "/**/.env.test",
         "~/.ssh/*.pub",
-        "~/.config/gh/hosts.yml",
-        "~/.aws",
-        "~/.aws/credentials",
-        "~/.aws/sso/cache/**",
-        "~/.aws/cli/cache/**",
-        "~/.config/gcloud",
-        "~/.config/gcloud/**",
-        "~/.terraformrc",
-        "~/.terraform.d/credentials.tfrc.json",
-        "~/.kube/config",
-        "~/.config/argocd/config",
-        "~/.docker/config.json",
-        "~/.npmrc",
-        "~/.netrc",
-        "~/.git-credentials"
+        "~/.config/gh/hosts.yml"
       ]
     },
     "network": {
