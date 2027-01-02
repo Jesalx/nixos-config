@@ -130,11 +130,11 @@ Other notes:
     It omits `enabled` until it is tested on NixOS.
     - `denyWrite` holds files and folders whose contents run later, such as shell startup
       files, folders on `PATH`, editor plugins and agent config. Add new ones there.
-    - `Read` denies also bind the programs Claude runs. `allowRead` reopens only what common
-      work needs: `.env` files, the `gh` login file, and public SSH keys, so that `jj` can
-      sign through the SSH agent. Claude itself still cannot read the first two. Add cloud
-      credentials only when a script needs them. Those for AWS, gcloud and Terraform must go
-      in this file, because Claude Code ignores them in project settings.
+    - On macOS, `Read` denies also bind the programs Claude runs, so one that opens `.env`
+      fails. Use `direnv` to pass those values. `allowRead` reopens only the `gh` login file
+      and public SSH keys, so that `jj` can sign through the SSH agent. Add cloud credentials
+      only when a script needs them. Those for AWS, gcloud and Terraform must go in this
+      file, because Claude Code ignores them in project settings.
     - `excludedCommands` holds tools that need SSH, which the sandbox blocks, and the cloud
       CLIs. Keep `curl` out of it, where it would bypass `allowedDomains`.
   - `herdr integration install claude` rewrites the `SessionStart` hook with an

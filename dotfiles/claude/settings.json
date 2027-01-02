@@ -168,14 +168,6 @@
         "~/nixos-config/tools"
       ],
       "allowRead": [
-        "/**/.env",
-        "/**/.env*.local",
-        "/**/.env.production",
-        "/**/.env.development",
-        "/**/.env.staging",
-        "/**/.env.prod",
-        "/**/.env.dev",
-        "/**/.env.test",
         "~/.ssh/*.pub",
         "~/.config/gh/hosts.yml"
       ]
